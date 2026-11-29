@@ -14,6 +14,7 @@
       --accent: #38bdf8;
       --accent-hover: #0284c7;
       --danger: #f87171;
+      --warning: #fbbf24;
       --success: #4ade80;
     }
 
@@ -35,7 +36,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 560px;
+      max-width: 640px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -48,9 +49,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.9rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     header h1 {
@@ -58,46 +61,69 @@
       font-weight: 700;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .badge {
       font-size: 0.78rem;
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
-      padding: 0.25rem 0.6rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 999px;
       font-weight: 600;
     }
 
     .assistant-tip {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       border-left: 3px solid var(--accent);
-      padding: 0.7rem 0.9rem;
+      padding: 0.75rem 0.9rem;
       border-radius: 6px;
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 1.1rem;
+      line-height: 1.4;
     }
 
-    .input-group {
+    .todo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.1rem;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .form-row {
       display: flex;
       gap: 0.5rem;
-      margin-bottom: 1rem;
+      flex-wrap: wrap;
     }
 
-    input[type="text"], select {
+    input[type="text"], input[type="date"], select {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.65rem 0.8rem;
+      padding: 0.6rem 0.75rem;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
     input[type="text"] {
       flex: 1;
+      min-width: 200px;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    input:focus, select:focus {
       border-color: var(--accent);
     }
 
@@ -105,9 +131,10 @@
       background: var(--accent);
       color: #0f172a;
       border: none;
-      padding: 0.65rem 1rem;
+      padding: 0.6rem 1rem;
       border-radius: 8px;
       font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -117,24 +144,41 @@
       color: #fff;
     }
 
-    .filters {
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 0.9rem;
-      font-size: 0.85rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
-    .filter-btns {
+    .filter-group {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .filter-btn {
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.3rem 0.65rem;
+      padding: 0.32rem 0.65rem;
       font-size: 0.8rem;
     }
 
@@ -144,11 +188,16 @@
       border-color: var(--accent);
     }
 
+    .category-filter {
+      padding: 0.32rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
     .clear-btn {
       background: transparent;
       color: var(--danger);
       font-size: 0.8rem;
-      padding: 0.3rem 0.5rem;
+      padding: 0.32rem 0.55rem;
     }
 
     .clear-btn:hover {
@@ -160,18 +209,22 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     li {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 0.7rem 0.85rem;
-      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      border-radius: 9px;
       gap: 0.75rem;
+    }
+
+    li.overdue {
+      border-color: rgba(248, 113, 113, 0.55);
     }
 
     li.completed .task-text {
@@ -181,8 +234,8 @@
 
     .task-left {
       display: flex;
-      align-items: center;
-      gap: 0.65rem;
+      align-items: flex-start;
+      gap: 0.7rem;
       flex: 1;
       word-break: break-word;
     }
@@ -190,21 +243,55 @@
     input[type="checkbox"] {
       width: 17px;
       height: 17px;
+      margin-top: 2px;
       accent-color: var(--success);
       cursor: pointer;
     }
 
-    .priority-tag {
-      font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-      font-weight: 600;
-      text-transform: uppercase;
+    .task-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
     }
 
-    .p-high { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
-    .p-normal { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-    .p-low { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+    .task-text {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.48rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .p-high { background: rgba(248, 113, 113, 0.18); color: #fca5a5; text-transform: uppercase; }
+    .p-normal { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; text-transform: uppercase; }
+    .p-low { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; text-transform: uppercase; }
+
+    .cat-tag {
+      background: rgba(167, 139, 250, 0.16);
+      color: #c4b5fd;
+    }
+
+    .date-tag {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+    }
+
+    .date-tag.overdue-text {
+      background: rgba(248, 113, 113, 0.2);
+      color: #fca5a5;
+    }
 
     .delete-btn {
       background: transparent;
@@ -224,54 +311,118 @@
       padding: 1.75rem 0;
       font-size: 0.9rem;
     }
+
+    .backup-bar {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .backup-btns {
+      display: flex;
+      gap: 0.45rem;
+    }
   </style>
 </head>
 <body>
   <div class="app-container">
     <header>
       <h1>Simple To-Do Assistant</h1>
-      <span class="badge" id="taskCounter">0 remaining</span>
+      <div class="header-actions">
+        <span class="badge" id="taskCounter">0 remaining</span>
+      </div>
     </header>
 
     <div class="assistant-tip" id="assistantStatus">
       Add a task below. Your list saves automatically in your browser.
     </div>
 
-    <form class="input-group" id="todoForm">
-      <input type="text" id="todoInput" placeholder="What needs to get done?" required />
-      <select id="prioritySelect" aria-label="Priority">
-        <option value="normal">Normal</option>
-        <option value="high">High</option>
-        <option value="low">Low</option>
-      </select>
-      <button type="submit">Add</button>
+    <form class="todo-form" id="todoForm">
+      <div class="form-row">
+        <input type="text" id="todoInput" placeholder="What needs to get done?" required />
+        <button type="submit">Add Task</button>
+      </div>
+      <div class="form-row">
+        <select id="categorySelect" aria-label="Category">
+          <option value="Work / IT">Work / IT</option>
+          <option value="Portfolio / Video">Portfolio / Video</option>
+          <option value="Personal">Personal</option>
+          <option value="Urgent">Urgent</option>
+        </select>
+        <select id="prioritySelect" aria-label="Priority">
+          <option value="normal">Normal Priority</option>
+          <option value="high">High Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+        <input type="date" id="dueDateInput" aria-label="Due date" />
+      </div>
     </form>
 
-    <div class="filters">
-      <div class="filter-btns">
+    <div class="toolbar">
+      <div class="filter-group">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="active">Active</button>
         <button type="button" class="filter-btn" data-filter="completed">Done</button>
+        <select id="categoryFilter" class="category-filter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Work / IT">Work / IT</option>
+          <option value="Portfolio / Video">Portfolio / Video</option>
+          <option value="Personal">Personal</option>
+          <option value="Urgent">Urgent</option>
+        </select>
       </div>
       <button type="button" class="clear-btn" id="clearCompleted">Clear Done</button>
     </div>
 
     <ul id="todoList"></ul>
+
+    <div class="backup-bar">
+      <span>Local Storage Backup</span>
+      <div class="backup-btns">
+        <button type="button" class="btn-secondary" id="exportBtn">Export JSON</button>
+        <button type="button" class="btn-secondary" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "reginald_todo_assistant_v1";
+    const STORAGE_KEY = "reginald_todo_assistant_v2";
     let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     let currentFilter = "all";
+    let currentCategory = "all";
 
     const todoForm = document.getElementById("todoForm");
     const todoInput = document.getElementById("todoInput");
+    const categorySelect = document.getElementById("categorySelect");
     const prioritySelect = document.getElementById("prioritySelect");
+    const dueDateInput = document.getElementById("dueDateInput");
     const todoList = document.getElementById("todoList");
     const taskCounter = document.getElementById("taskCounter");
     const assistantStatus = document.getElementById("assistantStatus");
     const clearCompletedBtn = document.getElementById("clearCompleted");
     const filterButtons = document.querySelectorAll(".filter-btn");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const importFile = document.getElementById("importFile");
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
+
+    function isOverdue(task) {
+      return !task.completed && task.dueDate && task.dueDate < getTodayISO();
+    }
 
     function saveTasks() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -279,16 +430,19 @@
 
     function updateAssistantSummary() {
       const remaining = tasks.filter(t => !t.completed);
+      const overdueTasks = remaining.filter(isOverdue);
       const highPriority = remaining.filter(t => t.priority === "high");
 
       taskCounter.textContent = `${remaining.length} remaining`;
 
       if (tasks.length === 0) {
-        assistantStatus.textContent = "Your list is clear. Add a task above to plan your day.";
+        assistantStatus.textContent = "Your list is clear. Add a task above with a category and due date.";
       } else if (remaining.length === 0) {
-        assistantStatus.textContent = "All tasks completed! Great job wrapping everything up.";
+        assistantStatus.textContent = "All tasks completed! Export a JSON backup anytime below.";
+      } else if (overdueTasks.length > 0) {
+        assistantStatus.textContent = `Attention: You have ${overdueTasks.length} overdue task(s). Tackle "${overdueTasks[0].text}" first.`;
       } else if (highPriority.length > 0) {
-        assistantStatus.textContent = `Focus tip: You have ${highPriority.length} high-priority task(s). Start with "${highPriority[0].text}".`;
+        assistantStatus.textContent = `Focus tip: ${highPriority.length} high-priority task(s) active. Start with "${highPriority[0].text}".`;
       } else {
         assistantStatus.textContent = `Next up: "${remaining[0].text}" (${remaining.length} task(s) left).`;
       }
@@ -298,20 +452,25 @@
       todoList.innerHTML = "";
 
       const filtered = tasks.filter(task => {
-        if (currentFilter === "active") return !task.completed;
-        if (currentFilter === "completed") return task.completed;
-        return true;
+        const statusMatch =
+          currentFilter === "active" ? !task.completed :
+          currentFilter === "completed" ? task.completed : true;
+        const catMatch =
+          currentCategory === "all" || (task.category || "Work / IT") === currentCategory;
+        return statusMatch && catMatch;
       });
 
       if (filtered.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.textContent = "No tasks in this view.";
+        empty.textContent = "No tasks match your current filter.";
         todoList.appendChild(empty);
       } else {
         filtered.forEach(task => {
+          const overdue = isOverdue(task);
           const li = document.createElement("li");
           if (task.completed) li.classList.add("completed");
+          if (overdue) li.classList.add("overdue");
 
           const left = document.createElement("div");
           left.className = "task-left";
@@ -321,15 +480,35 @@
           checkbox.checked = task.completed;
           checkbox.addEventListener("change", () => toggleTask(task.id));
 
+          const body = document.createElement("div");
+          body.className = "task-body";
+
           const span = document.createElement("span");
           span.className = "task-text";
           span.textContent = task.text;
 
-          const tag = document.createElement("span");
-          tag.className = `priority-tag p-${task.priority}`;
-          tag.textContent = task.priority;
+          const meta = document.createElement("div");
+          meta.className = "task-meta";
 
-          left.append(checkbox, span, tag);
+          const catTag = document.createElement("span");
+          catTag.className = "tag cat-tag";
+          catTag.textContent = task.category || "Work / IT";
+
+          const prioTag = document.createElement("span");
+          prioTag.className = `tag p-${task.priority}`;
+          prioTag.textContent = task.priority;
+
+          meta.append(catTag, prioTag);
+
+          if (task.dueDate) {
+            const dateTag = document.createElement("span");
+            dateTag.className = `tag date-tag ${overdue ? "overdue-text" : ""}`;
+            dateTag.textContent = overdue ? `Overdue: ${task.dueDate}` : `Due: ${task.dueDate}`;
+            meta.appendChild(dateTag);
+          }
+
+          body.append(span, meta);
+          left.append(checkbox, body);
 
           const delBtn = document.createElement("button");
           delBtn.className = "delete-btn";
@@ -345,11 +524,13 @@
       updateAssistantSummary();
     }
 
-    function addTask(text, priority) {
+    function addTask(text, category, priority, dueDate) {
       tasks.unshift({
         id: Date.now(),
         text: text.trim(),
+        category,
         priority,
+        dueDate: dueDate || "",
         completed: false
       });
       saveTasks();
@@ -371,8 +552,9 @@
     todoForm.addEventListener("submit", e => {
       e.preventDefault();
       if (!todoInput.value.trim()) return;
-      addTask(todoInput.value, prioritySelect.value);
+      addTask(todoInput.value, categorySelect.value, prioritySelect.value, dueDateInput.value);
       todoInput.value = "";
+      dueDateInput.value = "";
       prioritySelect.value = "normal";
     });
 
@@ -389,6 +571,48 @@
         currentFilter = btn.dataset.filter;
         renderTasks();
       });
+    });
+
+    categoryFilter.addEventListener("change", () => {
+      currentCategory = categoryFilter.value;
+      renderTasks();
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `todo-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    importBtn.addEventListener("click", () => importFile.click());
+
+    importFile.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = event => {
+        try {
+          const imported = JSON.parse(event.target.result);
+          if (!Array.isArray(imported)) throw new Error("Invalid backup format");
+          const existingIds = new Set(tasks.map(t => t.id));
+          const merged = [
+            ...tasks,
+            ...imported.filter(item => item && typeof item.text === "string" && !existingIds.has(item.id))
+          ];
+          tasks = merged;
+          saveTasks();
+          renderTasks();
+          assistantStatus.textContent = `Backup imported! Loaded ${imported.length} task(s).`;
+        } catch {
+          assistantStatus.textContent = "Import failed: Please select a valid JSON backup file.";
+        }
+        importFile.value = "";
+      };
+      reader.readAsText(file);
     });
 
     renderTasks();
