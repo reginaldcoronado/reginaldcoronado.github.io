@@ -1,785 +1,188 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reginald G. Coronado // Video Editor, Motion Designer &amp; Digital Content Creator</title>
-  <meta name="description" content="Official portfolio of Reginald G. Coronado — Video Editor, Motion Designer & Digital Content Creator. Explore post-production reels, @UtoysTvmagz productions, and the interactive Corona Cut 30-second video editor." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
-          },
-          colors: {
-            cinema: {
-              bg: '#090b10',
-              panel: '#111520',
-              surface: '#181e2e',
-              border: '#262f45',
-              cyan: '#38bdf8',
-              amber: '#f59e0b',
-              emerald: '#10b981',
-              rose: '#f43f5e'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>Corona Cut v13 — Reginald G. Coronado</title>
+  <link rel="canonical" href="https://reginaldcoronado22.github.io/" />
   <style>
-    /* Custom cinema dark scrollbars */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+    :root {
+      --bg: #0f1115;
+      --panel: #181c24;
+      --accent: #ff4d4d;
+      --accent-hover: #e03e3e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a303c;
     }
-    ::-webkit-scrollbar-track {
-      background: #090b10;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #262f45;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3b496b;
-    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+    header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
+    header span { color: var(--accent); font-weight: 700; }
 
-    /* Subtle studio grid backdrop */
-    .studio-backdrop {
-      background-image:
-        radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.08), transparent 36%),
-        radial-gradient(circle at 82% 20%, rgba(245, 158, 11, 0.07), transparent 38%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-    }
+    /* Summary Stats Bar */
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+    .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    /* Filmstrip perforation accents */
-    .film-sprockets {
-      background-image: repeating-linear-gradient(
-        to right,
-        rgba(255, 255, 255, 0.14) 0px,
-        rgba(255, 255, 255, 0.14) 8px,
-        transparent 8px,
-        transparent 18px
-      );
-    }
+    /* Pomodoro Panel */
+    .workspace { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px; }
+    .scene-input { width: 100%; max-width: 420px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 16px; font-size: 1rem; }
+    .timer-display { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 12px 0; }
+    .controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    button { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #2a303c; color: var(--text); }
+    .btn-secondary:hover { background: #374151; }
+
+    /* Footer */
+    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 32px; line-height: 1.6; }
+    footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: var(--accent); }
   </style>
 </head>
-<body class="bg-cinema-bg text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200 studio-backdrop">
+<body>
+  <div class="container">
+    <header>
+      <h1>CORONA <span>CUT</span> v13</h1>
+      <div>Reginald G. Coronado</div>
+    </header>
 
-  <!-- STICKY HEADER & NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-cinema-bg/90 backdrop-blur-md border-b border-cinema-border">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Monogram & Brand Name -->
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-cyan-500 to-amber-500 p-[1.5px] shadow-lg shadow-sky-500/15">
-          <div class="w-full h-full rounded-[10px] bg-cinema-panel flex items-center justify-center font-mono font-extrabold text-xs tracking-tighter text-white group-hover:text-sky-300 transition-colors">
-            RGC
-          </div>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-extrabold tracking-wider text-xs sm:text-sm text-white group-hover:text-sky-300 transition-colors">
-            REGINALD G. CORONADO
-          </span>
-          <span class="font-mono text-[10px] text-slate-400 hidden sm:inline">
-            POST-PRODUCTION &amp; MOTION PORTFOLIO
-          </span>
-        </div>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold tracking-wide text-slate-300">
-        <a href="#about" class="hover:text-sky-400 transition-colors">About</a>
-        <a href="#specialties" class="hover:text-sky-400 transition-colors">Specialties &amp; Tools</a>
-        <a href="#featured" class="hover:text-sky-400 transition-colors">Featured Work</a>
-        <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
-      </nav>
-
-      <!-- Action Button + Mobile Menu Toggle -->
-      <div class="flex items-center gap-2.5">
-        <a href="./corona-cut.html" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-sky-500/20 transition-all">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <span>Corona Cut Studio</span>
-        </a>
-
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-cinema-panel border border-cinema-border text-slate-300 hover:text-white cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+    <!-- Summary Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-sessions">0</div>
+        <div class="stat-label">Completed Cuts (Sessions)</div>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenuPanel" class="hidden md:hidden bg-cinema-panel border-b border-cinema-border px-4 py-3 space-y-2 text-xs font-semibold">
-      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-cinema-surface text-slate-200">About</a>
-      <a href="#specialties" class="block py-2 px-3 rounded-lg hover:bg-cinema-surface text-slate-200">Specialties &amp; Tools</a>
-      <a href="#featured" class="block py-2 px-3 rounded-lg hover:bg-cinema-surface text-slate-200">Featured Work</a>
-      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-cinema-surface text-slate-200">Contact</a>
-      <a href="./corona-cut.html" class="block py-2 px-3 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300">Launch Corona Cut Studio &rarr;</a>
-    </div>
-  </header>
-
-  <main id="top" class="flex-1">
-
-    <!-- 1. HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-20 sm:pb-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Hero Editorial Column -->
-        <div class="lg:col-span-7 space-y-6">
-          <!-- Status Badge -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] font-semibold tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            AVAILABLE FOR VIDEO EDITING &amp; CREATIVE PRODUCTION
-          </div>
-
-          <!-- Display Name & Professional Title -->
-          <div class="space-y-2.5">
-            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.08]">
-              Reginald G. Coronado
-            </h1>
-            <p class="text-lg sm:text-xl font-semibold bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400 bg-clip-text text-transparent">
-              Video Editor, Motion Designer &amp; Digital Content Creator
-            </p>
-          </div>
-
-          <!-- Editorial Summary -->
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            Crafting high-retention visual stories through frame-accurate pacing, expressive motion graphics, cinematic LUT color grading, and crisp sound design. From creator-driven digital series on YouTube (<a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="text-white font-semibold underline decoration-rose-500/60 hover:text-rose-400 transition-colors">@UtoysTvmagz</a>) to fast-paced commercial reels, I turn raw footage into polished, audience-ready narratives.
-          </p>
-
-          <!-- Primary & Secondary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="./corona-cut.html" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-xl shadow-sky-500/20 transition-all">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Launch Corona Cut Interactive Editor</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-cinema-panel hover:bg-cinema-surface border border-cinema-border hover:border-sky-400/50 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
-              <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              <span>View LinkedIn Profile</span>
-            </a>
-
-            <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-cinema-bg hover:bg-cinema-panel border border-cinema-border text-slate-300 hover:text-rose-400 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-colors">
-              <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              <span>YouTube Channel</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Hero Visual: Interactive Studio Suite Preview Card -->
-        <div class="lg:col-span-5">
-          <div class="bg-cinema-panel border border-cinema-border rounded-2xl overflow-hidden shadow-2xl">
-            <!-- Top Monitor Chrome -->
-            <div class="bg-cinema-surface px-4 py-2.5 border-b border-cinema-border flex items-center justify-between">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              </div>
-              <span class="font-mono text-[10px] text-slate-400 tracking-wider">MASTER_REEL_SEQUENCE // 30.0s</span>
-              <span class="font-mono text-[10px] text-sky-400 font-bold">REC.709</span>
-            </div>
-
-            <!-- Filmstrip Perforation Bar -->
-            <div class="h-2.5 bg-black film-sprockets border-b border-cinema-border"></div>
-
-            <!-- Simulated NLE Viewport Preview -->
-            <div class="p-5 bg-gradient-to-br from-[#0c111e] via-[#131b2e] to-[#1a1523] space-y-4">
-              <div class="aspect-video rounded-xl bg-black/70 border border-white/10 p-4 flex flex-col justify-between relative overflow-hidden">
-                <div class="flex items-center justify-between text-[10px] font-mono">
-                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">LUT: TEAL &amp; ORANGE</span>
-                  <span class="text-slate-400">00:00:14:22</span>
-                </div>
-
-                <div class="my-auto text-center space-y-1.5 z-10">
-                  <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-400">INTERACTIVE POST-PRODUCTION LAB</p>
-                  <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CORONA CUT</h2>
-                  <p class="text-xs text-slate-300">Trim clips, switch transitions &amp; render a 30s reel in-browser</p>
-                </div>
-
-                <!-- Mini Timeline Tracks Visualization -->
-                <div class="space-y-1.5">
-                  <div class="grid grid-cols-12 gap-1 h-4">
-                    <div class="col-span-3 rounded bg-sky-500/30 border border-sky-400/60"></div>
-                    <div class="col-span-3 rounded bg-emerald-500/30 border border-emerald-400/60"></div>
-                    <div class="col-span-4 rounded bg-amber-500/30 border border-amber-400/60"></div>
-                    <div class="col-span-2 rounded bg-purple-500/30 border border-purple-400/60"></div>
-                  </div>
-                  <div class="h-2 rounded bg-sky-400/20 border border-sky-400/30"></div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between gap-3">
-                <div class="text-xs text-slate-400">
-                  Test my editing workflow live without leaving your browser.
-                </div>
-                <a href="./corona-cut.html" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shrink-0 transition-colors">
-                  Open Lab &rarr;
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-minutes">0</div>
+        <div class="stat-label">Total Focus Minutes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-active-mode">FOCUS (25m)</div>
+        <div class="stat-label">Current Timeline Mode</div>
       </div>
     </section>
 
-    <!-- 2. ABOUT & PROFESSIONAL BACKGROUND SECTION -->
-    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-cinema-border/70">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Editorial Story (7 cols) -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-sky-400">
-            <span class="w-6 h-px bg-sky-400"></span>
-            <span>01 // About &amp; Editorial Approach</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Story-First Post-Production Built for Modern Attention Spans
-          </h2>
-          <div class="space-y-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
-            <p>
-              I am <strong class="text-white">Reginald G. Coronado</strong>, a multidisciplinary video editor, motion designer, and digital content creator dedicated to shaping raw camera footage into cohesive, emotionally resonant stories. Every cut, speed ramp, and sound transition in my timeline serves a single purpose: holding viewer momentum from the opening frame to the final call to action.
-            </p>
-            <p>
-              Through hands-on production for my YouTube channel <strong class="text-white">@UtoysTvmagz</strong> as well as commercial and social media projects, I manage the complete post-production pipeline—spanning narrative assembly, multi-cam synchronization, custom kinetic lower-thirds, Rec.709 color grading, and broadcast-ready loudness normalization.
-            </p>
-            <p>
-              To give clients and creative directors an interactive look at how I think about pacing and finishing, I also built <a href="./corona-cut.html" class="text-sky-400 hover:underline font-semibold">Corona Cut</a>—a browser-native 30-second video stitcher where you can test transitions, color LUTs, and timeline structure firsthand.
-            </p>
-          </div>
-        </div>
-
-        <!-- Quick Profile Highlights Card (5 cols) -->
-        <div class="lg:col-span-5 bg-cinema-panel border border-cinema-border rounded-2xl p-5 sm:p-6 space-y-4 shadow-xl">
-          <div class="flex items-center justify-between border-b border-cinema-border pb-3">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-300">Profile Dossier</span>
-            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 font-mono text-[11px]">VERIFIED CREATOR</span>
-          </div>
-
-          <dl class="space-y-3.5 text-xs sm:text-sm">
-            <div class="flex items-start justify-between gap-4">
-              <dt class="text-slate-400 font-mono text-xs">AVAILABILITY</dt>
-              <dd class="text-emerald-400 font-semibold text-right">Remote &amp; Project-Based Worldwide</dd>
-            </div>
-            <div class="flex items-start justify-between gap-4 border-t border-cinema-border/60 pt-3">
-              <dt class="text-slate-400 font-mono text-xs">PRIMARY FOCUS</dt>
-              <dd class="text-white font-semibold text-right">Post-Production, Motion Design &amp; Color</dd>
-            </div>
-            <div class="flex items-start justify-between gap-4 border-t border-cinema-border/60 pt-3">
-              <dt class="text-slate-400 font-mono text-xs">CREATOR CHANNEL</dt>
-              <dd class="text-right">
-                <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="text-rose-400 hover:underline font-semibold">
-                  YouTube (@UtoysTvmagz)
-                </a>
-              </dd>
-            </div>
-            <div class="flex items-start justify-between gap-4 border-t border-cinema-border/60 pt-3">
-              <dt class="text-slate-400 font-mono text-xs">INTERACTIVE LAB</dt>
-              <dd class="text-right">
-                <a href="./corona-cut.html" class="text-amber-400 hover:underline font-semibold">
-                  Corona Cut 30s Stitcher &rarr;
-                </a>
-              </dd>
-            </div>
-            <div class="flex items-start justify-between gap-4 border-t border-cinema-border/60 pt-3">
-              <dt class="text-slate-400 font-mono text-xs">NETWORK</dt>
-              <dd class="text-right">
-                <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline font-semibold">
-                  linkedin.com/in/regcor2726
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
+    <!-- Pomodoro Focus Timer -->
+    <section class="workspace">
+      <input type="text" id="scene-name" class="scene-input" placeholder="Enter Scene / Edit Cut Name (e.g., Intro Color Grade)" />
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="controls">
+        <button class="btn-primary" onclick="startTimer()">Start Cut</button>
+        <button class="btn-secondary" onclick="pauseTimer()">Pause</button>
+        <button class="btn-secondary" onclick="resetTimer()">Reset</button>
+        <button class="btn-secondary" onclick="toggleMode()">Switch Focus / Break</button>
+        <button class="btn-secondary" onclick="exportCSV()">Export CSV Log</button>
       </div>
     </section>
 
-    <!-- 3. CORE COMPETENCIES & POST-PRODUCTION STACK -->
-    <section id="specialties" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-cinema-border/70 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-400">
-            <span class="w-6 h-px bg-amber-400"></span>
-            <span>02 // Core Competencies &amp; Stack</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Post-Production Capabilities
-          </h2>
-        </div>
-
-        <!-- Interactive Category Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter competencies">
-          <button data-filter="all" class="skill-filter-btn active px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs cursor-pointer transition-colors">
-            All Disciplines
-          </button>
-          <button data-filter="editing" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-cinema-panel hover:bg-cinema-surface border border-cinema-border text-slate-300 font-semibold text-xs cursor-pointer transition-colors">
-            Editing &amp; Pacing
-          </button>
-          <button data-filter="motion" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-cinema-panel hover:bg-cinema-surface border border-cinema-border text-slate-300 font-semibold text-xs cursor-pointer transition-colors">
-            Motion &amp; Color
-          </button>
-          <button data-filter="audio" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-cinema-panel hover:bg-cinema-surface border border-cinema-border text-slate-300 font-semibold text-xs cursor-pointer transition-colors">
-            Audio Finishing
-          </button>
-        </div>
-      </div>
-
-      <!-- 4 Competency Cards -->
-      <div id="competencyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Card 1: Video Editing & Pacing -->
-        <article data-category="editing" class="competency-card bg-cinema-panel border border-cinema-border hover:border-sky-400/50 rounded-2xl p-5 space-y-3 transition-all">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
-            </div>
-            <span class="font-mono text-[11px] text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded">TIMELINE &amp; STORY</span>
-          </div>
-          <h3 class="text-lg font-bold text-white">Video Editing &amp; Pacing</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Narrative story assembly, multi-cam synchronization, rhythmic beat-matched montage, speed ramping, and high-retention YouTube &amp; short-form pacing tailored to platform algorithms.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-slate-400">
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Narrative Cuts</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Multi-Cam Sync</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Retention Editing</span>
-          </div>
-        </article>
-
-        <!-- Card 2: Motion Graphics & Titles -->
-        <article data-category="motion" class="competency-card bg-cinema-panel border border-cinema-border hover:border-amber-400/50 rounded-2xl p-5 space-y-3 transition-all">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <span class="font-mono text-[11px] text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">2D / HUD GRAPHICS</span>
-          </div>
-          <h3 class="text-lg font-bold text-white">Motion Graphics &amp; Titles</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Custom kinetic typography, broadcast lower-thirds, animated callout overlays, logo stingers, and cohesive channel branding systems that elevate visual clarity.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-slate-400">
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Kinetic Typography</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Lower Thirds</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Brand Stingers</span>
-          </div>
-        </article>
-
-        <!-- Card 3: Color Grading & Finishing -->
-        <article data-category="motion" class="competency-card bg-cinema-panel border border-cinema-border hover:border-emerald-400/50 rounded-2xl p-5 space-y-3 transition-all">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-            </div>
-            <span class="font-mono text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">LOOK &amp; PIPELINE</span>
-          </div>
-          <h3 class="text-lg font-bold text-white">Color Grading &amp; Finishing</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Primary exposure matching, natural skin-tone balancing, creative LUT workflows, cinematic contrast curves, and color-accurate Rec.709 web &amp; broadcast delivery.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-slate-400">
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">LUT Workflows</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Skin-Tone Balance</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Rec.709 Delivery</span>
-          </div>
-        </article>
-
-        <!-- Card 4: Audio & Sound Design -->
-        <article data-category="audio" class="competency-card bg-cinema-panel border border-cinema-border hover:border-rose-400/50 rounded-2xl p-5 space-y-3 transition-all">
-          <div class="flex items-center justify-between">
-            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
-            </div>
-            <span class="font-mono text-[11px] text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">MIX &amp; FOLEY</span>
-          </div>
-          <h3 class="text-lg font-bold text-white">Audio &amp; Sound Design</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Vocal EQ and dialogue noise cleanup, textured SFX layering for transitions, dynamic music ducking, and integrated LUFS loudness normalization across mobile and desktop speakers.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-slate-400">
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">Dialogue Cleanup</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">SFX Layering</span>
-            <span class="px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border">LUFS Normalization</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Software & Creative Stack Badges -->
-      <div class="bg-cinema-panel border border-cinema-border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0">
-          Creative &amp; Technical Stack:
-        </span>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-semibold text-white">Adobe Premiere Pro</span>
-          <span class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-semibold text-white">After Effects</span>
-          <span class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-semibold text-white">DaVinci Resolve</span>
-          <span class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-semibold text-white">Adobe Audition</span>
-          <span class="px-3 py-1.5 rounded-lg bg-cinema-surface border border-cinema-border text-xs font-semibold text-white">Photoshop</span>
-          <span class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-xs font-semibold text-sky-300">HTML5 Canvas / Web Media</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FEATURED SHOWCASE & INTERACTIVE LAB SPOTLIGHT -->
-    <section id="featured" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-cinema-border/70 space-y-6">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-sky-400">
-          <span class="w-6 h-px bg-sky-400"></span>
-          <span>03 // Featured Work &amp; Interactive Lab</span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Selected Productions &amp; Browser NLE Showcase
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- FEATURED CARD 1 (SPOTLIGHT): CORONA CUT -->
-        <article class="bg-gradient-to-b from-cinema-surface to-cinema-panel border-2 border-sky-400/50 rounded-2xl p-5 flex flex-col justify-between gap-5 shadow-2xl shadow-sky-500/10 relative overflow-hidden">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950 font-mono text-[10px] font-extrabold uppercase">
-                INTERACTIVE LAB SPOTLIGHT
-              </span>
-              <span class="font-mono text-xs text-sky-400">30s NLE</span>
-            </div>
-
-            <h3 class="text-xl font-extrabold text-white leading-snug">
-              CORONA CUT &mdash; Interactive 30-Second Video Stitcher
-            </h3>
-
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Test my post-production sensibility live in your browser. Combine procedural B-roll or upload your own local clips, trim durations on a multi-track timeline, apply real-time LUT color grades, customize lower-third titles, and export a stitched <code class="text-sky-300">.webm</code> reel.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-2 border-t border-cinema-border">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Multi-Clip Timeline</span>
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Live LUTs</span>
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Client-Side .WebM</span>
-            </div>
-
-            <a href="./corona-cut.html" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs text-center flex items-center justify-center gap-2 transition-colors">
-              <span>Launch Corona Cut Studio</span>
-              <span>&rarr;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- FEATURED CARD 2: UTOYSTVMAGZ YOUTUBE PRODUCTION -->
-        <article class="bg-cinema-panel border border-cinema-border hover:border-rose-500/50 rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 font-mono text-[10px] font-bold uppercase">
-                CREATOR CHANNEL
-              </span>
-              <span class="font-mono text-xs text-slate-400">YOUTUBE</span>
-            </div>
-
-            <h3 class="text-xl font-extrabold text-white leading-snug">
-              UtoysTvmagz &mdash; YouTube Content &amp; Channel Production
-            </h3>
-
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              End-to-end digital video production for <strong class="text-white">@UtoysTvmagz</strong>, blending engaging long-form storytelling, punchy vertical shorts, custom graphic callouts, and high-CTR visual branding built for community growth.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-2 border-t border-cinema-border">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Long &amp; Short Form</span>
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Visual Branding</span>
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Story Pacing</span>
-            </div>
-
-            <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-cinema-surface hover:bg-rose-500/20 border border-cinema-border hover:border-rose-500/40 text-white hover:text-rose-300 font-bold text-xs text-center flex items-center justify-center gap-2 transition-colors">
-              <span>Watch on YouTube (@UtoysTvmagz)</span>
-              <span>&#8599;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- FEATURED CARD 3: COMMERCIAL & SOCIAL HIGHLIGHT REELS -->
-        <article class="bg-cinema-panel border border-cinema-border hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between gap-5 transition-all">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-mono text-[10px] font-bold uppercase">
-                SHOWREEL BREAKDOWN
-              </span>
-              <span class="font-mono text-xs text-slate-400">30s–60s</span>
-            </div>
-
-            <h3 class="text-xl font-extrabold text-white leading-snug">
-              Commercial &amp; Social Highlight Reels
-            </h3>
-
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              High-impact 30-to-60-second promotional edits engineered with whip-pan transitions, beat-synced B-roll sequences, clean lower-third motion graphics, and vibrant Teal &amp; Orange or Rec.709 color grades.
-            </p>
-          </div>
-
-          <div class="space-y-3 pt-2 border-t border-cinema-border">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Promo Cuts</span>
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Dynamic Transitions</span>
-              <span class="px-2 py-0.5 rounded bg-cinema-bg">Color Graded</span>
-            </div>
-
-            <button id="openReelBreakdownBtn" class="w-full py-2.5 px-4 rounded-xl bg-cinema-surface hover:bg-amber-500/20 border border-cinema-border hover:border-amber-400/40 text-white hover:text-amber-300 font-bold text-xs text-center flex items-center justify-center gap-2 transition-colors cursor-pointer">
-              <span>Inspect Reel Cut Breakdown</span>
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 5. CONTACT & CONNECT SECTION -->
-    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-cinema-border/70">
-      <div class="bg-gradient-to-r from-cinema-panel via-cinema-surface to-cinema-panel border border-cinema-border rounded-3xl p-6 sm:p-10 shadow-2xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-3">
-            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
-              <span class="w-6 h-px bg-emerald-400"></span>
-              <span>04 // Contact &amp; Booking</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Let’s Cut Your Next Video Project
-            </h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-              Looking for an editor for YouTube series, brand promos, event highlight reels, or motion graphics packages? Reach out directly via email or connect with me on LinkedIn.
-            </p>
-
-            <!-- Direct Email Box + Copy Button -->
-            <div class="pt-2 flex flex-wrap items-center gap-2.5">
-              <div class="px-3.5 py-2.5 rounded-xl bg-cinema-bg border border-cinema-border font-mono text-xs sm:text-sm text-amber-300 select-all">
-                reginaldcoronado@gmail.com
-              </div>
-
-              <button id="copyEmailBtn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                <span id="copyEmailLabel">Copy Email</span>
-              </button>
-
-              <a href="mailto:reginaldcoronado@gmail.com?subject=Video%20Editing%20Inquiry%20%E2%80%94%20Reginald%20G.%20Coronado" class="px-4 py-2.5 rounded-xl bg-cinema-bg hover:bg-slate-800 border border-cinema-border text-white font-semibold text-xs flex items-center gap-1.5 transition-colors">
-                <span>Send Email</span>
-                <span>&rarr;</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Social & Network Cards -->
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-            <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cinema-bg/90 hover:bg-cinema-bg border border-cinema-border hover:border-sky-400/50 flex items-center justify-between gap-3 group transition-all">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                </div>
-                <div>
-                  <div class="text-sm font-bold text-white group-hover:text-sky-400 transition-colors">LinkedIn Profile</div>
-                  <div class="font-mono text-[11px] text-slate-400">linkedin.com/in/regcor2726</div>
-                </div>
-              </div>
-              <span class="text-slate-400 group-hover:text-sky-400 font-bold">&#8599;</span>
-            </a>
-
-            <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-cinema-bg/90 hover:bg-cinema-bg border border-cinema-border hover:border-rose-400/50 flex items-center justify-between gap-3 group transition-all">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </div>
-                <div>
-                  <div class="text-sm font-bold text-white group-hover:text-rose-400 transition-colors">YouTube Channel</div>
-                  <div class="font-mono text-[11px] text-slate-400">youtube.com/@UtoysTvmagz</div>
-                </div>
-              </div>
-              <span class="text-slate-400 group-hover:text-rose-400 font-bold">&#8599;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- CLEAN FOOTER -->
-  <footer class="bg-cinema-panel border-t border-cinema-border mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="text-center sm:text-left">
-        <p class="text-slate-200 font-semibold">&copy; 2026 Reginald G. Coronado. All rights reserved.</p>
-        <p class="text-[11px] text-slate-500 mt-0.5">Video Editor, Motion Designer &amp; Digital Content Creator</p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-        <a href="./index.html" class="text-slate-300 hover:text-white transition-colors">Home (index.html)</a>
-        <span class="text-slate-700">&bull;</span>
-        <a href="./corona-cut.html" class="text-sky-400 hover:text-sky-300 transition-colors">Corona Cut Editor (corona-cut.html)</a>
-        <span class="text-slate-700">&bull;</span>
-        <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-400 transition-colors">LinkedIn</a>
-        <span class="text-slate-700">&bull;</span>
-        <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 transition-colors">YouTube</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- INTERACTIVE REEL CUT BREAKDOWN MODAL -->
-  <div id="reelModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-cinema-panel border border-cinema-border rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-cinema-border pb-3">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-wider text-amber-400">POST-PRODUCTION ARCHITECTURE</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">30-Second Commercial &amp; Social Reel Blueprint</h3>
-        </div>
-        <button id="closeReelModalBtn" class="text-slate-400 hover:text-white text-xl leading-none px-2 cursor-pointer">&times;</button>
-      </div>
-
-      <div class="space-y-2.5 text-xs">
-        <div class="p-3 rounded-xl bg-cinema-bg border border-cinema-border flex items-center justify-between gap-3">
-          <div>
-            <div class="font-mono text-sky-400 font-bold">00:00 &ndash; 00:06 // HOOK &amp; 3D MOTION OPENER</div>
-            <div class="text-slate-300 mt-0.5">High-contrast title reveal with kinetic camera tracking &amp; sub-bass riser.</div>
-          </div>
-          <span class="font-mono text-slate-400 shrink-0">6.0s</span>
-        </div>
-
-        <div class="p-3 rounded-xl bg-cinema-bg border border-cinema-border flex items-center justify-between gap-3">
-          <div>
-            <div class="font-mono text-emerald-400 font-bold">00:06 &ndash; 00:14 // FLUID B-ROLL &amp; SPEED RAMPS</div>
-            <div class="text-slate-300 mt-0.5">Cross-dissolve into optical-flow speed-ramped sequences with lower-third context.</div>
-          </div>
-          <span class="font-mono text-slate-400 shrink-0">8.0s</span>
-        </div>
-
-        <div class="p-3 rounded-xl bg-cinema-bg border border-cinema-border flex items-center justify-between gap-3">
-          <div>
-            <div class="font-mono text-amber-400 font-bold">00:14 &ndash; 00:24 // BEAT-SYNC CLIMAX MONTAGE</div>
-            <div class="text-slate-300 mt-0.5">Whip-slide cuts locked to percussion transients with Teal &amp; Orange LUT grade.</div>
-          </div>
-          <span class="font-mono text-slate-400 shrink-0">10.0s</span>
-        </div>
-
-        <div class="p-3 rounded-xl bg-cinema-bg border border-cinema-border flex items-center justify-between gap-3">
-          <div>
-            <div class="font-mono text-purple-400 font-bold">00:24 &ndash; 00:30 // BRAND END CARD &amp; CTA</div>
-            <div class="text-slate-300 mt-0.5">Dip-to-black transition into clean typography lockup and social handles.</div>
-          </div>
-          <span class="font-mono text-slate-400 shrink-0">6.0s</span>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="cancelReelModalBtn" class="px-3.5 py-2 rounded-xl bg-cinema-bg hover:bg-slate-800 border border-cinema-border text-xs font-semibold text-slate-300 cursor-pointer">
-          Close
-        </button>
-        <a href="./corona-cut.html" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs">
-          Edit This Sequence in Corona Cut &rarr;
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
-    <div class="bg-cinema-surface border border-cinema-border text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="toastText">Copied!</span>
-    </div>
+    <footer>
+      Live Site: <a href="https://reginaldcoronado22.github.io/" target="_blank">reginaldcoronado22.github.io</a><br />
+      Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> |
+      <a href="https://www.linkedin.com/in/regcor2726" target="_blank">LinkedIn</a> |
+      <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank">YouTube (@UtoysTvmagz)</a>
+    </footer>
   </div>
 
   <script>
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenuPanel = document.getElementById('mobileMenuPanel');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenuPanel.classList.toggle('hidden');
-    });
-    mobileMenuPanel.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenuPanel.classList.add('hidden'));
-    });
+    let isFocusMode = true;
+    let durationMinutes = 25;
+    let timeLeft = durationMinutes * 60;
+    let timerId = null;
 
-    // Competency Category Filter
-    const filterButtons = document.querySelectorAll('.skill-filter-btn');
-    const competencyCards = document.querySelectorAll('.competency-card');
+    // Load saved logs from localStorage
+    let sessionLogs = JSON.parse(localStorage.getItem('coronaCutV13Logs')) || [];
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const selected = btn.getAttribute('data-filter');
-
-        filterButtons.forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('bg-sky-500', isActive);
-          b.classList.toggle('text-slate-950', isActive);
-          b.classList.toggle('font-bold', isActive);
-          b.classList.toggle('bg-cinema-panel', !isActive);
-          b.classList.toggle('text-slate-300', !isActive);
-          b.classList.toggle('border', !isActive);
-          b.classList.toggle('border-cinema-border', !isActive);
-        });
-
-        competencyCards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          if (selected === 'all' || category === selected) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Toast Helper
-    function triggerToast(message) {
-      const toast = document.getElementById('toastNotification');
-      document.getElementById('toastText').textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(window._portfolioToastTimer);
-      window._portfolioToastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2400);
+    function updateStatsBar() {
+      const completedFocus = sessionLogs.filter(log => log.mode === 'Focus');
+      const totalMins = completedFocus.reduce((sum, log) => sum + log.duration, 0);
+      document.getElementById('stat-sessions').textContent = completedFocus.length;
+      document.getElementById('stat-minutes').textContent = totalMins;
+      document.getElementById('stat-active-mode').textContent = isFocusMode ? 'FOCUS (25m)' : 'BREAK (5m)';
     }
 
-    // One-Click Copy Email (iFrame-safe execCommand fallback)
-    const copyEmailBtn = document.getElementById('copyEmailBtn');
-    const copyEmailLabel = document.getElementById('copyEmailLabel');
-    copyEmailBtn.addEventListener('click', () => {
-      const tempInput = document.createElement('input');
-      tempInput.value = 'reginaldcoronado@gmail.com';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
+    function renderDisplay() {
+      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const secs = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
 
-      copyEmailLabel.textContent = 'Copied!';
-      triggerToast('Copied reginaldcoronado@gmail.com to clipboard');
-      setTimeout(() => {
-        copyEmailLabel.textContent = 'Copy Email';
-      }, 2000);
-    });
+    function startTimer() {
+      if (timerId !== null) return;
+      timerId = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          renderDisplay();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          recordSession();
+          resetTimer();
+        }
+      }, 1000);
+    }
 
-    // Reel Cut Breakdown Modal
-    const reelModal = document.getElementById('reelModal');
-    document.getElementById('openReelBreakdownBtn').addEventListener('click', () => {
-      reelModal.classList.remove('hidden');
-      reelModal.classList.add('flex');
-    });
-    ['closeReelModalBtn', 'cancelReelModalBtn'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => {
-        reelModal.classList.add('hidden');
-        reelModal.classList.remove('flex');
-      });
-    });
-    reelModal.addEventListener('click', (e) => {
-      if (e.target === reelModal) {
-        reelModal.classList.add('hidden');
-        reelModal.classList.remove('flex');
+    function pauseTimer() {
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = durationMinutes * 60;
+      renderDisplay();
+    }
+
+    function toggleMode() {
+      isFocusMode = !isFocusMode;
+      durationMinutes = isFocusMode ? 25 : 5;
+      resetTimer();
+      updateStatsBar();
+    }
+
+    function recordSession() {
+      const sceneInput = document.getElementById('scene-name').value.trim() || 'Untitled Scene';
+      const entry = {
+        timestamp: new Date().toLocaleString(),
+        scene: sceneInput,
+        duration: durationMinutes,
+        mode: isFocusMode ? 'Focus' : 'Break'
+      };
+      sessionLogs.push(entry);
+      localStorage.setItem('coronaCutV13Logs', JSON.stringify(sessionLogs));
+      updateStatsBar();
+      alert(`${entry.mode} session completed for "${entry.scene}"!`);
+    }
+
+    function exportCSV() {
+      if (sessionLogs.length === 0) {
+        alert('No completed sessions yet to export.');
+        return;
       }
-    });
+      const headers = ['Timestamp,Scene,Duration (Min),Mode'];
+      const rows = sessionLogs.map(log =>
+        `"${log.timestamp}","${log.scene.replace(/"/g, '""')}",${log.duration},"${log.mode}"`
+      );
+      const csvContent = headers.concat(rows).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'corona-cut-v13-sessions.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize UI
+    updateStatsBar();
+    renderDisplay();
   </script>
 </body>
 </html>
