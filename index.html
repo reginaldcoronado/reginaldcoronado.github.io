@@ -3,86 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corona Cut v13 — Reginald G. Coronado</title>
+  <title>Reginald G. Coronado — IT Support & Corona Cut Studio</title>
   <link rel="canonical" href="https://reginaldcoronado22.github.io/" />
   <style>
     :root {
       --bg: #0f1115;
       --panel: #181c24;
+      --panel-hover: #1f2430;
       --accent: #ff4d4d;
       --accent-hover: #e03e3e;
+      --green: #10b981;
+      --amber: #f59e0b;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --border: #2a303c;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
-    header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
-    header span { color: var(--accent); font-weight: 700; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
 
-    /* Summary Stats Bar */
-    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
-    .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
-    .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    /* Unified Studio Nav */
+    .studio-nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 20px; margin-bottom: 24px;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: #2a303c; color: var(--text); }
+    .session-pill {
+      font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35);
+      font-weight: 600;
+    }
 
-    /* Pomodoro Panel */
-    .workspace { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px; }
-    .scene-input { width: 100%; max-width: 420px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 16px; font-size: 1rem; }
-    .timer-display { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 12px 0; }
-    .controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    button { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: 0.2s; }
+    /* Hero Profile Section */
+    .hero {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 32px; margin-bottom: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+    .hero h1 { margin: 0 0 8px 0; font-size: 2rem; }
+    .hero .subtitle { color: var(--accent); font-weight: 700; font-size: 1rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero p { color: var(--muted); margin: 0 0 20px 0; font-size: 0.98rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600;
+      text-decoration: none; font-size: 0.92rem; transition: 0.2s; border: none; cursor: pointer;
+    }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: #2a303c; color: var(--text); }
     .btn-secondary:hover { background: #374151; }
 
+    /* Live Telemetry Card inside Hero */
+    .telemetry-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .telemetry-box h3 { margin: 0 0 12px 0; font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .telemetry-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .telemetry-row:last-child { border-bottom: none; }
+    .telemetry-val { font-weight: 700; color: var(--text); }
+
+    /* Ecosystem Modules Grid */
+    .section-title { font-size: 1.15rem; margin: 0 0 14px 0; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
+    }
+    .card:hover { background: var(--panel-hover); border-color: #3b4252; }
+    .card-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 6px; background: rgba(255, 77, 77, 0.14); color: var(--accent);
+      margin-bottom: 10px; width: fit-content;
+    }
+    .card h3 { margin: 0 0 8px 0; font-size: 1.15rem; }
+    .card p { margin: 0 0 18px 0; color: var(--muted); font-size: 0.9rem; }
+
     /* Footer */
-    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 32px; line-height: 1.6; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 20px; text-align: center;
+      font-size: 0.85rem; color: var(--muted);
+    }
     footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
     footer a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>CORONA <span>CUT</span> v13</h1>
-      <div>Reginald G. Coronado</div>
-    </header>
+    <!-- Unified Top Navigation -->
+    <nav class="studio-nav">
+      <div class="brand">CORONA <span>CUT</span> STUDIO</div>
+      <div class="nav-links">
+        <a href="./index.html" class="active">Portfolio Hub</a>
+        <a href="./corona-cut.html">Edit Bay (v13)</a>
+        <a href="./active-directory.html">Studio AD &amp; RBAC</a>
+        <a href="./scene-vault.html">Scene Vault</a>
+      </div>
+      <div class="session-pill" id="hub-session-pill">Principal: rcoronado (Default)</div>
+    </nav>
 
-    <!-- Summary Stats Bar -->
-    <section class="stats-bar">
-      <div class="stat-card">
-        <div class="stat-value" id="stat-sessions">0</div>
-        <div class="stat-label">Completed Cuts (Sessions)</div>
+    <!-- Hero Profile -->
+    <section class="hero">
+      <div>
+        <div class="subtitle">Remote IT Support Specialist &amp; Video Editor</div>
+        <h1>Reginald G. Coronado</h1>
+        <p>
+          Delivering high-availability remote IT support for complex incident management and resolution—paired with precision post-production editing, motion design, and interactive browser-based studio tooling.
+        </p>
+        <div class="hero-actions">
+          <a href="./corona-cut.html" class="btn btn-primary">Launch Corona Cut v13</a>
+          <a href="./active-directory.html" class="btn btn-secondary">Open Studio Active Directory</a>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-minutes">0</div>
-        <div class="stat-label">Total Focus Minutes</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-active-mode">FOCUS (25m)</div>
-        <div class="stat-label">Current Timeline Mode</div>
+
+      <!-- Live Studio Telemetry -->
+      <div class="telemetry-box">
+        <h3>Live Studio Telemetry</h3>
+        <div class="telemetry-row">
+          <span>Active AD Principal</span>
+          <span class="telemetry-val" id="tel-user">rcoronado</span>
+        </div>
+        <div class="telemetry-row">
+          <span>Organizational Unit</span>
+          <span class="telemetry-val" id="tel-ou">OU=Leadership &amp; Admin</span>
+        </div>
+        <div class="telemetry-row">
+          <span>Completed Focus Cuts</span>
+          <span class="telemetry-val" id="tel-cuts">0</span>
+        </div>
+        <div class="telemetry-row">
+          <span>Total Focus Minutes</span>
+          <span class="telemetry-val" id="tel-mins">0 min</span>
+        </div>
       </div>
     </section>
 
-    <!-- Pomodoro Focus Timer -->
-    <section class="workspace">
-      <input type="text" id="scene-name" class="scene-input" placeholder="Enter Scene / Edit Cut Name (e.g., Intro Color Grade)" />
-      <div class="timer-display" id="timer-display">25:00</div>
-      <div class="controls">
-        <button class="btn-primary" onclick="startTimer()">Start Cut</button>
-        <button class="btn-secondary" onclick="pauseTimer()">Pause</button>
-        <button class="btn-secondary" onclick="resetTimer()">Reset</button>
-        <button class="btn-secondary" onclick="toggleMode()">Switch Focus / Break</button>
-        <button class="btn-secondary" onclick="exportCSV()">Export CSV Log</button>
+    <!-- Ecosystem Modules -->
+    <h2 class="section-title">Corona Cut Interactive Ecosystem</h2>
+    <section class="grid">
+      <div class="card">
+        <div>
+          <span class="card-tag">v13 Merged + RBAC</span>
+          <h3>Corona Cut Edit Bay</h3>
+          <p>
+            Pomodoro focus timer, live summary stats bar, RBAC permission enforcement, and principal-tagged CSV session log exports.
+          </p>
+        </div>
+        <a href="./corona-cut.html" class="btn btn-primary">Open Edit Bay</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">v12 Enterprise IAM</span>
+          <h3>Studio Active Directory &amp; RBAC</h3>
+          <p>
+            Browse <code>DC=coronacut,DC=studio</code> across 5 OUs and 4 AGDLP security groups, inspect RFC 2849 LDIF objects, and hand off active sessions.
+          </p>
+        </div>
+        <a href="./active-directory.html" class="btn btn-secondary">Manage Directory</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Asset Pipeline</span>
+          <h3>Scene Vault &amp; Cut Tracker</h3>
+          <p>
+            Organize timeline sequences, color grading passes, and audio mixes across active post-production deliverables.
+          </p>
+        </div>
+        <a href="./scene-vault.html" class="btn btn-secondary">Open Scene Vault</a>
       </div>
     </section>
 
     <footer>
-      Live Site: <a href="https://reginaldcoronado22.github.io/" target="_blank">reginaldcoronado22.github.io</a><br />
+      Hosted on <a href="https://reginaldcoronado22.github.io/" target="_blank">reginaldcoronado22.github.io</a><br />
       Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> |
       <a href="https://www.linkedin.com/in/regcor2726" target="_blank">LinkedIn</a> |
       <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank">YouTube (@UtoysTvmagz)</a>
@@ -90,99 +191,29 @@
   </div>
 
   <script>
-    let isFocusMode = true;
-    let durationMinutes = 25;
-    let timeLeft = durationMinutes * 60;
-    let timerId = null;
-
-    // Load saved logs from localStorage
-    let sessionLogs = JSON.parse(localStorage.getItem('coronaCutV13Logs')) || [];
-
-    function updateStatsBar() {
-      const completedFocus = sessionLogs.filter(log => log.mode === 'Focus');
-      const totalMins = completedFocus.reduce((sum, log) => sum + log.duration, 0);
-      document.getElementById('stat-sessions').textContent = completedFocus.length;
-      document.getElementById('stat-minutes').textContent = totalMins;
-      document.getElementById('stat-active-mode').textContent = isFocusMode ? 'FOCUS (25m)' : 'BREAK (5m)';
-    }
-
-    function renderDisplay() {
-      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-      const secs = String(timeLeft % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
-    }
-
-    function startTimer() {
-      if (timerId !== null) return;
-      timerId = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft--;
-          renderDisplay();
-        } else {
-          clearInterval(timerId);
-          timerId = null;
-          recordSession();
-          resetTimer();
+    (function syncHubTelemetry() {
+      // 1. Read v12 Active Directory handoff session if present
+      const rawSession = localStorage.getItem('coronacut_active_session');
+      if (rawSession) {
+        try {
+          const session = JSON.parse(rawSession);
+          const user = session.samAccountName || session.username || 'rcoronado';
+          const ou = session.ou || 'OU=Leadership & Admin';
+          document.getElementById('hub-session-pill').textContent = `Principal: ${user} (${session.status || 'Enabled'})`;
+          document.getElementById('tel-user').textContent = user;
+          document.getElementById('tel-ou').textContent = ou;
+        } catch (e) {
+          console.warn('Invalid coronacut_active_session JSON', e);
         }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      clearInterval(timerId);
-      timerId = null;
-    }
-
-    function resetTimer() {
-      pauseTimer();
-      timeLeft = durationMinutes * 60;
-      renderDisplay();
-    }
-
-    function toggleMode() {
-      isFocusMode = !isFocusMode;
-      durationMinutes = isFocusMode ? 25 : 5;
-      resetTimer();
-      updateStatsBar();
-    }
-
-    function recordSession() {
-      const sceneInput = document.getElementById('scene-name').value.trim() || 'Untitled Scene';
-      const entry = {
-        timestamp: new Date().toLocaleString(),
-        scene: sceneInput,
-        duration: durationMinutes,
-        mode: isFocusMode ? 'Focus' : 'Break'
-      };
-      sessionLogs.push(entry);
-      localStorage.setItem('coronaCutV13Logs', JSON.stringify(sessionLogs));
-      updateStatsBar();
-      alert(`${entry.mode} session completed for "${entry.scene}"!`);
-    }
-
-    function exportCSV() {
-      if (sessionLogs.length === 0) {
-        alert('No completed sessions yet to export.');
-        return;
       }
-      const headers = ['Timestamp,Scene,Duration (Min),Mode'];
-      const rows = sessionLogs.map(log =>
-        `"${log.timestamp}","${log.scene.replace(/"/g, '""')}",${log.duration},"${log.mode}"`
-      );
-      const csvContent = headers.concat(rows).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'corona-cut-v13-sessions.csv');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }
 
-    // Initialize UI
-    updateStatsBar();
-    renderDisplay();
+      // 2. Read v13 Pomodoro logs for live stats
+      const logs = JSON.parse(localStorage.getItem('coronaCutV13Logs')) || [];
+      const focusLogs = logs.filter(l => l.mode === 'Focus');
+      const totalMins = focusLogs.reduce((sum, l) => sum + (Number(l.duration) || 0), 0);
+      document.getElementById('tel-cuts').textContent = focusLogs.length;
+      document.getElementById('tel-mins').textContent = `${totalMins} min`;
+    })();
   </script>
 </body>
 </html>
