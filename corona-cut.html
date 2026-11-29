@@ -1,1579 +1,369 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CORONA CUT // Reginald G. Coronado — Video Editor &amp; Interactive Showreel</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
-          },
-          colors: {
-            studio: {
-              bg: '#0b0d12',
-              panel: '#131722',
-              surface: '#1b2130',
-              border: '#283044',
-              cyan: '#38bdf8',
-              amber: '#f59e0b',
-              emerald: '#10b981',
-              rose: '#f43f5e'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>Corona Cut v13 — Edit Bay &amp; RBAC Studio</title>
+  <link rel="canonical" href="https://reginaldcoronado22.github.io/corona-cut.html" />
   <style>
-    /* Custom NLE studio scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    :root {
+      --bg: #0f1115;
+      --panel: #181c24;
+      --accent: #ff4d4d;
+      --accent-hover: #e03e3e;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a303c;
     }
-    ::-webkit-scrollbar-track {
-      background: #0b0d12;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #283044;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3d4863;
-    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 980px; margin: 0 auto; }
 
-    /* Timeline background grid */
-    .timeline-grid-bg {
-      background-image: linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-      background-size: 40px 100%;
+    /* Unified Top Navigation */
+    .studio-nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 20px; margin-bottom: 20px;
     }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: #2a303c; color: var(--text); }
 
-    /* Custom range sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      background: transparent;
+    /* Active Directory Session Banner */
+    .ad-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--green);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
     }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 4px;
-      border-radius: 9999px;
-      background: #283044;
+    .ad-banner.restricted { border-left-color: var(--amber); }
+    .ad-banner.locked { border-left-color: var(--accent); }
+    .ad-meta { font-size: 0.9rem; }
+    .ad-meta strong { color: var(--text); }
+    .ad-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .rbac-badge {
+      font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15); color: var(--green); text-transform: uppercase;
     }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      height: 14px;
-      width: 14px;
-      border-radius: 50%;
-      background: #38bdf8;
-      margin-top: -5px;
-      cursor: pointer;
-      border: 2px solid #0b0d12;
+    .rbac-badge.restricted { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .rbac-badge.locked { background: rgba(255, 77, 77, 0.15); color: var(--accent); }
+
+    /* Summary Stats Bar */
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    @media (max-width: 640px) { .stats-bar { grid-template-columns: 1fr; } }
+    .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+    .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Pomodoro Panel */
+    .workspace { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 24px; }
+    .scene-input {
+      width: 100%; max-width: 440px; padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      margin-bottom: 16px; font-size: 1rem;
     }
+    .timer-display { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 12px 0; }
+    .controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    button {
+      padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary { background: #2a303c; color: var(--text); }
+    .btn-secondary:hover:not(:disabled) { background: #374151; }
+
+    /* Recent Session Log Table */
+    .log-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .log-header h2 { margin: 0; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78rem; }
+
+    /* Footer */
+    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 32px; line-height: 1.6; }
+    footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
+    footer a:hover { color: var(--accent); }
   </style>
 </head>
-<body class="bg-studio-bg text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
-
-  <!-- TOP NAVIGATION BAR -->
-  <header class="bg-studio-panel/95 backdrop-blur-md border-b border-studio-border px-4 py-3 sticky top-0 z-30">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 to-amber-500 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
-          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold tracking-wider text-sm sm:text-base text-white">CORONA CUT</span>
-            <span class="text-slate-600">//</span>
-            <span class="text-xs sm:text-sm font-semibold text-sky-400">Reginald G. Coronado</span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Interactive 30-Second Video Editor Portfolio &amp; Live NLE Showcase</p>
-        </div>
+<body>
+  <div class="container">
+    <!-- Unified Studio Nav -->
+    <nav class="studio-nav">
+      <div class="brand">CORONA <span>CUT</span> v13</div>
+      <div class="nav-links">
+        <a href="./index.html">Portfolio Hub</a>
+        <a href="./corona-cut.html" class="active">Edit Bay (v13)</a>
+        <a href="./active-directory.html">Studio AD &amp; RBAC</a>
+        <a href="./scene-vault.html">Scene Vault</a>
       </div>
+    </nav>
 
-      <!-- Quick Social & Contact Links + 30s Status -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-slate-200 hover:text-sky-400 flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          <span class="hidden md:inline">LinkedIn</span>
-        </a>
-
-        <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-slate-200 hover:text-rose-400 flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          <span class="hidden md:inline">@UtoysTvmagz</span>
-        </a>
-
-        <a href="mailto:reginaldcoronado@gmail.com" class="px-2.5 py-1.5 rounded-lg bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-slate-200 hover:text-amber-400 flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <span class="hidden lg:inline">reginaldcoronado@gmail.com</span>
-          <span class="lg:hidden">Email</span>
-        </a>
-
-        <!-- Export / Render 30s Reel Button -->
-        <button id="exportBtn" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-sky-500/20 transition-all cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Render &amp; Export Reel</span>
-        </button>
+    <!-- v12 Active Directory Session Handoff Banner -->
+    <section class="ad-banner" id="ad-banner">
+      <div class="ad-meta">
+        <div>Active Session: <strong id="ad-principal">Reginald G. Coronado (rcoronado)</strong></div>
+        <div class="ad-sub" id="ad-ou-groups">OU=Leadership &amp; Admin • Group: GG-Studio-Admins • Domain: DC=coronacut,DC=studio</div>
       </div>
-    </div>
-  </header>
+      <div class="rbac-badge" id="rbac-badge">RBAC: Full Edit &amp; Export</div>
+    </section>
 
-  <!-- PERSONAL PORTFOLIO HERO & LINKEDIN PROFILE BIO SECTION -->
-  <section class="max-w-[1600px] w-full mx-auto px-3 sm:px-4 pt-4">
-    <div class="bg-studio-panel border border-studio-border rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
-      <div class="space-y-2 max-w-4xl">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            AVAILABLE FOR VIDEO EDITING &amp; POST-PRODUCTION
-          </span>
-          <span class="px-2 py-0.5 rounded text-[11px] font-mono text-slate-400 bg-studio-surface border border-studio-border">
-            LINKEDIN PROFILE INTEGRATED
-          </span>
-        </div>
-
-        <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            Reginald G. Coronado
-          </h1>
-          <!-- Editable Professional Title (Refined for LinkedIn Headline) -->
-          <p id="portfolioHeadline" class="text-sm sm:text-base font-semibold text-sky-400 mt-0.5">
-            Video Editor, Motion Designer &amp; Digital Content Creator
-          </p>
-        </div>
-
-        <!-- Short Bio (Structured cleanly for easy customization with exact LinkedIn About text) -->
-        <p id="portfolioBio" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Creative video editor and visual storyteller specializing in rhythmic pacing, dynamic transitions, color grading, and high-retention digital video content for YouTube (<span class="text-slate-100 font-medium">@UtoysTvmagz</span>) and social media platforms. Test my post-production workflow directly in the interactive <strong class="text-white">Corona Cut</strong> 30-second timeline below—trim clips, switch LUT color grades, customize lower-thirds, and export your own cut.
-        </p>
+    <!-- v13 Summary Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-sessions">0</div>
+        <div class="stat-label">Completed Cuts (Sessions)</div>
       </div>
-
-      <!-- Direct Action & Contact Card -->
-      <div class="bg-studio-surface/80 border border-studio-border rounded-xl p-3.5 flex flex-col sm:flex-row lg:flex-col justify-between gap-2.5 shrink-0 lg:w-72">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">30s Reel Target</span>
-          <span id="targetDurationText" class="font-mono text-xs font-bold text-emerald-400">00:30.0 / 00:30.0</span>
-        </div>
-        <div class="w-full h-1.5 bg-studio-bg rounded-full overflow-hidden">
-          <div id="targetProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          <button id="copyEmailBtn" class="flex-1 px-2.5 py-1.5 rounded-lg bg-studio-bg hover:bg-slate-800 border border-studio-border text-xs font-medium text-amber-400 flex items-center justify-center gap-1.5 transition-colors cursor-pointer" title="Copy reginaldcoronado@gmail.com">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            <span>Copy Email</span>
-          </button>
-          <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="flex-1 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-semibold text-sky-300 text-center transition-colors">
-            Connect &rarr;
-          </a>
-        </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-minutes">0</div>
+        <div class="stat-label">Total Focus Minutes</div>
       </div>
-    </div>
-  </section>
-
-  <!-- MAIN INTERACTIVE NLE WORKSPACE -->
-  <main class="flex-1 flex flex-col max-w-[1600px] w-full mx-auto p-3 sm:p-4 gap-4">
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-      
-      <!-- LEFT PANEL: Media Bin, Color LUTs & Clip Inspector (5 cols on lg) -->
-      <section class="lg:col-span-5 bg-studio-panel border border-studio-border rounded-2xl flex flex-col overflow-hidden">
-        <!-- Panel Tabs -->
-        <div class="flex border-b border-studio-border bg-studio-surface/60 px-2 pt-2 gap-1 overflow-x-auto">
-          <button data-tab="media" class="tab-btn active px-3 py-2 text-xs font-semibold rounded-t-lg bg-studio-panel text-white border-t border-x border-studio-border flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-            Media Bin (B-Roll)
-          </button>
-          <button data-tab="grade" class="tab-btn px-3 py-2 text-xs font-semibold rounded-t-lg text-slate-400 hover:text-slate-200 flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-            Color LUTs &amp; Titles
-          </button>
-          <button data-tab="inspector" class="tab-btn px-3 py-2 text-xs font-semibold rounded-t-lg text-slate-400 hover:text-slate-200 flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            Clip &amp; Cut Inspector
-          </button>
-        </div>
-
-        <!-- TAB 1: MEDIA BIN -->
-        <div id="tab-media" class="tab-content p-4 flex-1 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium text-slate-400">Procedural B-Roll &amp; Local Clips</span>
-            <label class="px-2.5 py-1.5 rounded-lg bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-sky-400 flex items-center gap-1.5 cursor-pointer transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              <span>+ Upload Clip (MP4/WebM)</span>
-              <input type="file" id="videoUploadInput" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
-            </label>
-          </div>
-
-          <div id="mediaBinList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[300px] overflow-y-auto pr-1">
-            <!-- Populated by JS -->
-          </div>
-
-          <div class="mt-auto pt-2.5 border-t border-studio-border flex items-center justify-between text-[11px] text-slate-400">
-            <span>Click <strong class="text-slate-200">+ Add to Timeline</strong> to stitch clips.</span>
-            <button id="loadPreset30Btn" class="text-amber-400 hover:underline font-medium cursor-pointer">Restore 30s Default Cut</button>
-          </div>
-        </div>
-
-        <!-- TAB 2: COLOR LUTs & LOWER-THIRD TITLES -->
-        <div id="tab-grade" class="tab-content hidden p-4 flex-1 flex flex-col gap-4">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Master Color Grade / LUT</label>
-              <span id="activeLutLabel" class="text-xs font-mono text-sky-400">Teal &amp; Orange Cinematic</span>
-            </div>
-            <div id="lutGrid" class="grid grid-cols-2 gap-2">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-studio-border space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Lower-Third / Title Overlay</label>
-              <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="toggleTitleOverlay" checked class="rounded bg-studio-bg border-studio-border text-sky-500 focus:ring-0" />
-                <span>Show Overlay</span>
-              </label>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div>
-                <span class="text-[11px] text-slate-400 block mb-1">Main Title / Editor Brand</span>
-                <input type="text" id="overlayTitleInput" value="REGINALD G. CORONADO // CORONA CUT" maxlength="38" class="w-full px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs text-white focus:outline-none focus:border-sky-400" />
-              </div>
-              <div>
-                <span class="text-[11px] text-slate-400 block mb-1">Subtitle / Role Tag</span>
-                <input type="text" id="overlaySubtitleInput" value="VIDEO EDITOR • MOTION DESIGN • @UTOYSTVMAGZ" maxlength="44" class="w-full px-2.5 py-1.5 rounded-lg bg-studio-bg border border-studio-border text-xs text-white focus:outline-none focus:border-sky-400" />
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] text-slate-400">Layout:</span>
-              <select id="overlayStyleSelect" class="px-2.5 py-1 rounded-lg bg-studio-bg border border-studio-border text-xs text-slate-200 focus:outline-none focus:border-sky-400">
-                <option value="lower-third">Broadcast Lower-Third (Bottom Left)</option>
-                <option value="center-cinema">Cinematic Center Title</option>
-                <option value="timecode-hud">Director Viewfinder HUD</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: CLIP & TRANSITION INSPECTOR -->
-        <div id="tab-inspector" class="tab-content hidden p-4 flex-1 flex flex-col gap-3">
-          <div id="inspectorEmpty" class="text-xs text-slate-400 py-8 text-center">
-            Select a clip on the timeline below to trim its duration or adjust incoming transitions.
-          </div>
-          <div id="inspectorControls" class="space-y-3">
-            <div class="flex items-center justify-between bg-studio-surface p-2.5 rounded-lg border border-studio-border">
-              <div>
-                <span class="text-[10px] font-mono uppercase text-slate-400">Selected Timeline Clip</span>
-                <h3 id="inspClipName" class="text-sm font-semibold text-white">01_Cyber_Grid_Intro</h3>
-              </div>
-              <span id="inspClipIndex" class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 font-mono text-xs font-bold">#1</span>
-            </div>
-
-            <!-- Trim Duration -->
-            <div class="bg-studio-bg p-3 rounded-lg border border-studio-border space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-300">Trimmed Clip Duration</span>
-                <span id="inspDurationVal" class="font-mono text-xs font-semibold text-amber-400">6.0s</span>
-              </div>
-              <input type="range" id="inspDurationSlider" min="2" max="15" step="0.5" value="6" class="w-full" />
-              <div class="flex justify-between text-[10px] font-mono text-slate-500">
-                <span>2.0s (Fast Cut)</span>
-                <span>8.0s</span>
-                <span>15.0s (Long Take)</span>
-              </div>
-            </div>
-
-            <!-- Incoming Transition -->
-            <div class="bg-studio-bg p-3 rounded-lg border border-studio-border space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-300">Incoming Cut / Transition</span>
-                <span class="text-[10px] font-mono text-slate-400">0.6s Blend</span>
-              </div>
-              <div id="transitionButtons" class="grid grid-cols-2 gap-1.5">
-                <button data-trans="cut" class="trans-choice px-2.5 py-1.5 rounded-lg text-xs font-medium border border-studio-border bg-studio-surface text-slate-200 hover:border-sky-400 cursor-pointer">Hard Cut</button>
-                <button data-trans="dissolve" class="trans-choice px-2.5 py-1.5 rounded-lg text-xs font-medium border border-studio-border bg-studio-surface text-slate-200 hover:border-sky-400 cursor-pointer">Cross Dissolve</button>
-                <button data-trans="dip" class="trans-choice px-2.5 py-1.5 rounded-lg text-xs font-medium border border-studio-border bg-studio-surface text-slate-200 hover:border-sky-400 cursor-pointer">Dip to Black</button>
-                <button data-trans="slide" class="trans-choice px-2.5 py-1.5 rounded-lg text-xs font-medium border border-studio-border bg-studio-surface text-slate-200 hover:border-sky-400 cursor-pointer">Whip Slide</button>
-              </div>
-            </div>
-
-            <!-- Reorder & Delete -->
-            <div class="flex items-center gap-2 pt-1">
-              <button id="inspMoveLeftBtn" class="flex-1 py-1.5 px-2 rounded-lg bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-slate-200 cursor-pointer">&larr; Move Earlier</button>
-              <button id="inspMoveRightBtn" class="flex-1 py-1.5 px-2 rounded-lg bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-slate-200 cursor-pointer">Move Later &rarr;</button>
-              <button id="inspDeleteBtn" class="py-1.5 px-3 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-medium text-rose-400 cursor-pointer">Remove</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- RIGHT PANEL: 16:9 Program Monitor & Transport Controls (7 cols on lg) -->
-      <section class="lg:col-span-7 bg-studio-panel border border-studio-border rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-3">
-        <div class="flex items-center justify-between text-xs">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30 font-mono text-[11px] font-semibold">PROGRAM MONITOR</span>
-            <span id="monitorActiveClipTag" class="text-slate-400 font-mono truncate max-w-[180px] sm:max-w-xs">01_Cyber_Grid_Intro</span>
-          </div>
-          <div class="flex items-center gap-2 font-mono text-[11px] text-slate-400">
-            <span>1920&times;1080</span>
-            <span>•</span>
-            <span>30 FPS</span>
-          </div>
-        </div>
-
-        <!-- 16:9 Canvas Viewport -->
-        <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-studio-border shadow-inner">
-          <canvas id="programCanvas" class="w-full h-full block"></canvas>
-
-          <!-- Broadcast Safe-Margin Guides -->
-          <div id="safeGuidesOverlay" class="pointer-events-none absolute inset-4 border border-white/15 rounded-sm hidden">
-            <div class="absolute inset-4 border border-dashed border-amber-400/25"></div>
-          </div>
-
-          <!-- Top-Right Active LUT Badge -->
-          <div class="pointer-events-none absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-sm border border-white/10">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="monitorLutBadge" class="font-mono text-[10px] text-slate-200 uppercase">LUT: TEAL &amp; ORANGE</span>
-          </div>
-        </div>
-
-        <!-- Transport & Timecode Bar -->
-        <div class="bg-studio-surface border border-studio-border rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="timecodeDisplay" class="font-mono text-sm sm:text-base font-bold text-sky-400 tracking-wider bg-studio-bg px-2.5 py-1 rounded-lg border border-studio-border">00:00:00:00</span>
-            <span class="font-mono text-xs text-slate-500">/</span>
-            <span id="totalTimecodeDisplay" class="font-mono text-xs sm:text-sm text-slate-300">00:00:30:00</span>
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <button id="skipStartBtn" title="Jump to Start" class="p-2 rounded-lg bg-studio-bg hover:bg-slate-700 border border-studio-border text-slate-300 cursor-pointer transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-            </button>
-
-            <button id="playPauseBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-600/20 cursor-pointer transition-all">
-              <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-              <span id="playBtnLabel">PLAY REEL</span>
-            </button>
-
-            <button id="loopToggleBtn" title="Toggle Loop Playback" class="px-2.5 py-2 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-mono font-medium flex items-center gap-1 cursor-pointer transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>LOOP</span>
-            </button>
-
-            <button id="safeGuidesBtn" title="Toggle Broadcast Safe Margins" class="px-2.5 py-2 rounded-lg bg-studio-bg hover:bg-slate-700 border border-studio-border text-slate-400 text-xs font-mono cursor-pointer transition-colors">
-              SAFE
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- LOWER SECTION: Full-Width Multi-Clip NLE Timeline & Stitcher -->
-    <section class="bg-studio-panel border border-studio-border rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
-            Sequence Timeline (V1 + GFX Track)
-          </h2>
-          <span class="hidden sm:inline text-xs text-slate-400">Click or drag anywhere on the ruler or track to scrub playhead</span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="clearTimelineBtn" class="px-2.5 py-1 rounded-lg bg-studio-surface hover:bg-rose-500/20 border border-studio-border hover:border-rose-500/40 text-xs text-slate-300 hover:text-rose-300 transition-colors cursor-pointer">
-            Clear Track
-          </button>
-          <button id="autoFill30Btn" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-medium text-amber-300 transition-colors cursor-pointer">
-            Auto-Stitch 30s Sequence
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Scrubbing Ruler & Tracks -->
-      <div class="relative bg-studio-bg border border-studio-border rounded-xl overflow-hidden select-none">
-        <!-- Timecode Ruler -->
-        <div id="timelineRuler" class="h-7 bg-studio-surface border-b border-studio-border relative cursor-ew-resize flex items-end px-2">
-          <div id="rulerTicksContainer" class="w-full h-full relative"></div>
-          <!-- 30s Target Marker Flag -->
-          <div id="targetMarkerFlag" class="absolute top-0 bottom-0 border-l-2 border-dashed border-emerald-400/80 pointer-events-none z-10 flex items-start">
-            <span class="bg-emerald-500 text-slate-950 font-mono font-bold text-[9px] px-1 rounded-br">30s TARGET</span>
-          </div>
-        </div>
-
-        <!-- Track V1 & GFX Track -->
-        <div id="timelineTrackArea" class="relative min-h-[112px] p-2 timeline-grid-bg cursor-pointer flex flex-col justify-center gap-2">
-          <div id="timelineClipsRow" class="relative w-full h-16 flex items-center gap-1">
-            <!-- Clip blocks rendered dynamically by JS -->
-          </div>
-
-          <!-- GFX Track -->
-          <div class="w-full h-6 rounded bg-sky-500/10 border border-sky-500/30 px-2.5 flex items-center justify-between text-[11px] font-mono text-sky-300">
-            <span class="truncate">GFX1 // TITLE OVERLAY: <strong id="timelineOverlayPreviewText">REGINALD G. CORONADO // CORONA CUT</strong></span>
-            <span class="text-[10px] text-sky-400/80 shrink-0">FULL SEQUENCE</span>
-          </div>
-
-          <!-- Playhead Needle -->
-          <div id="timelinePlayhead" class="absolute top-0 bottom-0 w-0.5 bg-rose-500 pointer-events-none z-20 shadow-[0_0_8px_rgba(244,63,94,0.8)]" style="left: 8px;">
-            <div class="w-3 h-3 -ml-[5px] -mt-0.5 bg-rose-500 rotate-45 rounded-xs"></div>
-          </div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-active-mode">FOCUS (25m)</div>
+        <div class="stat-label">Current Timeline Mode</div>
       </div>
     </section>
-  </main>
 
-  <!-- FOOTER: Contact Links + Privacy & Copyright Notice -->
-  <footer class="bg-studio-panel border-t border-studio-border mt-4">
-    <div class="max-w-[1600px] mx-auto px-4 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="space-y-1 max-w-3xl">
-        <p class="text-slate-200 font-semibold">
-          &copy; 2026 Reginald G. Coronado &mdash; CORONA CUT Interactive Video Editor Portfolio
-        </p>
-        <p class="leading-relaxed">
-          <strong class="text-slate-300">Privacy &amp; Copyright Notice:</strong> All demo B-roll clips are procedurally generated in real time via HTML5 Canvas, and all application source code is 100% original. Any video files you upload to test the timeline are processed strictly locally inside your browser and are never uploaded, stored, or transmitted to any server.
-        </p>
+    <!-- v13 Pomodoro Focus Timer -->
+    <section class="workspace">
+      <input type="text" id="scene-name" class="scene-input" placeholder="Enter Scene / Edit Cut Name (e.g., Intro Color Grade)" />
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="controls">
+        <button class="btn-primary" id="btn-start" onclick="startTimer()">Start Cut</button>
+        <button class="btn-secondary" id="btn-pause" onclick="pauseTimer()">Pause</button>
+        <button class="btn-secondary" id="btn-reset" onclick="resetTimer()">Reset</button>
+        <button class="btn-secondary" id="btn-mode" onclick="toggleMode()">Switch Focus / Break</button>
+        <button class="btn-secondary" id="btn-export" onclick="exportCSV()">Export CSV Log</button>
       </div>
+    </section>
 
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="mailto:reginaldcoronado@gmail.com" class="text-slate-300 hover:text-amber-400 transition-colors">reginaldcoronado@gmail.com</a>
-        <span class="text-slate-600">&bull;</span>
-        <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-400 transition-colors">LinkedIn</a>
-        <span class="text-slate-600">&bull;</span>
-        <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 transition-colors">YouTube (@UtoysTvmagz)</a>
+    <!-- Session Audit & Cut Log -->
+    <section class="log-panel">
+      <div class="log-header">
+        <h2>Completed Cut &amp; Session Audit Log</h2>
+        <button class="btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="clearLogs()">Clear Logs</button>
       </div>
-    </div>
-  </footer>
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Principal</th>
+            <th>Scene / Cut</th>
+            <th>Mode</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody id="log-table-body">
+          <tr><td colspan="5" style="color:var(--muted);text-align:center;">No completed cuts recorded yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-  <!-- RENDER / EXPORT MODAL -->
-  <div id="exportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-studio-panel border border-studio-border rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
-          <h3 class="font-bold text-base text-white">Rendering Stitched Showreel</h3>
-        </div>
-        <button id="closeExportModalBtn" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
-      </div>
-
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Compositing your stitched timeline, color LUT, transitions, and lower-third graphics into a downloadable WebM video file and EDL cut summary...
-      </p>
-
-      <div class="space-y-1.5">
-        <div class="flex justify-between font-mono text-xs">
-          <span id="exportPhaseText" class="text-sky-400">Compositing frames...</span>
-          <span id="exportPercentText" class="text-white font-bold">0%</span>
-        </div>
-        <div class="w-full h-2.5 bg-studio-bg rounded-full overflow-hidden border border-studio-border">
-          <div id="exportProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-150" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Download Ready Box -->
-      <div id="exportCompleteBox" class="hidden pt-2 border-t border-studio-border space-y-3">
-        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 flex items-center gap-2">
-          <svg class="w-5 h-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>Master reel encoded! Choose your download format below.</span>
-        </div>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <a id="downloadReelLink" download="corona_cut_reel.webm" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs text-center shadow-lg shadow-emerald-600/20 cursor-pointer">
-            Download .WebM Video
-          </a>
-          <a id="downloadEdlLink" download="corona_cut_edl.txt" class="py-2.5 px-3 rounded-xl bg-studio-surface hover:bg-slate-700 border border-studio-border text-xs font-medium text-sky-300 text-center cursor-pointer">
-            EDL Cut Sheet
-          </a>
-          <button id="doneExportBtn" class="py-2.5 px-3 rounded-xl bg-studio-bg hover:bg-slate-800 border border-studio-border text-xs font-medium text-slate-300 cursor-pointer">
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION (Replaces alert) -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
-    <div class="bg-studio-surface border border-studio-border text-white px-4 py-2.5 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-      <span id="toastMessage">Action completed</span>
-    </div>
+    <footer>
+      Hosted on <a href="https://reginaldcoronado22.github.io/" target="_blank">reginaldcoronado22.github.io</a><br />
+      Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> |
+      <a href="https://www.linkedin.com/in/regcor2726" target="_blank">LinkedIn</a> |
+      <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank">YouTube (@UtoysTvmagz)</a>
+    </footer>
   </div>
 
   <script>
-    /**
-     * CORONA CUT // Reginald G. Coronado Interactive Video Editor Portfolio
-     * 100% self-contained client-side NLE engine with procedural B-roll generators,
-     * local video upload support, live LUT grading, transitions, and WebM/EDL export.
-     */
-
-    // =========================================================================
-    // 1. PROCEDURAL SYNTHETIC B-ROLL LIBRARY (ZERO EXTERNAL MEDIA DEPENDENCIES)
-    // =========================================================================
-    const SYNTHETIC_CLIPS = [
-      {
-        id: 'clip_cyber_grid',
-        name: '01_Cyber_Grid_Intro',
-        tag: 'VFX / 3D MOTION',
-        defaultDuration: 6.0,
-        accent: '#38bdf8',
-        type: 'synthetic',
-        render: (ctx, w, h, localTime) => {
-          const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, '#070b19');
-          grad.addColorStop(0.55, '#111d42');
-          grad.addColorStop(1, '#090d16');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          const pulse = 1 + Math.sin(localTime * 4) * 0.06;
-          const sunRadius = Math.min(w, h) * 0.22 * pulse;
-          const sunGrad = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.42, sunRadius * 1.4);
-          sunGrad.addColorStop(0, '#7dd3fc');
-          sunGrad.addColorStop(0.5, '#0284c7');
-          sunGrad.addColorStop(1, 'rgba(2, 132, 199, 0)');
-          ctx.fillStyle = sunGrad;
-          ctx.beginPath();
-          ctx.arc(w * 0.5, h * 0.42, sunRadius * 1.4, 0, Math.PI * 2);
-          ctx.fill();
-
-          const horizonY = h * 0.52;
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-          ctx.lineWidth = 1.5;
-          const speedOffset = (localTime * 80) % 40;
-          for (let y = horizonY; y < h; y += 22) {
-            const yy = y + (speedOffset * ((y - horizonY) / (h - horizonY)));
-            ctx.beginPath();
-            ctx.moveTo(0, yy);
-            ctx.lineTo(w, yy);
-            ctx.stroke();
-          }
-          for (let i = -8; i <= 8; i++) {
-            ctx.beginPath();
-            ctx.moveTo(w * 0.5 + i * 35, horizonY);
-            ctx.lineTo(w * 0.5 + i * 160, h);
-            ctx.stroke();
-          }
-
-          ctx.fillStyle = 'rgba(255,255,255,0.92)';
-          ctx.font = '700 28px monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('CORONA CUT // SEQUENCE 01', w * 0.5, h * 0.44);
-          ctx.font = '600 13px monospace';
-          ctx.fillStyle = '#7dd3fc';
-          ctx.fillText('DYNAMIC CAMERA TRACKING & 3D COMPOSITE', w * 0.5, h * 0.44 + 26);
-        }
-      },
-      {
-        id: 'clip_kinetic_wave',
-        name: '02_Kinetic_Wave_BRoll',
-        tag: 'COLOR & RHYTHM',
-        defaultDuration: 8.0,
-        accent: '#10b981',
-        type: 'synthetic',
-        render: (ctx, w, h, localTime) => {
-          ctx.fillStyle = '#091514';
-          ctx.fillRect(0, 0, w, h);
-
-          const layers = 6;
-          for (let l = 0; l < layers; l++) {
-            ctx.beginPath();
-            const hue = 155 + l * 14;
-            ctx.strokeStyle = `hsla(${hue}, 85%, 55%, ${0.25 + l * 0.1})`;
-            ctx.lineWidth = 3 + l * 1.2;
-
-            for (let x = 0; x <= w; x += 16) {
-              const freq = 0.008 + l * 0.0015;
-              const amp = 45 + l * 14;
-              const y = h * 0.5 +
-                Math.sin(x * freq + localTime * (2.2 + l * 0.35) + l) * amp +
-                Math.cos(x * 0.004 - localTime * 1.5) * 25;
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.stroke();
-          }
-
-          for (let i = 0; i < 18; i++) {
-            const px = ((i * 97 + localTime * (40 + (i % 5) * 15)) % (w + 60)) - 30;
-            const py = h * 0.2 + ((i * 53) % (h * 0.6)) + Math.sin(localTime * 2 + i) * 18;
-            ctx.fillStyle = i % 2 === 0 ? 'rgba(16, 185, 129, 0.35)' : 'rgba(52, 211, 153, 0.22)';
-            ctx.beginPath();
-            ctx.arc(px, py, 4 + (i % 4) * 3, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.fillStyle = '#ecfdf5';
-          ctx.font = '700 26px sans-serif';
-          ctx.textAlign = 'left';
-          ctx.fillText('FLUID PACING & SPEED RAMPS', 48, h * 0.24);
-          ctx.fillStyle = '#6ee7b7';
-          ctx.font = '600 13px monospace';
-          ctx.fillText('OPTICAL FLOW // 120FPS CONFORMED', 48, h * 0.24 + 24);
-        }
-      },
-      {
-        id: 'clip_neon_pulse',
-        name: '03_Neon_Pulse_Action',
-        tag: 'BEAT SYNC CUT',
-        defaultDuration: 10.0,
-        accent: '#f59e0b',
-        type: 'synthetic',
-        render: (ctx, w, h, localTime) => {
-          const beat = Math.abs(Math.sin(localTime * Math.PI * 2.2));
-          ctx.fillStyle = '#140c18';
-          ctx.fillRect(0, 0, w, h);
-
-          const cx = w * 0.5;
-          const cy = h * 0.5;
-          for (let r = 1; r <= 5; r++) {
-            const radius = ((r * 65 + localTime * 90) % 340);
-            const alpha = Math.max(0, 1 - radius / 340) * 0.55;
-            ctx.strokeStyle = r % 2 === 0 ? `rgba(245, 158, 11, ${alpha})` : `rgba(244, 63, 94, ${alpha})`;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(localTime * 0.7);
-          const boxSize = 110 + beat * 35;
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(-boxSize / 2, -boxSize / 2, boxSize, boxSize);
-          ctx.rotate(-localTime * 1.4);
-          ctx.strokeStyle = '#fb7185';
-          ctx.strokeRect(-boxSize * 0.65, -boxSize * 0.65, boxSize * 1.3, boxSize * 1.3);
-          ctx.restore();
-
-          const barCount = 28;
-          const barW = (w - 120) / barCount;
-          for (let b = 0; b < barCount; b++) {
-            const mag = Math.abs(Math.sin(localTime * 7 + b * 0.55) * Math.cos(localTime * 3.2 - b * 0.2));
-            const bh = 14 + mag * 75;
-            ctx.fillStyle = b % 3 === 0 ? '#f59e0b' : '#f43f5e';
-            ctx.fillRect(60 + b * barW, h - 42 - bh, barW - 4, bh);
-          }
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 24px monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('SOUND DESIGN & BEAT-SYNC EDITING', cx, 56);
-        }
-      },
-      {
-        id: 'clip_minimal_outro',
-        name: '04_Minimal_Outro_Card',
-        tag: 'BRAND END CARD',
-        defaultDuration: 6.0,
-        accent: '#a855f7',
-        type: 'synthetic',
-        render: (ctx, w, h, localTime, duration) => {
-          const grad = ctx.createLinearGradient(0, 0, w, h);
-          grad.addColorStop(0, '#0f1117');
-          grad.addColorStop(1, '#1e1b2e');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          const progress = Math.min(1, localTime / Math.max(0.1, duration));
-          ctx.fillStyle = 'rgba(255,255,255,0.08)';
-          ctx.fillRect(w * 0.25, h * 0.64, w * 0.5, 4);
-          ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(w * 0.25, h * 0.64, w * 0.5 * progress, 4);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 30px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('REGINALD G. CORONADO', w * 0.5, h * 0.44);
-
-          ctx.fillStyle = '#fbbf24';
-          ctx.font = '600 14px monospace';
-          ctx.fillText('LINKEDIN.COM/IN/REGCOR2726  •  @UTOYSTVMAGZ', w * 0.5, h * 0.53);
-        }
-      }
-    ];
-
-    const COLOR_LUTS = [
-      { id: 'rec709', name: 'Rec.709 Clean', filter: 'none', badge: 'REC.709 CLEAN', swatch: 'from-slate-400 to-slate-200' },
-      { id: 'teal-orange', name: 'Teal & Orange Cinematic', filter: 'contrast(1.14) saturate(1.25) hue-rotate(-6deg)', badge: 'TEAL & ORANGE', swatch: 'from-sky-400 to-amber-500' },
-      { id: 'moody-noir', name: 'Moody Noir', filter: 'grayscale(0.85) contrast(1.35) brightness(0.92)', badge: 'MOODY NOIR', swatch: 'from-zinc-800 to-zinc-400' },
-      { id: 'vintage-16mm', name: 'Vintage 16mm Film', filter: 'sepia(0.32) contrast(1.08) saturate(1.15) brightness(0.96)', badge: 'VINTAGE 16MM', swatch: 'from-amber-700 to-yellow-500' }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
-    const state = {
-      mediaLibrary: [...SYNTHETIC_CLIPS],
-      timeline: [],
-      selectedClipUid: null,
-      currentTime: 0,
-      isPlaying: false,
-      loop: true,
-      activeLutId: 'teal-orange',
-      overlay: {
-        enabled: true,
-        title: 'REGINALD G. CORONADO // CORONA CUT',
-        subtitle: 'VIDEO EDITOR • MOTION DESIGN • @UTOYSTVMAGZ',
-        style: 'lower-third'
-      },
-      showSafeGuides: false,
-      lastFrameTimestamp: 0
+    // --- 1. v12 Active Directory Session & RBAC Resolution ---
+    let activePrincipal = {
+      displayName: 'Reginald G. Coronado',
+      samAccountName: 'rcoronado',
+      ou: 'OU=Leadership & Admin',
+      groups: ['GG-Studio-Admins'],
+      status: 'Enabled'
     };
 
-    const programCanvas = document.getElementById('programCanvas');
-    const ctx = programCanvas.getContext('2d');
-    const mediaBinList = document.getElementById('mediaBinList');
-    const timelineClipsRow = document.getElementById('timelineClipsRow');
-    const timelinePlayhead = document.getElementById('timelinePlayhead');
-    const timelineTrackArea = document.getElementById('timelineTrackArea');
-    const timelineRuler = document.getElementById('timelineRuler');
-    const rulerTicksContainer = document.getElementById('rulerTicksContainer');
-    const targetMarkerFlag = document.getElementById('targetMarkerFlag');
-
-    // =========================================================================
-    // 3. INITIALIZATION & DEFAULT 30-SECOND SEQUENCE
-    // =========================================================================
-    function generateUid() {
-      return 'tl_' + Math.random().toString(36).substring(2, 9);
-    }
-
-    function loadDefault30SecondSequence() {
-      state.timeline = [
-        { uid: generateUid(), mediaId: 'clip_cyber_grid', duration: 6.0, transition: 'cut' },
-        { uid: generateUid(), mediaId: 'clip_kinetic_wave', duration: 8.0, transition: 'dissolve' },
-        { uid: generateUid(), mediaId: 'clip_neon_pulse', duration: 10.0, transition: 'slide' },
-        { uid: generateUid(), mediaId: 'clip_minimal_outro', duration: 6.0, transition: 'dip' }
-      ];
-      state.selectedClipUid = state.timeline[0].uid;
-      state.currentTime = 0;
-      syncAllUI();
-    }
-
-    function getTotalDuration() {
-      return state.timeline.reduce((acc, item) => acc + item.duration, 0);
-    }
-
-    function getMediaById(id) {
-      return state.mediaLibrary.find(m => m.id === id) || SYNTHETIC_CLIPS[0];
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      document.getElementById('toastMessage').textContent = msg;
-      box.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        box.classList.add('opacity-0', 'translate-y-2');
-      }, 2400);
-    }
-
-    // =========================================================================
-    // 4. UI RENDERING (MEDIA BIN, LUTS, TIMELINE, INSPECTOR)
-    // =========================================================================
-    function renderMediaBin() {
-      mediaBinList.innerHTML = '';
-      state.mediaLibrary.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'bg-studio-bg border border-studio-border hover:border-slate-500 rounded-xl p-2.5 flex flex-col justify-between gap-2 transition-all';
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold uppercase mb-1" style="background:${item.accent}22; color:${item.accent}">${item.tag}</span>
-              <h4 class="text-xs font-semibold text-white truncate" title="${item.name}">${item.name}</h4>
-            </div>
-            <span class="font-mono text-[11px] text-slate-400 bg-studio-surface px-1.5 py-0.5 rounded shrink-0">${item.defaultDuration.toFixed(1)}s</span>
-          </div>
-          <button class="add-clip-btn w-full py-1.5 px-2 rounded-lg bg-studio-surface hover:bg-sky-500 text-slate-200 hover:text-slate-950 text-xs font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer">
-            <span>+ Add to Timeline</span>
-          </button>
-        `;
-        card.querySelector('.add-clip-btn').addEventListener('click', () => {
-          const newClip = {
-            uid: generateUid(),
-            mediaId: item.id,
-            duration: item.defaultDuration,
-            transition: state.timeline.length > 0 ? 'dissolve' : 'cut'
-          };
-          state.timeline.push(newClip);
-          state.selectedClipUid = newClip.uid;
-          syncAllUI();
-          showToast(`Added "${item.name}" (+${item.defaultDuration.toFixed(1)}s)`);
-        });
-        mediaBinList.appendChild(card);
-      });
-    }
-
-    function renderLutGrid() {
-      const lutGrid = document.getElementById('lutGrid');
-      lutGrid.innerHTML = '';
-      COLOR_LUTS.forEach(lut => {
-        const active = lut.id === state.activeLutId;
-        const btn = document.createElement('button');
-        btn.className = `p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-          active ? 'bg-sky-500/15 border-sky-400 text-white' : 'bg-studio-bg border-studio-border text-slate-300 hover:border-slate-500'
-        }`;
-        btn.innerHTML = `
-          <span class="w-5 h-5 rounded-full bg-gradient-to-br ${lut.swatch} shrink-0 border border-white/20"></span>
-          <span class="text-xs font-medium leading-tight">${lut.name}</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.activeLutId = lut.id;
-          document.getElementById('activeLutLabel').textContent = lut.name;
-          document.getElementById('monitorLutBadge').textContent = `LUT: ${lut.badge}`;
-          renderLutGrid();
-        });
-        lutGrid.appendChild(btn);
-      });
-    }
-
-    function renderTimeline() {
-      const totalDuration = getTotalDuration();
-      const displayScaleDuration = Math.max(30, totalDuration);
-
-      const targetPct = Math.min(100, (30 / displayScaleDuration) * 100);
-      targetMarkerFlag.style.left = `${targetPct}%`;
-
-      rulerTicksContainer.innerHTML = '';
-      const step = displayScaleDuration <= 40 ? 5 : 10;
-      for (let t = 0; t <= displayScaleDuration; t += step) {
-        const pct = (t / displayScaleDuration) * 100;
-        const tick = document.createElement('div');
-        tick.className = 'absolute bottom-0 flex flex-col items-start pointer-events-none';
-        tick.style.left = `${pct}%`;
-        tick.innerHTML = `
-          <span class="font-mono text-[9px] text-slate-400 -translate-x-1/2 mb-0.5">${t}s</span>
-          <div class="w-px h-2 bg-slate-500"></div>
-        `;
-        rulerTicksContainer.appendChild(tick);
-      }
-
-      timelineClipsRow.innerHTML = '';
-      if (state.timeline.length === 0) {
-        timelineClipsRow.innerHTML = `
-          <div class="w-full h-full rounded-lg border border-dashed border-studio-border flex items-center justify-center text-xs text-slate-500">
-            Timeline is empty — click "+ Add to Timeline" in the Media Bin or "Auto-Stitch 30s Sequence"
-          </div>
-        `;
-        return;
-      }
-
-      state.timeline.forEach((clip, idx) => {
-        const media = getMediaById(clip.mediaId);
-        const widthPct = (clip.duration / displayScaleDuration) * 100;
-        const isSelected = clip.uid === state.selectedClipUid;
-
-        const block = document.createElement('div');
-        block.style.width = `${widthPct}%`;
-        block.style.borderColor = isSelected ? '#ffffff' : media.accent;
-        block.style.backgroundColor = `${media.accent}26`;
-        block.className = `h-full rounded-lg border-2 px-2 py-1.5 flex flex-col justify-between relative overflow-hidden transition-all cursor-pointer group ${
-          isSelected ? 'ring-2 ring-sky-400/50 z-10' : 'opacity-90 hover:opacity-100'
-        }`;
-
-        const transLabels = { cut: 'CUT', dissolve: 'DISSOLVE', dip: 'DIP', slide: 'SLIDE' };
-
-        block.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-mono text-[10px] font-bold text-white truncate">${idx + 1}. ${media.name}</span>
-            <span class="font-mono text-[10px] px-1 rounded bg-black/50 text-slate-200 shrink-0">${clip.duration.toFixed(1)}s</span>
-          </div>
-          <div class="flex items-center justify-between gap-1">
-            ${idx > 0 ? `<span class="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-black/60 text-amber-300 border border-amber-400/30">${transLabels[clip.transition] || 'CUT'}</span>` : '<span class="text-[9px] font-mono text-slate-400">START</span>'}
-            <div class="hidden sm:flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button data-act="left" title="Move Earlier" class="px-1 bg-black/70 hover:bg-black text-white rounded text-[10px]">&larr;</button>
-              <button data-act="right" title="Move Later" class="px-1 bg-black/70 hover:bg-black text-white rounded text-[10px]">&rarr;</button>
-              <button data-act="del" title="Remove Clip" class="px-1 bg-rose-600/80 hover:bg-rose-600 text-white rounded text-[10px]">&times;</button>
-            </div>
-          </div>
-        `;
-
-        block.addEventListener('click', (e) => {
-          const act = e.target.getAttribute('data-act');
-          if (act === 'left') {
-            e.stopPropagation();
-            moveClip(clip.uid, -1);
-            return;
-          }
-          if (act === 'right') {
-            e.stopPropagation();
-            moveClip(clip.uid, 1);
-            return;
-          }
-          if (act === 'del') {
-            e.stopPropagation();
-            removeClip(clip.uid);
-            return;
-          }
-          state.selectedClipUid = clip.uid;
-          switchTab('inspector');
-          syncAllUI();
-        });
-
-        timelineClipsRow.appendChild(block);
-      });
-    }
-
-    function renderInspector() {
-      const emptyEl = document.getElementById('inspectorEmpty');
-      const ctrlEl = document.getElementById('inspectorControls');
-      const idx = state.timeline.findIndex(c => c.uid === state.selectedClipUid);
-
-      if (idx === -1) {
-        emptyEl.classList.remove('hidden');
-        ctrlEl.classList.add('hidden');
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-      ctrlEl.classList.remove('hidden');
-
-      const clip = state.timeline[idx];
-      const media = getMediaById(clip.mediaId);
-
-      document.getElementById('inspClipName').textContent = media.name;
-      document.getElementById('inspClipIndex').textContent = `#${idx + 1} of ${state.timeline.length}`;
-      document.getElementById('inspDurationVal').textContent = `${clip.duration.toFixed(1)}s`;
-      document.getElementById('inspDurationSlider').value = clip.duration;
-
-      document.querySelectorAll('.trans-choice').forEach(btn => {
-        const t = btn.getAttribute('data-trans');
-        if (t === clip.transition) {
-          btn.classList.add('border-sky-400', 'bg-sky-500/20', 'text-white');
-        } else {
-          btn.classList.remove('border-sky-400', 'bg-sky-500/20', 'text-white');
+    function resolveActiveDirectorySession() {
+      const params = new URLSearchParams(window.location.search);
+      const storedRaw = localStorage.getItem('coronacut_active_session');
+      if (storedRaw) {
+        try {
+          const parsed = JSON.parse(storedRaw);
+          activePrincipal = { ...activePrincipal, ...parsed };
+        } catch (e) {
+          console.warn('Could not parse coronacut_active_session', e);
         }
-      });
+      }
+      // Override from URL query params if launched directly from active-directory.html
+      if (params.get('user')) activePrincipal.samAccountName = params.get('user');
+      if (params.get('name')) activePrincipal.displayName = params.get('name');
+      if (params.get('ou')) activePrincipal.ou = params.get('ou');
+      if (params.get('status')) activePrincipal.status = params.get('status');
+
+      applyRbacPolicy();
     }
 
-    function updateTargetProgressBadge() {
-      const total = getTotalDuration();
-      const target = 30.0;
-      const pct = Math.min(100, (total / target) * 100);
-      const bar = document.getElementById('targetProgressBar');
-      const txt = document.getElementById('targetDurationText');
+    function applyRbacPolicy() {
+      const banner = document.getElementById('ad-banner');
+      const badge = document.getElementById('rbac-badge');
+      document.getElementById('ad-principal').textContent = `${activePrincipal.displayName} (${activePrincipal.samAccountName})`;
+      document.getElementById('ad-ou-groups').textContent = `${activePrincipal.ou} • Status: ${activePrincipal.status} • DC=coronacut,DC=studio`;
 
-      bar.style.width = `${pct}%`;
+      const isDisabled = String(activePrincipal.status).toLowerCase() === 'disabled';
+      const isGuest = String(activePrincipal.ou).includes('Client Review') ||
+                      (Array.isArray(activePrincipal.groups) && activePrincipal.groups.includes('GG-Client-Reviewers'));
 
-      if (total >= target) {
-        bar.className = 'h-full bg-emerald-500 transition-all duration-300';
-        txt.className = 'font-mono text-xs font-bold text-emerald-400';
-        txt.textContent = `00:${total.toFixed(1).padStart(4, '0')} / 00:30.0 (Ready)`;
+      if (isDisabled) {
+        banner.className = 'ad-banner locked';
+        badge.className = 'rbac-badge locked';
+        badge.textContent = 'Event 4625: Account Disabled (Locked)';
+        setControlsEnabled(false, false);
+      } else if (isGuest) {
+        banner.className = 'ad-banner restricted';
+        badge.className = 'rbac-badge restricted';
+        badge.textContent = 'RBAC: Read-Only Reviewer';
+        setControlsEnabled(false, true);
       } else {
-        bar.className = 'h-full bg-amber-500 transition-all duration-300';
-        txt.className = 'font-mono text-xs font-bold text-amber-400';
-        const remaining = (target - total).toFixed(1);
-        txt.textContent = `00:${total.toFixed(1).padStart(4, '0')} / 00:30.0 (-${remaining}s)`;
+        banner.className = 'ad-banner';
+        badge.className = 'rbac-badge';
+        badge.textContent = 'RBAC: Full Edit & Export';
+        setControlsEnabled(true, true);
       }
-
-      document.getElementById('totalTimecodeDisplay').textContent = formatTimecode(total);
     }
 
-    function syncAllUI() {
-      const total = getTotalDuration();
-      if (state.currentTime > total) state.currentTime = 0;
-      renderMediaBin();
-      renderLutGrid();
-      renderTimeline();
-      renderInspector();
-      updateTargetProgressBadge();
-      updatePlayheadPosition();
+    function setControlsEnabled(canEdit, canExport) {
+      document.getElementById('btn-start').disabled = !canEdit;
+      document.getElementById('btn-pause').disabled = !canEdit;
+      document.getElementById('btn-reset').disabled = !canEdit;
+      document.getElementById('btn-mode').disabled = !canEdit;
+      document.getElementById('scene-name').disabled = !canEdit;
+      document.getElementById('btn-export').disabled = !canExport;
     }
 
-    // =========================================================================
-    // 5. TIMELINE EDITING OPERATIONS
-    // =========================================================================
-    function moveClip(uid, direction) {
-      const idx = state.timeline.findIndex(c => c.uid === uid);
-      if (idx === -1) return;
-      const newIdx = idx + direction;
-      if (newIdx < 0 || newIdx >= state.timeline.length) return;
-      const temp = state.timeline[idx];
-      state.timeline[idx] = state.timeline[newIdx];
-      state.timeline[newIdx] = temp;
-      syncAllUI();
+    // --- 2. v13 Pomodoro Timer, Stats Bar & CSV Export ---
+    let isFocusMode = true;
+    let durationMinutes = 25;
+    let timeLeft = durationMinutes * 60;
+    let timerId = null;
+    let sessionLogs = JSON.parse(localStorage.getItem('coronaCutV13Logs')) || [];
+
+    function updateStatsBar() {
+      const completedFocus = sessionLogs.filter(log => log.mode === 'Focus');
+      const totalMins = completedFocus.reduce((sum, log) => sum + (Number(log.duration) || 0), 0);
+      document.getElementById('stat-sessions').textContent = completedFocus.length;
+      document.getElementById('stat-minutes').textContent = totalMins;
+      document.getElementById('stat-active-mode').textContent = isFocusMode ? 'FOCUS (25m)' : 'BREAK (5m)';
     }
 
-    function removeClip(uid) {
-      state.timeline = state.timeline.filter(c => c.uid !== uid);
-      if (state.selectedClipUid === uid) {
-        state.selectedClipUid = state.timeline[0]?.uid || null;
+    function renderLogTable() {
+      const tbody = document.getElementById('log-table-body');
+      if (sessionLogs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;">No completed cuts recorded yet.</td></tr>';
+        return;
       }
-      syncAllUI();
-      showToast('Removed clip from sequence');
+      tbody.innerHTML = sessionLogs.slice().reverse().map(log => `
+        <tr>
+          <td>${log.timestamp}</td>
+          <td><strong>${log.principal || 'rcoronado'}</strong></td>
+          <td>${log.scene}</td>
+          <td>${log.mode}</td>
+          <td>${log.duration} min</td>
+        </tr>
+      `).join('');
     }
 
-    // =========================================================================
-    // 6. CANVAS COMPOSITING ENGINE
-    // =========================================================================
-    function formatTimecode(seconds) {
-      const hrs = Math.floor(seconds / 3600);
-      const mins = Math.floor((seconds % 3600) / 60);
-      const secs = Math.floor(seconds % 60);
-      const frames = Math.floor((seconds % 1) * 30);
-      return [hrs, mins, secs, frames].map(v => String(v).padStart(2, '0')).join(':');
+    function renderDisplay() {
+      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const secs = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
     }
 
-    function updatePlayheadPosition() {
-      const total = getTotalDuration();
-      const displayScaleDuration = Math.max(30, total);
-      const pct = Math.min(100, (state.currentTime / displayScaleDuration) * 100);
-      timelinePlayhead.style.left = `calc(${pct}% + 8px)`;
-      document.getElementById('timecodeDisplay').textContent = formatTimecode(state.currentTime);
-    }
-
-    function renderSingleClipFrame(targetCtx, w, h, clip, localTime) {
-      const media = getMediaById(clip.mediaId);
-      if (media.type === 'synthetic') {
-        media.render(targetCtx, w, h, localTime, clip.duration);
-      } else if (media.type === 'video' && media.videoEl) {
-        const vid = media.videoEl;
-        if (vid.readyState >= 2) {
-          const targetVidTime = localTime % (vid.duration || 1);
-          if (Math.abs(vid.currentTime - targetVidTime) > 0.08) {
-            vid.currentTime = targetVidTime;
-          }
-          const scale = Math.max(w / vid.videoWidth, h / vid.videoHeight);
-          const dw = vid.videoWidth * scale;
-          const dh = vid.videoHeight * scale;
-          targetCtx.drawImage(vid, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    function startTimer() {
+      if (timerId !== null) return;
+      timerId = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          renderDisplay();
         } else {
-          targetCtx.fillStyle = '#111827';
-          targetCtx.fillRect(0, 0, w, h);
+          clearInterval(timerId);
+          timerId = null;
+          recordSession();
+          resetTimer();
         }
-      }
+      }, 1000);
     }
 
-    function drawOverlayGraphics(targetCtx, w, h) {
-      if (!state.overlay.enabled) return;
-      const title = state.overlay.title.trim();
-      const sub = state.overlay.subtitle.trim();
-      if (!title && !sub) return;
-
-      targetCtx.save();
-      if (state.overlay.style === 'lower-third') {
-        const boxX = 36;
-        const boxY = h - 96;
-        targetCtx.fillStyle = '#38bdf8';
-        targetCtx.fillRect(boxX, boxY, 5, 56);
-
-        targetCtx.fillStyle = 'rgba(11, 13, 18, 0.85)';
-        targetCtx.fillRect(boxX + 5, boxY, Math.max(350, title.length * 12.5), 56);
-
-        targetCtx.fillStyle = '#ffffff';
-        targetCtx.font = '700 17px sans-serif';
-        targetCtx.textAlign = 'left';
-        targetCtx.fillText(title, boxX + 18, boxY + 24);
-
-        targetCtx.fillStyle = '#fbbf24';
-        targetCtx.font = '600 11px monospace';
-        targetCtx.fillText(sub, boxX + 18, boxY + 44);
-      } else if (state.overlay.style === 'center-cinema') {
-        targetCtx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-        targetCtx.fillRect(0, h * 0.4, w, h * 0.2);
-
-        targetCtx.fillStyle = '#ffffff';
-        targetCtx.font = '700 26px sans-serif';
-        targetCtx.textAlign = 'center';
-        targetCtx.fillText(title, w * 0.5, h * 0.5 - 2);
-
-        targetCtx.fillStyle = '#38bdf8';
-        targetCtx.font = '600 12px monospace';
-        targetCtx.fillText(sub, w * 0.5, h * 0.5 + 22);
-      } else if (state.overlay.style === 'timecode-hud') {
-        targetCtx.strokeStyle = 'rgba(255,255,255,0.65)';
-        targetCtx.lineWidth = 2;
-        const m = 24;
-        const len = 22;
-        targetCtx.beginPath(); targetCtx.moveTo(m, m + len); targetCtx.lineTo(m, m); targetCtx.lineTo(m + len, m); targetCtx.stroke();
-        targetCtx.beginPath(); targetCtx.moveTo(w - m, h - m - len); targetCtx.lineTo(w - m, h - m); targetCtx.lineTo(w - m - len, h - m); targetCtx.stroke();
-
-        targetCtx.fillStyle = 'rgba(255,255,255,0.9)';
-        targetCtx.font = '600 12px monospace';
-        targetCtx.textAlign = 'left';
-        targetCtx.fillText(`CAM A // ${title}`, m + 12, m + 18);
-        targetCtx.fillStyle = '#fbbf24';
-        targetCtx.fillText(sub, m + 12, h - m - 8);
-      }
-      targetCtx.restore();
+    function pauseTimer() {
+      clearInterval(timerId);
+      timerId = null;
     }
 
-    const bufferCanvas = document.createElement('canvas');
-    const bufferCtx = bufferCanvas.getContext('2d');
-
-    function renderCompositeFrame() {
-      const w = programCanvas.width;
-      const h = programCanvas.height;
-      if (w === 0 || h === 0) return;
-
-      if (bufferCanvas.width !== w || bufferCanvas.height !== h) {
-        bufferCanvas.width = w;
-        bufferCanvas.height = h;
-      }
-
-      ctx.save();
-      const activeLut = COLOR_LUTS.find(l => l.id === state.activeLutId) || COLOR_LUTS[0];
-      ctx.filter = activeLut.filter;
-
-      if (state.timeline.length === 0) {
-        ctx.fillStyle = '#090b0e';
-        ctx.fillRect(0, 0, w, h);
-        ctx.filter = 'none';
-        ctx.fillStyle = '#64748b';
-        ctx.font = '600 15px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('NO CLIPS ON TIMELINE // ADD B-ROLL TO PREVIEW', w / 2, h / 2);
-        ctx.restore();
-        return;
-      }
-
-      let elapsed = 0;
-      let activeIndex = 0;
-      let localTime = 0;
-
-      for (let i = 0; i < state.timeline.length; i++) {
-        const clip = state.timeline[i];
-        if (state.currentTime >= elapsed && state.currentTime < elapsed + clip.duration) {
-          activeIndex = i;
-          localTime = state.currentTime - elapsed;
-          break;
-        }
-        elapsed += clip.duration;
-        if (i === state.timeline.length - 1) {
-          activeIndex = i;
-          localTime = clip.duration;
-        }
-      }
-
-      const currentClip = state.timeline[activeIndex];
-      const currentMedia = getMediaById(currentClip.mediaId);
-      document.getElementById('monitorActiveClipTag').textContent = `${activeIndex + 1}. ${currentMedia.name}`;
-
-      renderSingleClipFrame(ctx, w, h, currentClip, localTime);
-
-      const transDuration = 0.6;
-      if (activeIndex > 0 && localTime < transDuration && currentClip.transition !== 'cut') {
-        const prevClip = state.timeline[activeIndex - 1];
-        const progress = localTime / transDuration;
-
-        bufferCtx.clearRect(0, 0, w, h);
-        renderSingleClipFrame(bufferCtx, w, h, prevClip, prevClip.duration);
-
-        if (currentClip.transition === 'dissolve') {
-          ctx.save();
-          ctx.globalAlpha = 1 - progress;
-          ctx.drawImage(bufferCanvas, 0, 0);
-          ctx.restore();
-        } else if (currentClip.transition === 'dip') {
-          const dipAlpha = progress < 0.5 ? (1 - progress * 2) : ((progress - 0.5) * 2);
-          if (progress < 0.5) {
-            ctx.drawImage(bufferCanvas, 0, 0);
-          }
-          ctx.save();
-          ctx.fillStyle = `rgba(0, 0, 0, ${1 - dipAlpha})`;
-          ctx.fillRect(0, 0, w, h);
-          ctx.restore();
-        } else if (currentClip.transition === 'slide') {
-          const offsetX = w * (1 - progress);
-          ctx.save();
-          ctx.drawImage(bufferCanvas, -w * progress, 0);
-          ctx.drawImage(programCanvas, offsetX, 0);
-          ctx.restore();
-        }
-      }
-
-      ctx.restore();
-      drawOverlayGraphics(ctx, w, h);
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = durationMinutes * 60;
+      renderDisplay();
     }
 
-    // =========================================================================
-    // 7. ANIMATION LOOP & RESIZE HANDLING
-    // =========================================================================
-    function resizeCanvas() {
-      const rect = programCanvas.parentElement.getBoundingClientRect();
-      programCanvas.width = Math.max(640, Math.floor(rect.width));
-      programCanvas.height = Math.max(360, Math.floor(rect.height));
-      renderCompositeFrame();
+    function toggleMode() {
+      isFocusMode = !isFocusMode;
+      durationMinutes = isFocusMode ? 25 : 5;
+      resetTimer();
+      updateStatsBar();
     }
 
-    function animationLoop(timestamp) {
-      if (!state.lastFrameTimestamp) state.lastFrameTimestamp = timestamp;
-      const dt = (timestamp - state.lastFrameTimestamp) / 1000;
-      state.lastFrameTimestamp = timestamp;
-
-      if (state.isPlaying) {
-        const total = getTotalDuration();
-        if (total > 0) {
-          state.currentTime += dt;
-          if (state.currentTime >= total) {
-            if (state.loop) {
-              state.currentTime = 0;
-            } else {
-              state.currentTime = total;
-              setPlaying(false);
-            }
-          }
-          updatePlayheadPosition();
-        }
-      }
-
-      renderCompositeFrame();
-      requestAnimationFrame(animationLoop);
-    }
-
-    function setPlaying(playing) {
-      state.isPlaying = playing;
-      const playIcon = document.getElementById('playIcon');
-      const pauseIcon = document.getElementById('pauseIcon');
-      const label = document.getElementById('playBtnLabel');
-      const btn = document.getElementById('playPauseBtn');
-
-      if (playing) {
-        playIcon.classList.add('hidden');
-        pauseIcon.classList.remove('hidden');
-        label.textContent = 'PAUSE';
-        btn.classList.replace('bg-emerald-600', 'bg-amber-600');
-        btn.classList.replace('hover:bg-emerald-500', 'hover:bg-amber-500');
-      } else {
-        playIcon.classList.remove('hidden');
-        pauseIcon.classList.add('hidden');
-        label.textContent = 'PLAY REEL';
-        btn.classList.replace('bg-amber-600', 'bg-emerald-600');
-        btn.classList.replace('hover:bg-amber-500', 'hover:bg-emerald-500');
-      }
-    }
-
-    // =========================================================================
-    // 8. EVENT LISTENERS (COPY EMAIL, SCRUBBING, TABS, UPLOADS, EXPORT)
-    // =========================================================================
-    document.getElementById('copyEmailBtn').addEventListener('click', () => {
-      const tempInput = document.createElement('input');
-      tempInput.value = 'reginaldcoronado@gmail.com';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Copied reginaldcoronado@gmail.com to clipboard');
-    });
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-tab') === tabName;
-        btn.classList.toggle('bg-studio-panel', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('border-t', active);
-        btn.classList.toggle('border-x', active);
-        btn.classList.toggle('border-studio-border', active);
-        btn.classList.toggle('text-slate-400', !active);
-      });
-      document.querySelectorAll('.tab-content').forEach(sec => {
-        sec.classList.toggle('hidden', sec.id !== `tab-${tabName}`);
-      });
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-    });
-
-    document.getElementById('playPauseBtn').addEventListener('click', () => {
-      if (getTotalDuration() === 0) {
-        showToast('Add clips to the timeline first');
-        return;
-      }
-      if (!state.isPlaying && state.currentTime >= getTotalDuration()) {
-        state.currentTime = 0;
-      }
-      setPlaying(!state.isPlaying);
-    });
-
-    document.getElementById('skipStartBtn').addEventListener('click', () => {
-      state.currentTime = 0;
-      updatePlayheadPosition();
-      renderCompositeFrame();
-    });
-
-    document.getElementById('loopToggleBtn').addEventListener('click', (e) => {
-      state.loop = !state.loop;
-      e.currentTarget.classList.toggle('opacity-50', !state.loop);
-      showToast(state.loop ? 'Loop playback enabled' : 'Loop playback disabled');
-    });
-
-    document.getElementById('safeGuidesBtn').addEventListener('click', (e) => {
-      state.showSafeGuides = !state.showSafeGuides;
-      document.getElementById('safeGuidesOverlay').classList.toggle('hidden', !state.showSafeGuides);
-      e.currentTarget.classList.toggle('text-sky-400', state.showSafeGuides);
-    });
-
-    function scrubFromClientX(clientX) {
-      const rect = timelineTrackArea.getBoundingClientRect();
-      const relX = Math.max(0, Math.min(rect.width - 16, clientX - rect.left - 8));
-      const displayScaleDuration = Math.max(30, getTotalDuration());
-      const newTime = (relX / (rect.width - 16)) * displayScaleDuration;
-      state.currentTime = Math.min(getTotalDuration(), Math.max(0, newTime));
-      updatePlayheadPosition();
-      renderCompositeFrame();
-    }
-
-    let isScrubbing = false;
-    [timelineRuler, timelineTrackArea].forEach(el => {
-      el.addEventListener('mousedown', (e) => {
-        if (e.target.closest('button')) return;
-        isScrubbing = true;
-        scrubFromClientX(e.clientX);
-      });
-      el.addEventListener('touchstart', (e) => {
-        if (e.target.closest('button')) return;
-        isScrubbing = true;
-        scrubFromClientX(e.touches[0].clientX);
-      }, { passive: true });
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (isScrubbing) scrubFromClientX(e.clientX);
-    });
-    window.addEventListener('touchmove', (e) => {
-      if (isScrubbing && e.touches[0]) scrubFromClientX(e.touches[0].clientX);
-    }, { passive: true });
-    window.addEventListener('mouseup', () => { isScrubbing = false; });
-    window.addEventListener('touchend', () => { isScrubbing = false; });
-
-    document.getElementById('inspDurationSlider').addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
-      const clip = state.timeline.find(c => c.uid === state.selectedClipUid);
-      if (clip) {
-        clip.duration = val;
-        document.getElementById('inspDurationVal').textContent = `${val.toFixed(1)}s`;
-        renderTimeline();
-        updateTargetProgressBadge();
-        updatePlayheadPosition();
-      }
-    });
-
-    document.querySelectorAll('.trans-choice').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const clip = state.timeline.find(c => c.uid === state.selectedClipUid);
-        if (clip) {
-          clip.transition = btn.getAttribute('data-trans');
-          renderInspector();
-          renderTimeline();
-          showToast(`Transition set to ${clip.transition.toUpperCase()}`);
-        }
-      });
-    });
-
-    document.getElementById('inspMoveLeftBtn').addEventListener('click', () => moveClip(state.selectedClipUid, -1));
-    document.getElementById('inspMoveRightBtn').addEventListener('click', () => moveClip(state.selectedClipUid, 1));
-    document.getElementById('inspDeleteBtn').addEventListener('click', () => removeClip(state.selectedClipUid));
-
-    document.getElementById('toggleTitleOverlay').addEventListener('change', (e) => {
-      state.overlay.enabled = e.target.checked;
-    });
-    document.getElementById('overlayTitleInput').addEventListener('input', (e) => {
-      state.overlay.title = e.target.value;
-      document.getElementById('timelineOverlayPreviewText').textContent = e.target.value || 'NONE';
-    });
-    document.getElementById('overlaySubtitleInput').addEventListener('input', (e) => {
-      state.overlay.subtitle = e.target.value;
-    });
-    document.getElementById('overlayStyleSelect').addEventListener('change', (e) => {
-      state.overlay.style = e.target.value;
-    });
-
-    document.getElementById('loadPreset30Btn').addEventListener('click', () => {
-      loadDefault30SecondSequence();
-      showToast('Restored 30.0s default showcase cut');
-    });
-
-    document.getElementById('clearTimelineBtn').addEventListener('click', () => {
-      setPlaying(false);
-      state.timeline = [];
-      state.selectedClipUid = null;
-      state.currentTime = 0;
-      syncAllUI();
-      showToast('Cleared sequence timeline');
-    });
-
-    document.getElementById('autoFill30Btn').addEventListener('click', () => {
-      let current = getTotalDuration();
-      if (current >= 30) {
-        loadDefault30SecondSequence();
-        showToast('Sequence balanced to exact 30.0s');
-        return;
-      }
-      let idx = 0;
-      while (getTotalDuration() < 30 && idx < 12) {
-        const media = state.mediaLibrary[idx % state.mediaLibrary.length];
-        const needed = Math.min(media.defaultDuration, 30 - getTotalDuration());
-        state.timeline.push({
-          uid: generateUid(),
-          mediaId: media.id,
-          duration: Math.max(2, Number(needed.toFixed(1))),
-          transition: state.timeline.length > 0 ? 'dissolve' : 'cut'
-        });
-        idx++;
-      }
-      state.selectedClipUid = state.timeline[0]?.uid || null;
-      syncAllUI();
-      showToast('Auto-stitched sequence to reach 30s target!');
-    });
-
-    document.getElementById('videoUploadInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const videoEl = document.createElement('video');
-      videoEl.src = url;
-      videoEl.muted = true;
-      videoEl.playsInline = true;
-      videoEl.preload = 'auto';
-
-      videoEl.onloadedmetadata = () => {
-        const dur = Math.min(12, Math.max(3, Math.round(videoEl.duration || 6)));
-        const newMedia = {
-          id: 'local_' + Date.now(),
-          name: file.name.replace(/\.[^/.]+$/, '').slice(0, 22),
-          tag: 'LOCAL UPLOAD',
-          defaultDuration: dur,
-          accent: '#ec4899',
-          type: 'video',
-          videoEl
-        };
-        state.mediaLibrary.unshift(newMedia);
-        renderMediaBin();
-        showToast(`Imported "${newMedia.name}" locally (${dur}s)`);
+    function recordSession() {
+      const sceneInput = document.getElementById('scene-name').value.trim() || 'Untitled Scene';
+      const entry = {
+        timestamp: new Date().toLocaleString(),
+        principal: activePrincipal.samAccountName,
+        ou: activePrincipal.ou,
+        scene: sceneInput,
+        duration: durationMinutes,
+        mode: isFocusMode ? 'Focus' : 'Break'
       };
-    });
-
-    // =========================================================================
-    // 9. REAL-TIME CANVAS WEBM RENDER & EDL EXPORT
-    // =========================================================================
-    function buildEdlSummary(total) {
-      const lines = [
-        'TITLE: CORONA CUT // REGINALD G. CORONADO SHOWREEL',
-        `TOTAL DURATION: ${total.toFixed(1)}s (${formatTimecode(total)})`,
-        `ACTIVE COLOR LUT: ${state.activeLutId.toUpperCase()}`,
-        '------------------------------------------------------------'
-      ];
-      let cursor = 0;
-      state.timeline.forEach((clip, i) => {
-        const media = getMediaById(clip.mediaId);
-        const start = cursor;
-        const end = cursor + clip.duration;
-        lines.push(
-          `00${i + 1}  ${media.name.padEnd(24)} | ${formatTimecode(start)} -> ${formatTimecode(end)} (${clip.duration.toFixed(1)}s) | TRANS: ${clip.transition.toUpperCase()}`
-        );
-        cursor = end;
-      });
-      return lines.join('\n');
+      sessionLogs.push(entry);
+      localStorage.setItem('coronaCutV13Logs', JSON.stringify(sessionLogs));
+      updateStatsBar();
+      renderLogTable();
+      alert(`[Event 4663] ${entry.mode} cut completed by ${entry.principal} for "${entry.scene}"!`);
     }
 
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const total = getTotalDuration();
-      if (total <= 0) {
-        showToast('Add clips to the timeline before rendering');
+    function clearLogs() {
+      if (!confirm('Clear all saved Pomodoro cut logs from localStorage?')) return;
+      sessionLogs = [];
+      localStorage.removeItem('coronaCutV13Logs');
+      updateStatsBar();
+      renderLogTable();
+    }
+
+    function exportCSV() {
+      if (sessionLogs.length === 0) {
+        alert('No completed sessions yet to export.');
         return;
       }
+      const headers = ['Timestamp,Principal,OU,Scene,Duration (Min),Mode'];
+      const rows = sessionLogs.map(log =>
+        `"${log.timestamp}","${log.principal || 'rcoronado'}","${(log.ou || 'OU=Leadership & Admin').replace(/"/g, '""')}","${log.scene.replace(/"/g, '""')}",${log.duration},"${log.mode}"`
+      );
+      const csvContent = headers.concat(rows).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'corona-cut-v13-rbac-sessions.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
 
-      const modal = document.getElementById('exportModal');
-      const completeBox = document.getElementById('exportCompleteBox');
-      const progressBar = document.getElementById('exportProgressBar');
-      const percentText = document.getElementById('exportPercentText');
-      const phaseText = document.getElementById('exportPhaseText');
-      const downloadLink = document.getElementById('downloadReelLink');
-      const downloadEdlLink = document.getElementById('downloadEdlLink');
-
-      // Prepare EDL summary download
-      const edlBlob = new Blob([buildEdlSummary(total)], { type: 'text/plain' });
-      downloadEdlLink.href = URL.createObjectURL(edlBlob);
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      completeBox.classList.add('hidden');
-      progressBar.style.width = '0%';
-      percentText.textContent = '0%';
-
-      setPlaying(false);
-      state.currentTime = 0;
-
-      let recorder = null;
-      const chunks = [];
-      try {
-        if (typeof programCanvas.captureStream === 'function' && window.MediaRecorder) {
-          const stream = programCanvas.captureStream(30);
-          recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-          recorder.ondataavailable = (ev) => {
-            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-          };
-          recorder.onstop = () => {
-            const blob = new Blob(chunks, { type: 'video/webm' });
-            downloadLink.href = URL.createObjectURL(blob);
-          };
-          recorder.start();
-        }
-      } catch (err) {
-        // Handled via fallback below
-      }
-
-      const renderSteps = 60;
-      let step = 0;
-      const interval = setInterval(() => {
-        step++;
-        const pct = Math.min(100, Math.round((step / renderSteps) * 100));
-        state.currentTime = (step / renderSteps) * total;
-        updatePlayheadPosition();
-        renderCompositeFrame();
-
-        progressBar.style.width = `${pct}%`;
-        percentText.textContent = `${pct}%`;
-
-        if (pct < 40) phaseText.textContent = 'Applying LUT & color pipeline...';
-        else if (pct < 80) phaseText.textContent = 'Rendering transitions & lower-thirds...';
-        else phaseText.textContent = 'Finalizing WebM container...';
-
-        if (step >= renderSteps) {
-          clearInterval(interval);
-          if (recorder && recorder.state !== 'inactive') {
-            recorder.stop();
-          } else {
-            downloadLink.href = downloadEdlLink.href;
-            downloadLink.download = 'corona_cut_reel_edl.txt';
-          }
-          state.currentTime = 0;
-          updatePlayheadPosition();
-          completeBox.classList.remove('hidden');
-        }
-      }, 65);
-    });
-
-    ['closeExportModalBtn', 'doneExportBtn'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => {
-        const modal = document.getElementById('exportModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      });
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-        e.preventDefault();
-        document.getElementById('playPauseBtn').click();
-      }
-    });
-
-    window.addEventListener('resize', resizeCanvas);
-    window.onload = function () {
-      loadDefault30SecondSequence();
-      resizeCanvas();
-      requestAnimationFrame(animationLoop);
-    };
+    // Initialize
+    resolveActiveDirectorySession();
+    updateStatsBar();
+    renderLogTable();
+    renderDisplay();
   </script>
 </body>
 </html>
