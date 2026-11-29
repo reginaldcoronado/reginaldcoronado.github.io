@@ -36,7 +36,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -104,7 +104,7 @@
       flex-wrap: wrap;
     }
 
-    input[type="text"], input[type="date"], select {
+    input[type="text"], input[type="search"], input[type="date"], select {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -114,9 +114,9 @@
       outline: none;
     }
 
-    input[type="text"] {
+    input[type="text"], input[type="search"] {
       flex: 1;
-      min-width: 200px;
+      min-width: 180px;
     }
 
     input[type="date"] {
@@ -156,6 +156,18 @@
       background: rgba(56, 189, 248, 0.14);
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .search-row {
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.52rem 0.75rem;
+      font-size: 0.86rem;
     }
 
     .toolbar {
@@ -258,6 +270,7 @@
     .task-text {
       font-size: 0.95rem;
       line-height: 1.35;
+      cursor: pointer;
     }
 
     .task-meta {
@@ -293,16 +306,81 @@
       color: #fca5a5;
     }
 
-    .delete-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 0.25rem 0.5rem;
-      font-size: 0.9rem;
+    .item-actions {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
     }
 
-    .delete-btn:hover {
+    .icon-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 0.25rem 0.48rem;
+      font-size: 0.88rem;
+    }
+
+    .icon-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .icon-btn.delete-btn:hover {
       background: rgba(248, 113, 113, 0.15);
       color: var(--danger);
+    }
+
+    /* Inline Edit Form */
+    .edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .edit-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .edit-row input[type="text"] {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    .edit-row select, .edit-row input[type="date"] {
+      padding: 0.4rem 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    .edit-btns {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .btn-save {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      background: var(--success);
+      color: #0f172a;
+    }
+
+    .btn-save:hover {
+      background: #22c55e;
+      color: #0f172a;
+    }
+
+    .btn-cancel {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-cancel:hover {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text);
     }
 
     .empty-state {
@@ -341,7 +419,7 @@
     </header>
 
     <div class="assistant-tip" id="assistantStatus">
-      Add a task below. Your list saves automatically in your browser.
+      Add a task below, or double-click any task to edit it inline.
     </div>
 
     <form class="todo-form" id="todoForm">
@@ -364,6 +442,16 @@
         <input type="date" id="dueDateInput" aria-label="Due date" />
       </div>
     </form>
+
+    <div class="search-row">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search tasks by keyword or category..."
+        aria-label="Search tasks"
+      />
+    </div>
 
     <div class="toolbar">
       <div class="filter-group">
@@ -398,12 +486,15 @@
     let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     let currentFilter = "all";
     let currentCategory = "all";
+    let searchQuery = "";
+    let editingId = null;
 
     const todoForm = document.getElementById("todoForm");
     const todoInput = document.getElementById("todoInput");
     const categorySelect = document.getElementById("categorySelect");
     const prioritySelect = document.getElementById("prioritySelect");
     const dueDateInput = document.getElementById("dueDateInput");
+    const searchInput = document.getElementById("searchInput");
     const todoList = document.getElementById("todoList");
     const taskCounter = document.getElementById("taskCounter");
     const assistantStatus = document.getElementById("assistantStatus");
@@ -450,6 +541,7 @@
 
     function renderTasks() {
       todoList.innerHTML = "";
+      const query = searchQuery.trim().toLowerCase();
 
       const filtered = tasks.filter(task => {
         const statusMatch =
@@ -457,13 +549,19 @@
           currentFilter === "completed" ? task.completed : true;
         const catMatch =
           currentCategory === "all" || (task.category || "Work / IT") === currentCategory;
-        return statusMatch && catMatch;
+        const searchMatch =
+          !query ||
+          task.text.toLowerCase().includes(query) ||
+          (task.category || "").toLowerCase().includes(query);
+        return statusMatch && catMatch && searchMatch;
       });
 
       if (filtered.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.textContent = "No tasks match your current filter.";
+        empty.textContent = query
+          ? `No tasks found matching "${searchQuery}".`
+          : "No tasks match your current filter.";
         todoList.appendChild(empty);
       } else {
         filtered.forEach(task => {
@@ -472,6 +570,91 @@
           if (task.completed) li.classList.add("completed");
           if (overdue) li.classList.add("overdue");
 
+          // Inline Edit Mode
+          if (editingId === task.id) {
+            const editForm = document.createElement("form");
+            editForm.className = "edit-form";
+
+            const editInput = document.createElement("input");
+            editInput.type = "text";
+            editInput.value = task.text;
+            editInput.required = true;
+
+            const editRow = document.createElement("div");
+            editRow.className = "edit-row";
+
+            const editCat = document.createElement("select");
+            ["Work / IT", "Portfolio / Video", "Personal", "Urgent"].forEach(cat => {
+              const opt = document.createElement("option");
+              opt.value = cat;
+              opt.textContent = cat;
+              if ((task.category || "Work / IT") === cat) opt.selected = true;
+              editCat.appendChild(opt);
+            });
+
+            const editPrio = document.createElement("select");
+            [
+              { val: "normal", label: "Normal Priority" },
+              { val: "high", label: "High Priority" },
+              { val: "low", label: "Low Priority" }
+            ].forEach(p => {
+              const opt = document.createElement("option");
+              opt.value = p.val;
+              opt.textContent = p.label;
+              if (task.priority === p.val) opt.selected = true;
+              editPrio.appendChild(opt);
+            });
+
+            const editDate = document.createElement("input");
+            editDate.type = "date";
+            editDate.value = task.dueDate || "";
+
+            const editBtns = document.createElement("div");
+            editBtns.className = "edit-btns";
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "submit";
+            saveBtn.className = "btn-save";
+            saveBtn.textContent = "Save";
+
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "btn-cancel";
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.addEventListener("click", () => {
+              editingId = null;
+              renderTasks();
+            });
+
+            editBtns.append(saveBtn, cancelBtn);
+            editRow.append(editCat, editPrio, editDate, editBtns);
+            editForm.append(editInput, editRow);
+
+            editForm.addEventListener("submit", e => {
+              e.preventDefault();
+              if (!editInput.value.trim()) return;
+              updateTask(task.id, {
+                text: editInput.value.trim(),
+                category: editCat.value,
+                priority: editPrio.value,
+                dueDate: editDate.value || ""
+              });
+            });
+
+            editForm.addEventListener("keydown", e => {
+              if (e.key === "Escape") {
+                editingId = null;
+                renderTasks();
+              }
+            });
+
+            li.appendChild(editForm);
+            todoList.appendChild(li);
+            setTimeout(() => editInput.focus(), 0);
+            return;
+          }
+
+          // Normal View Mode
           const left = document.createElement("div");
           left.className = "task-left";
 
@@ -486,6 +669,8 @@
           const span = document.createElement("span");
           span.className = "task-text";
           span.textContent = task.text;
+          span.title = "Double-click to edit";
+          span.addEventListener("dblclick", () => startEdit(task.id));
 
           const meta = document.createElement("div");
           meta.className = "task-meta";
@@ -510,13 +695,25 @@
           body.append(span, meta);
           left.append(checkbox, body);
 
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "icon-btn";
+          editBtn.textContent = "✎";
+          editBtn.title = "Edit task";
+          editBtn.addEventListener("click", () => startEdit(task.id));
+
           const delBtn = document.createElement("button");
-          delBtn.className = "delete-btn";
+          delBtn.type = "button";
+          delBtn.className = "icon-btn delete-btn";
           delBtn.textContent = "✕";
           delBtn.title = "Delete task";
           delBtn.addEventListener("click", () => deleteTask(task.id));
 
-          li.append(left, delBtn);
+          actions.append(editBtn, delBtn);
+          li.append(left, actions);
           todoList.appendChild(li);
         });
       }
@@ -537,6 +734,18 @@
       renderTasks();
     }
 
+    function startEdit(id) {
+      editingId = id;
+      renderTasks();
+    }
+
+    function updateTask(id, updates) {
+      tasks = tasks.map(t => (t.id === id ? { ...t, ...updates } : t));
+      editingId = null;
+      saveTasks();
+      renderTasks();
+    }
+
     function toggleTask(id) {
       tasks = tasks.map(t => (t.id === id ? { ...t, completed: !t.completed } : t));
       saveTasks();
@@ -544,6 +753,7 @@
     }
 
     function deleteTask(id) {
+      if (editingId === id) editingId = null;
       tasks = tasks.filter(t => t.id !== id);
       saveTasks();
       renderTasks();
@@ -556,6 +766,11 @@
       todoInput.value = "";
       dueDateInput.value = "";
       prioritySelect.value = "normal";
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderTasks();
     });
 
     clearCompletedBtn.addEventListener("click", () => {
