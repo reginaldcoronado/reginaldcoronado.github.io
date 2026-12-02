@@ -1,35 +1,22 @@
 cff-version: 1.2.0
-title: "CORONA CUT: Interactive Video Editor Portfolio, Scene Vault & Studio Active Directory"
-message: "If you use or adapt this interactive browser-based video editor showcase, IndexedDB scene vault, or RBAC directory simulator in your portfolio or software project, please cite it using the metadata below."
-type: software
+message: "If you reference or adapt CORONA CUT STUDIO in your portfolio or project, please cite it as below."
+title: "CORONA CUT STUDIO — Interactive Portfolio & Post-Production Suite"
+version: 2.0.0
+date-released: 2026-12-02
 authors:
-
-family-names: "Coronado"
-given-names: "Reginald G."
-email: "reginaldcoronado@gmail.com"
-website: "https://reginaldcoronado22.github.io"
-repository-code: "https://github.com/reginaldcoronado22/reginaldcoronado22.github.io"
-url: "https://reginaldcoronado22.github.io"
-abstract: "A multi-page, zero-backend post-production portfolio and interactive web suite featuring a main creator portfolio (index.html), an HTML5 Canvas 30-second non-linear video stitcher with live LUT grading and WebM/EDL export (corona-cut.html), a client-side IndexedDB scene & sequence vault (scene-vault.html), and an enterprise-style Studio Active Directory & RBAC simulator (active-directory.html)."
-keywords:
-
-video-editing
-
-portfolio
-
-html5-canvas
-
-non-linear-editor
-
-webm-recorder
-
-color-grading
-
-indexeddb
-
-active-directory
-
-rbac
+  - family-names: "Coronado"
+    given-names: "Reginald G."
+url: "https://reginaldcoronado.github.io/"
+repository-code: "https://github.com/reginaldcoronado/reginaldcoronado.github.io"
 license: MIT
-version: 3.0.1
-date-released: 2026-11-29
+keywords:
+  - portfolio-website
+  - github-pages
+  - remote-it-support
+  - incident-management
+  - active-directory
+  - rbac
+  - video-editing
+  - html5-canvas
+  - zero-dependency
+  - interactive-assistant

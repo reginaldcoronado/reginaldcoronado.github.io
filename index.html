@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reginald G. Coronado — IT Support & Corona Cut Studio</title>
-  <link rel="canonical" href="https://reginaldcoronado22.github.io/" />
+  <title>Reginald G. Coronado | CORONA CUT STUDIO</title>
   <style>
     :root {
       --bg: #0f1115;
-      --panel: #181c24;
-      --panel-hover: #1f2430;
-      --accent: #ff4d4d;
-      --accent-hover: #e03e3e;
-      --green: #10b981;
-      --amber: #f59e0b;
+      --panel: #161920;
+      --panel-hover: #1e222b;
+      --border: #2a303c;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --border: #2a303c;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --green: #10b981;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
     .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
 
@@ -30,16 +28,22 @@
     }
     .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; }
     .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
       color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;
       padding: 6px 12px; border-radius: 8px; transition: 0.2s;
     }
     .nav-links a:hover, .nav-links a.active { background: #2a303c; color: var(--text); }
+    .nav-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .session-pill {
       font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
       background: rgba(16, 185, 129, 0.14); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35);
       font-weight: 600;
+    }
+    .env-badge {
+      font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+      background: rgba(239, 68, 68, 0.14); color: var(--accent); border: 1px solid rgba(239, 68, 68, 0.35);
+      font-weight: 700; letter-spacing: 0.5px;
     }
 
     /* Hero Profile Section */
@@ -47,28 +51,71 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
       padding: 32px; margin-bottom: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
     }
-    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .hero h1 { font-size: 1.65rem; }
+      .container { padding: 16px; }
+    }
     .hero h1 { margin: 0 0 8px 0; font-size: 2rem; }
     .hero .subtitle { color: var(--accent); font-weight: 700; font-size: 1rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
     .hero p { color: var(--muted); margin: 0 0 20px 0; font-size: 0.98rem; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600;
-      text-decoration: none; font-size: 0.92rem; transition: 0.2s; border: none; cursor: pointer;
+      display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
+      text-decoration: none; font-size: 0.9rem; transition: 0.2s; border: none; cursor: pointer;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: #2a303c; color: var(--text); }
     .btn-secondary:hover { background: #374151; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: #fff; }
 
     /* Live Telemetry Card inside Hero */
     .telemetry-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
     }
     .telemetry-box h3 { margin: 0 0 12px 0; font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .telemetry-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .telemetry-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; gap: 12px; }
     .telemetry-row:last-child { border-bottom: none; }
-    .telemetry-val { font-weight: 700; color: var(--text); }
+    .telemetry-val { font-weight: 700; color: var(--text); text-align: right; }
+
+    /* Interactive Skill Assistant Panel */
+    .assistant-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; margin-bottom: 28px;
+    }
+    .assistant-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .assistant-header h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .assistant-badge {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14); color: var(--accent); border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .assistant-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .assistant-chip {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
+    }
+    .assistant-chip:hover, .assistant-chip.active {
+      border-color: var(--accent); background: rgba(239, 68, 68, 0.12); color: #fff;
+    }
+    .assistant-output {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; font-size: 0.94rem; color: var(--text); line-height: 1.6;
+      min-height: 76px; margin-bottom: 12px;
+    }
+    .assistant-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .assistant-input {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.92rem; outline: none;
+    }
+    .assistant-input:focus { border-color: var(--accent); }
 
     /* Ecosystem Modules Grid */
     .section-title { font-size: 1.15rem; margin: 0 0 14px 0; font-weight: 700; }
@@ -80,11 +127,14 @@
     .card:hover { background: var(--panel-hover); border-color: #3b4252; }
     .card-tag {
       display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-      padding: 3px 8px; border-radius: 6px; background: rgba(255, 77, 77, 0.14); color: var(--accent);
+      padding: 3px 8px; border-radius: 6px; background: rgba(239, 68, 68, 0.14); color: var(--accent);
       margin-bottom: 10px; width: fit-content;
     }
     .card h3 { margin: 0 0 8px 0; font-size: 1.15rem; }
     .card p { margin: 0 0 18px 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Print-Only Executive Summary Banner */
+    .print-header { display: none; }
 
     /* Footer */
     footer {
@@ -93,10 +143,48 @@
     }
     footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
     footer a:hover { color: var(--accent); }
+
+    @media print {
+      @page { margin: 0.6in; size: letter portrait; }
+      body { background: #ffffff !important; color: #111827 !important; font-size: 10.5pt; line-height: 1.45; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .studio-nav, .hero-actions, .assistant-chips, .assistant-input-row, .card .btn, .no-print { display: none !important; }
+      .print-header { display: block !important; border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 16px; }
+      .print-header-top { display: flex; justify-content: space-between; align-items: baseline; }
+      .print-header h2 { margin: 0; font-size: 14pt; color: #111827; }
+      .print-header span { font-size: 9pt; color: #4b5563; font-weight: 600; }
+      .hero, .telemetry-box, .assistant-panel, .card {
+        background: #ffffff !important; color: #111827 !important; border: 1px solid #d1d5db !important;
+        box-shadow: none !important; break-inside: avoid; page-break-inside: avoid;
+      }
+      .hero { grid-template-columns: 1.5fr 1fr !important; padding: 16px !important; margin-bottom: 14px !important; }
+      .hero h1 { font-size: 18pt !important; color: #111827 !important; }
+      .hero .subtitle { color: #b91c1c !important; font-size: 9.5pt !important; }
+      .hero p, .card p { color: #374151 !important; font-size: 9.5pt !important; }
+      .telemetry-box { padding: 12px !important; }
+      .telemetry-box h3 { color: #374151 !important; }
+      .telemetry-row { border-bottom: 1px solid #e5e7eb !important; font-size: 9pt !important; padding: 5px 0 !important; }
+      .telemetry-val { color: #111827 !important; }
+      .assistant-panel { padding: 14px !important; margin-bottom: 14px !important; }
+      .assistant-output { background: #f9fafb !important; color: #111827 !important; border: 1px solid #e5e7eb !important; min-height: auto !important; padding: 10px !important; margin-bottom: 0 !important; }
+      .grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; margin-bottom: 14px !important; }
+      .card { padding: 12px !important; }
+      .card-tag { background: #fee2e2 !important; color: #991b1b !important; border: 1px solid #fca5a5 !important; }
+      footer { border-top: 1px solid #9ca3af !important; color: #374151 !important; padding-top: 10px !important; font-size: 8.5pt !important; }
+      footer a { color: #111827 !important; text-decoration: underline !important; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Print-Only Header -->
+    <div class="print-header">
+      <div class="print-header-top">
+        <h2>CORONA CUT STUDIO — Executive Portfolio Brief</h2>
+        <span>reginaldcoronado.github.io (Production)</span>
+      </div>
+    </div>
+
     <!-- Unified Top Navigation -->
     <nav class="studio-nav">
       <div class="brand">CORONA <span>CUT</span> STUDIO</div>
@@ -106,7 +194,10 @@
         <a href="./active-directory.html">Studio AD &amp; RBAC</a>
         <a href="./scene-vault.html">Scene Vault</a>
       </div>
-      <div class="session-pill" id="hub-session-pill">Principal: rcoronado (Default)</div>
+      <div class="nav-right">
+        <span class="env-badge">Production</span>
+        <div class="session-pill" id="hub-session-pill">Principal: rcoronado (Default)</div>
+      </div>
     </nav>
 
     <!-- Hero Profile -->
@@ -120,6 +211,7 @@
         <div class="hero-actions">
           <a href="./corona-cut.html" class="btn btn-primary">Launch Corona Cut v13</a>
           <a href="./active-directory.html" class="btn btn-secondary">Open Studio Active Directory</a>
+          <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print / Save PDF</button>
         </div>
       </div>
 
@@ -144,6 +236,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Interactive Portfolio Skill Assistant -->
+    <section id="reginald-assistant" aria-label="Portfolio Skill Assistant"></section>
 
     <!-- Ecosystem Modules -->
     <h2 class="section-title">Corona Cut Interactive Ecosystem</h2>
@@ -183,37 +278,39 @@
     </section>
 
     <footer>
-      Hosted on <a href="https://reginaldcoronado22.github.io/" target="_blank">reginaldcoronado22.github.io</a><br />
-      Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> |
-      <a href="https://www.linkedin.com/in/regcor2726" target="_blank">LinkedIn</a> |
-      <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank">YouTube (@UtoysTvmagz)</a>
+      Hosted on <a href="https://reginaldcoronado.github.io">reginaldcoronado.github.io</a> (Production) | Compliance: Privacy-First Client-Side &amp; WCAG AA<br />
+      Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> | LinkedIn: <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener">in/regcor2726</a> | YouTube: <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener">@UtoysTvmagz</a>
     </footer>
   </div>
 
   <script>
-    (function syncHubTelemetry() {
-      // 1. Read v12 Active Directory handoff session if present
-      const rawSession = localStorage.getItem('coronacut_active_session');
-      if (rawSession) {
-        try {
-          const session = JSON.parse(rawSession);
-          const user = session.samAccountName || session.username || 'rcoronado';
-          const ou = session.ou || 'OU=Leadership & Admin';
-          document.getElementById('hub-session-pill').textContent = `Principal: ${user} (${session.status || 'Enabled'})`;
-          document.getElementById('tel-user').textContent = user;
-          document.getElementById('tel-ou').textContent = ou;
-        } catch (e) {
-          console.warn('Invalid coronacut_active_session JSON', e);
+    (function syncStudioTelemetry() {
+      try {
+        const sessionRaw = localStorage.getItem('coronacut_active_session');
+        if (sessionRaw) {
+          const session = JSON.parse(sessionRaw);
+          if (session.samAccountName) {
+            document.getElementById('hub-session-pill').textContent = 'Principal: ' + session.samAccountName;
+            document.getElementById('tel-user').textContent = session.samAccountName;
+          }
+          if (session.ou) {
+            document.getElementById('tel-ou').textContent = session.ou;
+          }
         }
+        const logsRaw = localStorage.getItem('coronaCutV13Logs');
+        if (logsRaw) {
+          const logs = JSON.parse(logsRaw);
+          if (Array.isArray(logs)) {
+            document.getElementById('tel-cuts').textContent = String(logs.length);
+            const totalMins = logs.reduce((acc, item) => acc + (Number(item.minutes) || 0), 0);
+            document.getElementById('tel-mins').textContent = totalMins + ' min';
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults if localStorage is unavailable
       }
-
-      // 2. Read v13 Pomodoro logs for live stats
-      const logs = JSON.parse(localStorage.getItem('coronaCutV13Logs')) || [];
-      const focusLogs = logs.filter(l => l.mode === 'Focus');
-      const totalMins = focusLogs.reduce((sum, l) => sum + (Number(l.duration) || 0), 0);
-      document.getElementById('tel-cuts').textContent = focusLogs.length;
-      document.getElementById('tel-mins').textContent = `${totalMins} min`;
     })();
   </script>
+  <script src="./portfolio-assistant.js"></script>
 </body>
 </html>

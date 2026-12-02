@@ -1,13 +1,74 @@
-CORONA CUT // Interactive Video Editor Portfolio & Post-Production SuiteOfficial interactive post-production portfolio and browser-native creative tech suite for Reginald G. Coronado (Video Editor, Motion Designer & Digital Content Creator), hosted at reginaldcoronado22.github.io.Rather than relying solely on a passive showreel, this repository pairs a creator portfolio homepage with three interactive, client-side post-production applications: a 30-Second Non-Linear Video Stitcher, an IndexedDB Scene Vault, and a Studio Active Directory & RBAC Manager.Ecosystem Architecture & PagesFileModule TitleDescriptionindex.htmlMain Portfolio HomepageEditorial bio, filterable post-production competency stack (Editing & Pacing, Motion & Color, Audio Finishing), @UtoysTvmagz YouTube showcase, interactive 30s reel blueprint modal, and one-click contact tools.corona-cut.htmlCorona Cut — 30s Video StitcherBrowser-based NLE sandbox with 4 procedurally generated 16:9 B-roll clips (00:30.0 total), local .mp4/.webm video import, multi-clip timeline scrubbing & trimming (2.0s–15.0s), 4 transitions, live color LUTs, lower-third GFX overlays, and .webm + EDL export.scene-vault.htmlScene Vault & Sequence DatabaseClient-side IndexedDB (CoronaCutSceneVaultDB) & localStorage archive for saving, searching, recalling, and previewing sequence presets on a live 16:9 HTML5 Canvas monitor, with .json backup/restore and one-click handoff into Corona Cut.active-directory.htmlStudio Active Directory & RBACEnterprise-style DC=coronacut,DC=studio directory simulator featuring Organizational Units (OUs), AGDLP Security Groups (GG-Studio-Admins, GG-Senior-Editors, GG-Colorists-VFX, GG-Client-Reviewers), live permission testing, Security Event audit logging, RFC 2849 LDIF inspection, and active session handoff to Corona Cut.Why This Project Is UsefulHands-On Post-Production Showcase: Lets recruiters, producers, and clients actively test pacing, transitions, LUT color grading, and title overlays directly in the browser without installing desktop NLE software.100% Client-Side & Privacy-First: All canvas rendering, .webm video encoding, IndexedDB scene records, and Active Directory session states run locally inside the visitor's browser—zero user media or personal data ever leaves the device.Zero Copyright Friction: Ships with procedurally generated HTML5 Canvas motion graphics (01_Cyber_Grid_Intro, 02_Kinetic_Wave_BRoll, 03_Neon_Pulse_Action, 04_Minimal_Outro_Card), requiring no external stock footage or licensed audio tracks.Zero-Build Static Deployment: Every page is engineered as a self-contained HTML/Tailwind/JavaScript file that deploys directly to GitHub Pages with no build pipeline or backend server.How to Use ItOption 1: Explore Live on GitHub PagesStart at the Portfolio Homepage: Visit https://reginaldcoronado22.github.io to explore Reginald's editing background, software stack, and featured productions.Cut a 30-Second Reel in Corona Cut: Open corona-cut.html, press PLAY REEL (or Spacebar), adjust clip durations/transitions, toggle color LUTs (Rec.709 Clean, Teal & Orange Cinematic, Moody Noir, Vintage 16mm), or upload local clips and click Render & Export Reel.Save & Recall Sequences in Scene Vault: Open scene-vault.html to store custom shot recipes in IndexedDB, call them up in the live 16:9 preview monitor, or send a sequence straight to Corona Cut.Test Studio Roles in Active Directory: Open active-directory.html to switch between studio roles (Admin, Senior Editor, Colorist/VFX, Client Reviewer), inspect LDIF objects, and launch Corona Cut under a simulated RBAC session.Option 2: Run or Customize LocallyClone this repository:git clone https://github.com/reginaldcoronado22/reginaldcoronado22.github.io.git
-cd reginaldcoronado22.github.io
-Open index.html (or any of the three studio tools) directly in any modern browser (Chrome, Edge, Firefox, or Safari)—no Node.js server or package installation required.Repository Structurereginaldcoronado22.github.io/
-├── index.html              # Main portfolio homepage (Reginald G. Coronado)
-├── corona-cut.html         # Interactive 30-second video editor & .webm/EDL exporter
-├── scene-vault.html        # Client-side IndexedDB scene & sequence database
-├── active-directory.html   # Studio Active Directory, RBAC & LDIF manager
-├── README.md               # Project documentation & architecture overview
-├── LICENSE                 # MIT License
-├── CITATION.cff            # Machine-readable academic/software citation metadata
-├── CONTRIBUTING.md         # Guidelines for issues, enhancements & pull requests
-└── CODE_OF_CONDUCT.md      # Contributor Covenant v2.1 community standards
-Connect & ContactCreator: Reginald G. Coronado — Video Editor, Motion Designer & Digital Content CreatorEmail: reginaldcoronado@gmail.comLinkedIn: linkedin.com/in/regcor2726YouTube: youtube.com/@UtoysTvmagzCommunity, Contributions & GovernanceContributing: See CONTRIBUTING.md for guidelines on submitting bug reports, procedural B-roll generators, LUT presets, or pull requests.Code of Conduct: Please follow our CODE_OF_CONDUCT.md to keep community collaboration welcoming and constructive.Citation: To cite or reference this interactive post-production web suite, see CITATION.cff or use GitHub's "Cite this repository" button.License: Distributed under the MIT License. See LICENSE for full terms.
+﻿# CORONA CUT STUDIO // Interactive Portfolio & Post-Production Suite
+
+![Environment](https://img.shields.io/badge/Environment-Production-ef4444?style=flat-square)
+![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-10b981?style=flat-square)
+![Compliance](https://img.shields.io/badge/Compliance-Privacy--First_%7C_WCAG_2.1_AA-3b82f6?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-Zero--Dependency_HTML5%2FJS-f59e0b?style=flat-square)
+![Export](https://img.shields.io/badge/Export-Print_%26_PDF_Ready-8b5cf6?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-6b7280?style=flat-square)
+
+Welcome to **CORONA CUT STUDIO** (`https://reginaldcoronado.github.io`), the **Production** portfolio and browser-based studio ecosystem of **Reginald G. Coronado**—combining over a decade of enterprise **Remote IT Support & Complex Incident Management** with **Precision Video Editing & Post-Production Tooling**.
+
+Rather than presenting a static resume, this repository hosts a responsive, print-ready, zero-dependency web application suite where recruiters, hiring managers, and creative collaborators can interact with live studio telemetry, role-based access controls, non-linear video editing workflows, and an embedded career assistant.
+
+---
+
+## Public GitHub Topics
+`portfolio-website` · `github-pages` · `remote-it-support` · `incident-management` · `active-directory` · `rbac` · `video-editing` · `html5-canvas` · `zero-dependency` · `interactive-assistant`
+
+---
+
+## Production Ecosystem Modules
+
+| Module | File | Environment & Capabilities |
+| :--- | :--- | :--- |
+| **Portfolio Hub** | `index.html` | Responsive command center with Production badge, live Active Directory & Pomodoro telemetry, one-click **Print / Save PDF** executive export (`@media print`), and the **Interactive Skill & Career Assistant**. |
+| **Corona Cut Edit Bay (v13)** | `corona-cut.html` | Browser-based NLE & focus workspace featuring a Pomodoro cut timer, live summary stats bar, RBAC permission enforcement, HTML5 `<canvas>` rendering, and principal-tagged CSV session log exports. |
+| **Studio Active Directory & RBAC (v12)** | `active-directory.html` | Simulated enterprise Identity & Access Management (`DC=coronacut,DC=studio`) across 5 Organizational Units (OUs) and 4 AGDLP security groups, complete with RFC 2849 LDIF object inspection and `localStorage` session handoff. |
+| **Scene Vault & Cut Tracker** | `scene-vault.html` | Post-production asset pipeline for organizing timeline sequences, LUT color grading passes, and audio mixes across active deliverables. |
+| **Interactive Skill Assistant** | `portfolio-assistant.js` | Zero-dependency, studio-themed career concierge that answers recruiter questions on remote IT support, Cisco/Juniper networking, IAM, video editing, and remote availability. |
+
+---
+
+## Compliance & Security Framework
+* **100% Client-Side Privacy Architecture:** All video compositing, Active Directory simulations, and Skill Assistant queries execute locally inside the user's browser (`localStorage` isolation for `coronacut_active_session` and `coronaCutV13Logs`). No cookies, telemetry trackers, or uploaded media files are transmitted to external servers.
+* **Accessibility & Print/PDF Portability:** High-contrast dark studio palette (`#0f1115` background with `#f3f4f6` primary text) aligned with WCAG 2.1 Level AA, semantic HTML5 landmarks, and dedicated `@media print` rules that convert the UI into a crisp, ink-efficient executive PDF brief.
+* **Role-Based Access Control (RBAC) Modeling:** Demonstrates enterprise least-privilege security principles using AGDLP group nesting (`Account -> Global -> Domain Local -> Permission`).
+
+---
+
+## Governance, Contributions & Repository Standards
+* **Changelog (`CHANGELOG.md`):** Full version and migration history from initial `reginaldcoronado.github.io` launch to canonical `reginaldcoronado.github.io` Production deployment.
+* **Contributing (`CONTRIBUTING.md`):** Pull requests and enhancement suggestions for procedural B-roll generators, LUT presets, or assistant intents are welcome.
+* **Code of Conduct (`CODE_OF_CONDUCT.md`):** Community standards aligned with the Contributor Covenant.
+* **Security Policy (`SECURITY.md`):** Responsible disclosure guidelines for this 100% static client-side web application.
+* **Citation (`CITATION.cff`):** Standardized academic and project attribution metadata.
+* **License (`LICENSE`):** Distributed under the **MIT License**.
+
+---
+
+## Quick Start: Local Preview & Production Deployment
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/reginaldcoronado/reginaldcoronado.github.io.git
+cd reginaldcoronado.github.io
+```
+
+### 2. Preview Locally & Test Print/PDF
+Open `index.html` in Chrome, Edge, Firefox, or Safari and click **Print / Save PDF** in the hero banner to verify the executive print stylesheet.
+
+### 3. Deploy to Production (`main` branch)
+```bash
+git add .
+git commit -m "chore(prod): migrate canonical URLs to reginaldcoronado.github.io and update governance docs"
+git push origin main
+```
+
+---
+
+## Connect & Contact
+* **Live Portfolio:** [https://reginaldcoronado.github.io](https://reginaldcoronado.github.io)
+* **Email:** reginaldcoronado@gmail.com
+* **LinkedIn:** [in/regcor2726](https://www.linkedin.com/in/regcor2726)
+* **YouTube:** [@UtoysTvmagz](https://www.youtube.com/@UtoysTvmagz)
