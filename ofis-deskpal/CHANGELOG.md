@@ -1,4 +1,4 @@
-# Change Log — Ofis DeskPal
+﻿# Change Log — Ofis DeskPal
 
 Release history for **Ofis DeskPal**, the dedicated document drafting, meeting preparation, and presentation deck workspace inside **CORONA CUT STUDIO** (`https://reginaldcoronado.github.io/ofis-deskpal/`).
 

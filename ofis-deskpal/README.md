@@ -1,4 +1,4 @@
-# 💼 Ofis DeskPal (v14.0 — Documents, Meetings & Presentations)
+﻿# 💼 Ofis DeskPal (v14.0 — Documents, Meetings & Presentations)
 
 **Live Module URL:** `https://reginaldcoronado.github.io/ofis-deskpal/`  
 **Development Branch:** `feat/v14-ofis-deskpal`  
@@ -28,7 +28,7 @@ Ofis DeskPal includes the unified **1-Click Workspace Switcher** in its top navi
 Generate structured deliverables with pre-built checklists and briefing notes in a single click:
 - **+ Meeting Prep & Agenda:** Creates a 4-step preparation checklist covering attendees/bridge setup, SLA & ticket metrics, 3 decision talking points, and post-meeting action items.
 - **+ Document / SOP Draft:** Scaffolds a 4-stage drafting workflow covering executive summary, numbered step-by-step procedures, version verification, and final PDF/Doc distribution.
-- **+ Presentation Deck:** Builds a 4-step deck workflow covering storyline arc (`Problem → Data → Recommendation → Next Steps`), single-takeaway slides, speaker notes, and dry-run screen-share check.
+- **+ Presentation Deck:** Builds a 4-step deck workflow covering storyline arc (`Problem -> Data -> Recommendation -> Next Steps`), single-takeaway slides, speaker notes, and dry-run screen-share check.
 
 ### 2. 📋 Corporate & IT Workstreams
 - **Workstreams:** `Document / SOP Draft`, `Meeting Prep & Agenda`, `Presentation Deck`, `IT Ops / Bridge Call`, and `Stakeholder Follow-Up`.
