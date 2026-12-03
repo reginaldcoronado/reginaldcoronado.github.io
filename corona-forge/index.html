@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corona Forge v14.0 | Studio Production &amp; Video Pipeline</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --panel: rgba(11, 17, 32, 0.68);
+      --border: #27354f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --forge: #f59e0b;
+      --forge-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --success: #4ade80;
+      --purple: #c084fc;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-theme {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --panel: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --forge: #d97706;
+      --forge-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --success: #16a34a;
+      --purple: #7e22ce;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      height: fit-content;
+      box-shadow: var(--shadow);
+    }
+
+    /* Workspace Switcher Pill Bar */
+    .workspace-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .workspace-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .workspace-pills {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .ws-pill {
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .ws-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ws-pill.active {
+      background: var(--forge-soft);
+      border-color: var(--forge);
+      color: var(--forge);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .version-pill {
+      font-size: 0.72rem;
+      background: var(--forge-soft);
+      color: var(--forge);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Summary Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .stat-value.forge { color: var(--forge); }
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.success { color: var(--success); }
+
+    /* 1-Click Production Pipeline Templates */
+    .template-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .template-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forge);
+    }
+
+    .template-btns {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    /* Edit / Render Sprint Timer */
+    .pomo-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pomo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pomo-modes {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--forge);
+      color: #0b1120;
+      border-color: var(--forge);
+    }
+
+    .pomo-display-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pomo-timer {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      color: var(--forge);
+    }
+
+    .pomo-controls {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pomo-meta {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .goal-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .goal-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .goal-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--forge), var(--success));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .settings-drawer {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: none;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .settings-drawer.open { display: flex; }
+
+    .setting-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .setting-field input {
+      width: 88px;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.85rem;
+    }
+
+    .assistant-tip {
+      background: var(--panel);
+      border-left: 3px solid var(--forge);
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .todo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      background: var(--panel);
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="search"], input[type="date"], input[type="number"], select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.56rem 0.72rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    input[type="text"], input[type="search"] {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--forge);
+    }
+
+    button {
+      background: var(--forge);
+      color: #0b1120;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.34rem 0.62rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover, .btn-secondary.active-toggle {
+      background: var(--forge-soft);
+      border-color: var(--forge);
+      color: var(--forge);
+      opacity: 1;
+    }
+
+    .search-row {
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.62rem;
+      font-size: 0.78rem;
+    }
+
+    .filter-btn.active {
+      background: var(--forge);
+      color: #0b1120;
+      border-color: var(--forge);
+    }
+
+    .toolbar-select {
+      padding: 0.32rem 0.55rem;
+      font-size: 0.78rem;
+    }
+
+    .clear-btn {
+      background: transparent;
+      color: var(--danger);
+      font-size: 0.78rem;
+      padding: 0.32rem 0.55rem;
+    }
+
+    .clear-btn:hover {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+    }
+
+    ul#todoList {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    li.task-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      gap: 0.6rem;
+    }
+
+    li.task-item.overdue { border-color: rgba(248, 113, 113, 0.6); }
+    li.task-item.focused-task { border-color: var(--forge); box-shadow: 0 0 0 1px var(--forge); }
+    li.task-item.dragging { opacity: 0.5; }
+    li.task-item.completed .task-text { text-decoration: line-through; color: var(--muted); }
+
+    .task-main-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .drag-handle {
+      cursor: grab;
+      color: var(--muted);
+      user-select: none;
+      touch-action: none;
+      font-weight: 700;
+      padding: 0 0.2rem;
+    }
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .task-text {
+      font-size: 0.95rem;
+      line-height: 1.35;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.48rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .p-high { background: rgba(248, 113, 113, 0.18); color: #fca5a5; text-transform: uppercase; }
+    .p-normal { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; text-transform: uppercase; }
+    .p-low { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; text-transform: uppercase; }
+    body.light-theme .p-high { color: #b91c1c; }
+    body.light-theme .p-normal { color: #0369a1; }
+    body.light-theme .p-low { color: #334155; }
+
+    .cat-tag { background: var(--forge-soft); color: var(--forge); }
+    .date-tag { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+    .date-tag.overdue-text { background: rgba(248, 113, 113, 0.22); color: var(--danger); }
+    .pomo-tag { background: rgba(192, 132, 252, 0.18); color: var(--purple); }
+    .recur-tag { background: rgba(74, 222, 128, 0.16); color: var(--success); }
+
+    .item-actions {
+      display: flex;
+      gap: 0.22rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 0.24rem 0.44rem;
+      font-size: 0.84rem;
+      border-radius: 6px;
+    }
+
+    .icon-btn:hover { background: var(--forge-soft); color: var(--forge); }
+    .icon-btn.delete-btn:hover { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+
+    .drawer-box {
+      margin-left: 1.7rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .subtask-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+    .subtask-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; }
+    .subtask-item.done span { text-decoration: line-through; color: var(--muted); }
+    .subtask-add-row { display: flex; gap: 0.4rem; }
+    .subtask-add-row input { padding: 0.35rem 0.55rem; font-size: 0.82rem; }
+    .subtask-add-row button { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+    .notes-textarea { width: 100%; min-height: 68px; resize: vertical; font-size: 0.84rem; line-height: 1.4; }
+
+    .edit-form { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+    .edit-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .btn-save { padding: 0.35rem 0.75rem; font-size: 0.8rem; background: var(--success); color: #0f172a; }
+    .btn-cancel { padding: 0.35rem 0.75rem; font-size: 0.8rem; background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 1.75rem 0; font-size: 0.9rem; }
+
+    .backup-bar {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .backup-btns { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; max-width: 440px; width: 100%; box-shadow: var(--shadow); }
+    .modal-card h2 { font-size: 1.05rem; margin-bottom: 0.75rem; }
+    .shortcut-grid { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 0.85rem; font-size: 0.84rem; margin-bottom: 1rem; }
+    kbd { background: var(--bg); border: 1px solid var(--border); padding: 0.15rem 0.45rem; border-radius: 5px; font-family: monospace; font-size: 0.8rem; color: var(--forge); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 1-Click Workspace Switcher Pill Bar -->
+    <nav class="workspace-bar" aria-label="Workspace Switcher">
+      <span class="workspace-label">Workspace</span>
+      <div class="workspace-pills">
+        <a href="../corona-forge/" class="ws-pill active" aria-current="page">🎬 Studio (Corona Forge)</a>
+        <a href="../ofis-deskpal/" class="ws-pill">💼 Office (Ofis DeskPal)</a>
+        <a href="../todo/" class="ws-pill">✅ Classic (Simple To-Do v13)</a>
+        <a href="../corona-cut/" class="ws-pill">✂️ Corona Cut Edit Bay</a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="title-wrap">
+        <h1>🎬 Corona Forge</h1>
+        <span class="version-pill">v14.0 Studio Edition</span>
+      </div>
+      <div class="header-actions">
+        <span class="badge" id="taskCounter">0 active cuts</span>
+        <button type="button" class="btn-secondary" id="themeToggleBtn" title="Toggle Theme (T)">🌓 Theme</button>
+        <button type="button" class="btn-secondary" id="shortcutsBtn" title="Keyboard Shortcuts (?)">⌨️ ?</button>
+      </div>
+    </header>
+
+    <!-- Studio Telemetry Stats Bar -->
+    <div class="stats-bar" aria-label="Studio Production Summary">
+      <div class="stat-card">
+        <span class="stat-label">Active / Shipped</span>
+        <span class="stat-value" id="statCounts">0 / 0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pipeline Rate</span>
+        <span class="stat-value success" id="statRate">0%</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Edit Sprints</span>
+        <span class="stat-value forge" id="statPomos">🎬 0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Edit Time</span>
+        <span class="stat-value accent" id="statFocusTime">0m</span>
+      </div>
+    </div>
+
+    <!-- 1-Click Studio Pipeline Templates -->
+    <div class="template-bar">
+      <span class="template-title">⚡ Quick Production Pipelines:</span>
+      <div class="template-btns">
+        <button type="button" class="btn-secondary" id="tplYoutubeBtn">+ YouTube Episode (@UtoysTvmagz)</button>
+        <button type="button" class="btn-secondary" id="tplCoronaCutBtn">+ 30s Corona Cut Reel</button>
+        <button type="button" class="btn-secondary" id="tplGearReviewBtn">+ Tech / Gear Review</button>
+      </div>
+    </div>
+
+    <!-- Edit & Render Sprint Timer -->
+    <section class="pomo-panel" aria-label="Studio Edit Sprint Timer">
+      <div class="pomo-top">
+        <div class="pomo-modes">
+          <button type="button" class="mode-btn active" data-mode="focus">Edit Sprint</button>
+          <button type="button" class="mode-btn" data-mode="short">Eye Rest</button>
+          <button type="button" class="mode-btn" data-mode="long">Render Break</button>
+        </div>
+        <div class="pomo-display-wrap">
+          <span class="pomo-timer" id="pomoDisplay">25:00</span>
+          <div class="pomo-controls">
+            <button type="button" id="pomoStartBtn" title="Start / Pause (Space)">Start</button>
+            <button type="button" class="btn-secondary" id="pomoResetBtn" title="Reset Timer (R)">Reset</button>
+            <button type="button" class="btn-secondary" id="autoCycleBtn">🔁 Auto-Cycle: Off</button>
+            <button type="button" class="btn-secondary" id="notifToggleBtn">🔔 Alerts: Off</button>
+            <button type="button" class="btn-secondary" id="settingsToggleBtn" title="Sprint Settings">⚙️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pomo-meta">
+        <div class="goal-wrap">
+          <span id="dailyGoalText">Today: 🎬 0 / 8 (0%)</span>
+          <div class="goal-bar"><div class="goal-fill" id="dailyGoalFill"></div></div>
+          <button type="button" class="icon-btn" id="resetDailyPomoBtn" title="Reset today's sprint counter">↺</button>
+        </div>
+        <span id="focusedTaskLabel">Active Timeline: None (click ▶ on a deliverable)</span>
+      </div>
+
+      <div class="settings-drawer" id="settingsDrawer">
+        <div class="setting-field">
+          <label for="cfgFocus">Edit Sprint (m)</label>
+          <input type="number" id="cfgFocus" min="1" max="120" value="25" />
+        </div>
+        <div class="setting-field">
+          <label for="cfgShort">Eye Rest (m)</label>
+          <input type="number" id="cfgShort" min="1" max="60" value="5" />
+        </div>
+        <div class="setting-field">
+          <label for="cfgLong">Render Break (m)</label>
+          <input type="number" id="cfgLong" min="1" max="60" value="15" />
+        </div>
+        <div class="setting-field">
+          <label for="cfgGoal">Daily Sprints</label>
+          <input type="number" id="cfgGoal" min="1" max="24" value="8" />
+        </div>
+        <button type="button" class="btn-save" id="saveSettingsBtn">Apply</button>
+      </div>
+    </section>
+
+    <div class="assistant-tip" id="assistantStatus">
+      Queue a video deliverable below, launch a 1-click production pipeline, or lock ▶ onto your active cut.
+    </div>
+
+    <form class="todo-form" id="todoForm">
+      <div class="form-row">
+        <input type="text" id="todoInput" placeholder="Video title, scene cut, or channel deliverable... (Press N)" required />
+        <button type="submit">+ Add Deliverable</button>
+      </div>
+      <div class="form-row">
+        <select id="categorySelect" aria-label="Production Stage">
+          <option value="A-Roll / Rough Cut">A-Roll / Rough Cut</option>
+          <option value="B-Roll &amp; Color / LUT">B-Roll &amp; Color / LUT</option>
+          <option value="Audio / SFX &amp; Mix">Audio / SFX &amp; Mix</option>
+          <option value="Thumbnail &amp; SEO">Thumbnail &amp; SEO</option>
+          <option value="YouTube Upload">YouTube Upload</option>
+        </select>
+        <select id="prioritySelect" aria-label="Priority">
+          <option value="normal">Normal Priority</option>
+          <option value="high">High / Release Critical</option>
+          <option value="low">Backlog / B-Roll</option>
+        </select>
+        <select id="recurSelect" aria-label="Schedule">
+          <option value="none">One-Time Cut</option>
+          <option value="daily">↻ Daily Short</option>
+          <option value="weekly">↻ Weekly Episode</option>
+        </select>
+        <input type="date" id="dueDateInput" aria-label="Publish / Render Deadline" />
+      </div>
+    </form>
+
+    <div class="search-row">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search episodes, stages, LUT notes, or scripts... (Press /)"
+        aria-label="Search deliverables"
+      />
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">In Production</button>
+        <button type="button" class="filter-btn" data-filter="completed">Shipped</button>
+        <select id="categoryFilter" class="toolbar-select" aria-label="Filter by stage">
+          <option value="all">All Stages</option>
+          <option value="A-Roll / Rough Cut">A-Roll / Rough Cut</option>
+          <option value="B-Roll &amp; Color / LUT">B-Roll &amp; Color / LUT</option>
+          <option value="Audio / SFX &amp; Mix">Audio / SFX &amp; Mix</option>
+          <option value="Thumbnail &amp; SEO">Thumbnail &amp; SEO</option>
+          <option value="YouTube Upload">YouTube Upload</option>
+        </select>
+        <select id="sortSelect" class="toolbar-select" aria-label="Sort deliverables">
+          <option value="manual">Sort: Timeline Order</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="dueDate">Sort: Release Date</option>
+        </select>
+      </div>
+      <button type="button" class="clear-btn" id="clearCompleted">Archive Shipped</button>
+    </div>
+
+    <ul id="todoList"></ul>
+
+    <div class="backup-bar">
+      <span>Corona Forge Local Vault (100% Isolated)</span>
+      <div class="backup-btns">
+        <button type="button" class="btn-secondary" id="copyLogBtn">📋 Copy Production Log</button>
+        <button type="button" class="btn-secondary" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn-secondary" id="exportBtn">Export JSON</button>
+        <button type="button" class="btn-secondary" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
+    <div class="modal-card">
+      <h2>Corona Forge Keyboard Shortcuts</h2>
+      <div class="shortcut-grid">
+        <kbd>N</kbd><span>New video deliverable</span>
+        <kbd>/</kbd><span>Search production board</span>
+        <kbd>Space</kbd><span>Start or pause edit sprint timer</span>
+        <kbd>R</kbd><span>Reset current timer</span>
+        <kbd>T</kbd><span>Toggle dark / light studio theme</span>
+        <kbd>Esc</kbd><span>Cancel edit, clear search, or close modal</span>
+        <kbd>?</kbd><span>Toggle shortcuts guide</span>
+      </div>
+      <button type="button" id="closeShortcutsBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const KEYS = {
+      TASKS: "reginald_coronaforge_tasks_v1",
+      THEME: "reginald_coronaforge_theme_v1",
+      POMO_STATS: "reginald_coronaforge_stats_v1",
+      POMO_CFG: "reginald_coronaforge_cfg_v1",
+      NOTIF: "reginald_coronaforge_notif_v1",
+      AUTO_CYCLE: "reginald_coronaforge_autocycle_v1",
+      SORT: "reginald_coronaforge_sort_v1"
+    };
+
+    let tasks = JSON.parse(localStorage.getItem(KEYS.TASKS)) || [];
+    let pomoConfig = Object.assign({ focus: 25, short: 5, long: 15, dailyGoal: 8 }, JSON.parse(localStorage.getItem(KEYS.POMO_CFG)) || {});
+    let pomoStats = JSON.parse(localStorage.getItem(KEYS.POMO_STATS)) || { date: "", count: 0, focusMinutes: 0 };
+    let currentFilter = "all";
+    let currentCategory = "all";
+    let currentSort = localStorage.getItem(KEYS.SORT) || "manual";
+    let searchQuery = "";
+    let editingId = null;
+    let expandedSubtasks = new Set();
+    let expandedNotes = new Set();
+    let draggedTaskId = null;
+
+    let pomoMode = "focus";
+    let pomoSeconds = pomoConfig.focus * 60;
+    let pomoInterval = null;
+    let focusCycleCount = 0;
+    let focusedTaskId = null;
+    let autoCycle = localStorage.getItem(KEYS.AUTO_CYCLE) === "true";
+    let notifEnabled = localStorage.getItem(KEYS.NOTIF) === "true";
+
+    const todoForm = document.getElementById("todoForm");
+    const todoInput = document.getElementById("todoInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const prioritySelect = document.getElementById("prioritySelect");
+    const recurSelect = document.getElementById("recurSelect");
+    const dueDateInput = document.getElementById("dueDateInput");
+    const searchInput = document.getElementById("searchInput");
+    const todoList = document.getElementById("todoList");
+    const taskCounter = document.getElementById("taskCounter");
+    const assistantStatus = document.getElementById("assistantStatus");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortSelect = document.getElementById("sortSelect");
+
+    function getTodayISO() {
+      const now = new Date();
+      return new Date(now - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+    }
+
+    function addDaysISO(baseISO, days) {
+      const d = baseISO ? new Date(baseISO + "T00:00:00") : new Date();
+      d.setDate(d.getDate() + days);
+      return new Date(d - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+    }
+
+    function formatDurationHoursMinutes(totalMinutes) {
+      const mins = Math.max(0, Math.round(totalMinutes || 0));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return h > 0 ? `${h}h ${m}m` : `${m}m`;
+    }
+
+    function ensureDailyStats() {
+      const today = getTodayISO();
+      if (pomoStats.date !== today) {
+        pomoStats = { date: today, count: 0, focusMinutes: pomoStats.focusMinutes || 0 };
+        localStorage.setItem(KEYS.POMO_STATS, JSON.stringify(pomoStats));
+      }
+    }
+
+    function isOverdue(task) {
+      return !task.completed && task.dueDate && task.dueDate < getTodayISO();
+    }
+
+    function saveTasks() {
+      localStorage.setItem(KEYS.TASKS, JSON.stringify(tasks));
+    }
+
+    function updateSummaryStats() {
+      ensureDailyStats();
+      const total = tasks.length;
+      const done = tasks.filter(t => t.completed).length;
+      const active = total - done;
+      const rate = total > 0 ? Math.round((done / total) * 100) : 0;
+      const taskPomos = tasks.reduce((sum, t) => sum + (t.pomodoros || 0), 0);
+      const totalPomos = Math.max(taskPomos, pomoStats.count || 0);
+      const totalMinutes = Math.max(pomoStats.focusMinutes || 0, totalPomos * pomoConfig.focus);
+
+      document.getElementById("statCounts").textContent = `${active} / ${done}`;
+      document.getElementById("statRate").textContent = `${rate}%`;
+      document.getElementById("statPomos").textContent = `🎬 ${totalPomos}`;
+      document.getElementById("statFocusTime").textContent = formatDurationHoursMinutes(totalMinutes);
+
+      const goal = Math.max(1, Number(pomoConfig.dailyGoal) || 8);
+      const pct = Math.min(100, Math.round((pomoStats.count / goal) * 100));
+      document.getElementById("dailyGoalText").textContent = `Today: 🎬 ${pomoStats.count} / ${goal} (${pct}%)`;
+      document.getElementById("dailyGoalFill").style.width = `${pct}%`;
+    }
+
+    function updateAssistantSummary() {
+      const remaining = tasks.filter(t => !t.completed);
+      const overdueTasks = remaining.filter(isOverdue);
+      const highPriority = remaining.filter(t => t.priority === "high");
+
+      taskCounter.textContent = `${remaining.length} active cuts`;
+
+      if (tasks.length === 0) {
+        assistantStatus.textContent = "Timeline clear! Click a Quick Production Pipeline above or add a video deliverable.";
+      } else if (remaining.length === 0) {
+        assistantStatus.textContent = "All deliverables shipped! Copy your Production Log or export CSV below.";
+      } else if (overdueTasks.length > 0) {
+        assistantStatus.textContent = `Release Alert: ${overdueTasks.length} overdue cut(s). Prioritize "${overdueTasks[0].text}".`;
+      } else if (highPriority.length > 0) {
+        assistantStatus.textContent = `Priority Cut: ${highPriority.length} release-critical item(s). Lock ▶ onto "${highPriority[0].text}".`;
+      } else {
+        assistantStatus.textContent = `Next in Timeline: "${remaining[0].text}" (${remaining.length} remaining).`;
+      }
+      updateSummaryStats();
+    }
+
+    // 1-Click Production Pipeline Generators
+    function addPipelineTemplate(title, category, priority, checklistItems, defaultNote) {
+      const id = Date.now();
+      tasks.unshift({
+        id,
+        text: title,
+        category,
+        priority,
+        recurrence: "none",
+        dueDate: getTodayISO(),
+        completed: false,
+        pomodoros: 0,
+        subtasks: checklistItems.map(txt => ({ text: txt, done: false })),
+        notes: defaultNote
+      });
+      expandedSubtasks.add(id);
+      saveTasks();
+      renderTasks();
+    }
+
+    document.getElementById("tplYoutubeBtn").addEventListener("click", () => {
+      addPipelineTemplate(
+        "New YouTube Episode (@UtoysTvmagz)",
+        "A-Roll / Rough Cut",
+        "high",
+        [
+          "Ingest raw clips & trim dead air in Corona Cut",
+          "Sync B-roll overlays & apply LUT color grade (log in Scene Vault)",
+          "Normalize dialogue audio (-14 LUFS) & add background bed",
+          "Design high-contrast thumbnail + write title/tags/chapters",
+          "Upload 1080p/4K master, set end screens & publish"
+        ],
+        "Channel: https://www.youtube.com/@UtoysTvmagz\nResolution: 1920x1080 / 60fps"
+      );
+    });
+
+    document.getElementById("tplCoronaCutBtn").addEventListener("click", () => {
+      addPipelineTemplate(
+        "30-Second Corona Cut Highlight Reel",
+        "A-Roll / Rough Cut",
+        "high",
+        [
+          "Load source clips into Corona Cut Edit Bay (../corona-cut/)",
+          "Set exact In/Out trim points under 30.0s cap",
+          "Preview <canvas> composite & export stitched WebM/MP4",
+          "Archive cut metadata in Scene Vault"
+        ],
+        "Target duration: <= 30 seconds"
+      );
+    });
+
+    document.getElementById("tplGearReviewBtn").addEventListener("click", () => {
+      addPipelineTemplate(
+        "Hardware / Tech Gear Showcase",
+        "B-Roll & Color / LUT",
+        "normal",
+        [
+          "Film macro B-roll & benchmark screen captures",
+          "Record voiceover intro & verdict summary",
+          "Add lower-third spec callouts & affiliate/gear links"
+        ],
+        "Specs & benchmarks checklist:"
+      );
+    });
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.65);
+      } catch {}
+    }
+
+    function notifyUser(title, body) {
+      if (notifEnabled && "Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    }
+
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updatePomoUI() {
+      const clock = formatClock(pomoSeconds);
+      document.getElementById("pomoDisplay").textContent = clock;
+      document.title = pomoInterval
+        ? `(${clock}) Corona Forge v14.0`
+        : "Corona Forge v14.0 | Studio Production & Video Pipeline";
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === pomoMode);
+      });
+
+      const focusedTask = tasks.find(t => t.id === focusedTaskId);
+      document.getElementById("focusedTaskLabel").textContent = focusedTask
+        ? `Active Timeline: ${focusedTask.text}`
+        : "Active Timeline: None (click ▶ on a deliverable)";
+    }
+
+    function switchPomoMode(mode, autoStart = false) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      document.getElementById("pomoStartBtn").textContent = "Start";
+      pomoMode = mode;
+      const mins = mode === "focus" ? pomoConfig.focus : mode === "short" ? pomoConfig.short : pomoConfig.long;
+      pomoSeconds = mins * 60;
+      updatePomoUI();
+      if (autoStart) togglePomoTimer();
+    }
+
+    function handlePomoComplete() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      document.getElementById("pomoStartBtn").textContent = "Start";
+      playChime();
+
+      if (pomoMode === "focus") {
+        ensureDailyStats();
+        pomoStats.count += 1;
+        pomoStats.focusMinutes = (pomoStats.focusMinutes || 0) + Number(pomoConfig.focus);
+        localStorage.setItem(KEYS.POMO_STATS, JSON.stringify(pomoStats));
+
+        if (focusedTaskId) {
+          tasks = tasks.map(t => t.id === focusedTaskId ? { ...t, pomodoros: (t.pomodoros || 0) + 1 } : t);
+          saveTasks();
+          renderTasks();
+        } else {
+          updateSummaryStats();
+        }
+
+        focusCycleCount += 1;
+        const nextMode = focusCycleCount % 4 === 0 ? "long" : "short";
+        notifyUser("Edit Sprint Complete!", nextMode === "long" ? "Time for a render break." : "Rest your eyes for 5 minutes.");
+        switchPomoMode(nextMode, autoCycle);
+      } else {
+        notifyUser("Break Finished!", "Back to the edit bay.");
+        switchPomoMode("focus", autoCycle);
+      }
+    }
+
+    function togglePomoTimer() {
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        document.getElementById("pomoStartBtn").textContent = "Start";
+        updatePomoUI();
+      } else {
+        document.getElementById("pomoStartBtn").textContent = "Pause";
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds -= 1;
+            updatePomoUI();
+          } else {
+            handlePomoComplete();
+          }
+        }, 1000);
+        updatePomoUI();
+      }
+    }
+
+    function getSortedTasks(list) {
+      if (currentSort === "priority") {
+        const rank = { high: 0, normal: 1, low: 2 };
+        return [...list].sort((a, b) => (rank[a.priority] ?? 1) - (rank[b.priority] ?? 1));
+      }
+      if (currentSort === "dueDate") {
+        return [...list].sort((a, b) => {
+          if (!a.dueDate && !b.dueDate) return 0;
+          if (!a.dueDate) return 1;
+          if (!b.dueDate) return -1;
+          return a.dueDate.localeCompare(b.dueDate);
+        });
+      }
+      return list;
+    }
+
+    function renderTasks() {
+      todoList.innerHTML = "";
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = getSortedTasks(tasks.filter(task => {
+        const statusOk =
+          currentFilter === "active" ? !task.completed :
+          currentFilter === "completed" ? task.completed : true;
+        const catOk = currentCategory === "all" || (task.category || "A-Roll / Rough Cut") === currentCategory;
+        const searchOk =
+          !q ||
+          task.text.toLowerCase().includes(q) ||
+          (task.category || "").toLowerCase().includes(q) ||
+          (task.notes || "").toLowerCase().includes(q);
+        return statusOk && catOk && searchOk;
+      }));
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = q ? `No deliverables matching "${searchQuery}".` : "No deliverables in this view.";
+        todoList.appendChild(empty);
+      } else {
+        filtered.forEach(task => {
+          const overdue = isOverdue(task);
+          const li = document.createElement("li");
+          li.className = "task-item";
+          if (task.completed) li.classList.add("completed");
+          if (overdue) li.classList.add("overdue");
+          if (focusedTaskId === task.id) li.classList.add("focused-task");
+
+          if (currentSort === "manual") {
+            li.draggable = true;
+            li.addEventListener("dragstart", () => { draggedTaskId = task.id; li.classList.add("dragging"); });
+            li.addEventListener("dragend", () => { draggedTaskId = null; li.classList.remove("dragging"); });
+            li.addEventListener("dragover", e => e.preventDefault());
+            li.addEventListener("drop", e => {
+              e.preventDefault();
+              if (!draggedTaskId || draggedTaskId === task.id) return;
+              const fromIdx = tasks.findIndex(t => t.id === draggedTaskId);
+              const toIdx = tasks.findIndex(t => t.id === task.id);
+              if (fromIdx > -1 && toIdx > -1) {
+                const [moved] = tasks.splice(fromIdx, 1);
+                tasks.splice(toIdx, 0, moved);
+                saveTasks();
+                renderTasks();
+              }
+            });
+          }
+
+          if (editingId === task.id) {
+            const editForm = document.createElement("form");
+            editForm.className = "edit-form";
+            const editInput = document.createElement("input");
+            editInput.type = "text";
+            editInput.value = task.text;
+            editInput.required = true;
+
+            const editRow = document.createElement("div");
+            editRow.className = "edit-row";
+
+            const editCat = document.createElement("select");
+            ["A-Roll / Rough Cut", "B-Roll & Color / LUT", "Audio / SFX & Mix", "Thumbnail & SEO", "YouTube Upload"].forEach(c => {
+              const o = document.createElement("option");
+              o.value = c;
+              o.textContent = c;
+              if ((task.category || "A-Roll / Rough Cut") === c) o.selected = true;
+              editCat.appendChild(o);
+            });
+
+            const editPrio = document.createElement("select");
+            [["normal", "Normal"], ["high", "High / Critical"], ["low", "Backlog"]].forEach(([v, l]) => {
+              const o = document.createElement("option");
+              o.value = v;
+              o.textContent = l;
+              if (task.priority === v) o.selected = true;
+              editPrio.appendChild(o);
+            });
+
+            const editRecur = document.createElement("select");
+            [["none", "One-Time"], ["daily", "↻ Daily Short"], ["weekly", "↻ Weekly Episode"]].forEach(([v, l]) => {
+              const o = document.createElement("option");
+              o.value = v;
+              o.textContent = l;
+              if ((task.recurrence || "none") === v) o.selected = true;
+              editRecur.appendChild(o);
+            });
+
+            const editDate = document.createElement("input");
+            editDate.type = "date";
+            editDate.value = task.dueDate || "";
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "submit";
+            saveBtn.className = "btn-save";
+            saveBtn.textContent = "Save";
+
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "btn-cancel";
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.onclick = () => { editingId = null; renderTasks(); };
+
+            editRow.append(editCat, editPrio, editRecur, editDate, saveBtn, cancelBtn);
+            editForm.append(editInput, editRow);
+            editForm.onsubmit = e => {
+              e.preventDefault();
+              if (!editInput.value.trim()) return;
+              tasks = tasks.map(t => t.id === task.id ? {
+                ...t,
+                text: editInput.value.trim(),
+                category: editCat.value,
+                priority: editPrio.value,
+                recurrence: editRecur.value,
+                dueDate: editDate.value || ""
+              } : t);
+              editingId = null;
+              saveTasks();
+              renderTasks();
+            };
+            li.appendChild(editForm);
+            todoList.appendChild(li);
+            return;
+          }
+
+          const mainRow = document.createElement("div");
+          mainRow.className = "task-main-row";
+
+          const left = document.createElement("div");
+          left.className = "task-left";
+
+          const handle = document.createElement("span");
+          handle.className = "drag-handle";
+          handle.textContent = "⋮⋮";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = task.completed;
+          checkbox.onchange = () => toggleTask(task.id);
+
+          const body = document.createElement("div");
+          body.className = "task-body";
+
+          const span = document.createElement("span");
+          span.className = "task-text";
+          span.textContent = task.text;
+          span.ondblclick = () => { editingId = task.id; renderTasks(); };
+
+          const meta = document.createElement("div");
+          meta.className = "task-meta";
+
+          const catTag = document.createElement("span");
+          catTag.className = "tag cat-tag";
+          catTag.textContent = task.category || "A-Roll / Rough Cut";
+
+          const prioTag = document.createElement("span");
+          prioTag.className = `tag p-${task.priority}`;
+          prioTag.textContent = task.priority;
+
+          meta.append(catTag, prioTag);
+
+          if (task.dueDate) {
+            const dTag = document.createElement("span");
+            dTag.className = `tag date-tag ${overdue ? "overdue-text" : ""}`;
+            dTag.textContent = overdue ? `Past Release: ${task.dueDate}` : `Release: ${task.dueDate}`;
+            meta.appendChild(dTag);
+          }
+
+          if (task.recurrence && task.recurrence !== "none") {
+            const rTag = document.createElement("span");
+            rTag.className = "tag recur-tag";
+            rTag.textContent = task.recurrence === "daily" ? "↻ Daily Short" : "↻ Weekly Episode";
+            meta.appendChild(rTag);
+          }
+
+          if ((task.pomodoros || 0) > 0) {
+            const pTag = document.createElement("span");
+            pTag.className = "tag pomo-tag";
+            pTag.textContent = `🎬 ${task.pomodoros}`;
+            meta.appendChild(pTag);
+          }
+
+          const subtasks = task.subtasks || [];
+          if (subtasks.length > 0) {
+            const sDone = subtasks.filter(s => s.done).length;
+            const sTag = document.createElement("span");
+            sTag.className = "tag date-tag";
+            sTag.textContent = `☑ ${sDone}/${subtasks.length}`;
+            meta.appendChild(sTag);
+          }
+
+          body.append(span, meta);
+          left.append(handle, checkbox, body);
+
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const focusBtn = document.createElement("button");
+          focusBtn.type = "button";
+          focusBtn.className = "icon-btn";
+          focusBtn.textContent = "▶";
+          focusBtn.title = "Lock edit sprint onto this deliverable";
+          focusBtn.onclick = () => {
+            focusedTaskId = focusedTaskId === task.id ? null : task.id;
+            updatePomoUI();
+            renderTasks();
+          };
+
+          const subBtn = document.createElement("button");
+          subBtn.type = "button";
+          subBtn.className = "icon-btn";
+          subBtn.textContent = "☑";
+          subBtn.title = "Scene / Cut Checklist";
+          subBtn.onclick = () => {
+            expandedSubtasks.has(task.id) ? expandedSubtasks.delete(task.id) : expandedSubtasks.add(task.id);
+            renderTasks();
+          };
+
+          const noteBtn = document.createElement("button");
+          noteBtn.type = "button";
+          noteBtn.className = "icon-btn";
+          noteBtn.textContent = task.notes ? "📝*" : "📝";
+          noteBtn.title = "Timecodes, LUTs & Script Notes";
+          noteBtn.onclick = () => {
+            expandedNotes.has(task.id) ? expandedNotes.delete(task.id) : expandedNotes.add(task.id);
+            renderTasks();
+          };
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "icon-btn";
+          editBtn.textContent = "✎";
+          editBtn.title = "Edit";
+          editBtn.onclick = () => { editingId = task.id; renderTasks(); };
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "icon-btn delete-btn";
+          delBtn.textContent = "✕";
+          delBtn.title = "Delete";
+          delBtn.onclick = () => {
+            if (focusedTaskId === task.id) focusedTaskId = null;
+            tasks = tasks.filter(t => t.id !== task.id);
+            saveTasks();
+            updatePomoUI();
+            renderTasks();
+          };
+
+          actions.append(focusBtn, subBtn, noteBtn, editBtn, delBtn);
+          mainRow.append(left, actions);
+          li.appendChild(mainRow);
+
+          if (expandedSubtasks.has(task.id)) {
+            const box = document.createElement("div");
+            box.className = "drawer-box";
+            const sList = document.createElement("ul");
+            sList.className = "subtask-list";
+
+            subtasks.forEach((st, idx) => {
+              const sLi = document.createElement("li");
+              sLi.className = `subtask-item ${st.done ? "done" : ""}`;
+              const sLeft = document.createElement("label");
+              sLeft.style.display = "flex";
+              sLeft.style.alignItems = "center";
+              sLeft.style.gap = "0.45rem";
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.checked = st.done;
+              cb.onchange = () => {
+                subtasks[idx].done = cb.checked;
+                task.subtasks = subtasks;
+                saveTasks();
+                renderTasks();
+              };
+              const stTxt = document.createElement("span");
+              stTxt.textContent = st.text;
+              sLeft.append(cb, stTxt);
+
+              const sDel = document.createElement("button");
+              sDel.type = "button";
+              sDel.className = "icon-btn delete-btn";
+              sDel.textContent = "✕";
+              sDel.onclick = () => {
+                subtasks.splice(idx, 1);
+                task.subtasks = subtasks;
+                saveTasks();
+                renderTasks();
+              };
+              sLi.append(sLeft, sDel);
+              sList.appendChild(sLi);
+            });
+
+            const addRow = document.createElement("form");
+            addRow.className = "subtask-add-row";
+            const sIn = document.createElement("input");
+            sIn.type = "text";
+            sIn.placeholder = "Add scene, B-roll shot, or export check...";
+            const sBtn = document.createElement("button");
+            sBtn.type = "submit";
+            sBtn.textContent = "+ Add";
+            addRow.onsubmit = e => {
+              e.preventDefault();
+              if (!sIn.value.trim()) return;
+              task.subtasks = [...subtasks, { text: sIn.value.trim(), done: false }];
+              saveTasks();
+              renderTasks();
+            };
+            addRow.append(sIn, sBtn);
+            box.append(sList, addRow);
+            li.appendChild(box);
+          }
+
+          if (expandedNotes.has(task.id)) {
+            const box = document.createElement("div");
+            box.className = "drawer-box";
+            const ta = document.createElement("textarea");
+            ta.className = "notes-textarea";
+            ta.placeholder = "Log timecodes, LUT presets, audio levels, or YouTube description drafts...";
+            ta.value = task.notes || "";
+            ta.oninput = () => {
+              task.notes = ta.value;
+              saveTasks();
+            };
+            box.appendChild(ta);
+            li.appendChild(box);
+          }
+
+          todoList.appendChild(li);
+        });
+      }
+
+      updateAssistantSummary();
+    }
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => {
+        if (t.id !== id) return t;
+        const nowDone = !t.completed;
+        if (nowDone && t.recurrence && t.recurrence !== "none") {
+          const step = t.recurrence === "daily" ? 1 : 7;
+          return { ...t, completed: false, dueDate: addDaysISO(t.dueDate || getTodayISO(), step) };
+        }
+        return { ...t, completed: nowDone };
+      });
+      saveTasks();
+      renderTasks();
+    }
+
+    todoForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!todoInput.value.trim()) return;
+      tasks.unshift({
+        id: Date.now(),
+        text: todoInput.value.trim(),
+        category: categorySelect.value,
+        priority: prioritySelect.value,
+        recurrence: recurSelect.value,
+        dueDate: dueDateInput.value || "",
+        completed: false,
+        pomodoros: 0,
+        subtasks: [],
+        notes: ""
+      });
+      saveTasks();
+      todoInput.value = "";
+      dueDateInput.value = "";
+      recurSelect.value = "none";
+      prioritySelect.value = "normal";
+      renderTasks();
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderTasks();
+    });
+
+    document.getElementById("clearCompleted").addEventListener("click", () => {
+      tasks = tasks.filter(t => !t.completed);
+      saveTasks();
+      renderTasks();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+      });
+    });
+
+    categoryFilter.addEventListener("change", () => {
+      currentCategory = categoryFilter.value;
+      renderTasks();
+    });
+
+    sortSelect.value = currentSort;
+    sortSelect.addEventListener("change", () => {
+      currentSort = sortSelect.value;
+      localStorage.setItem(KEYS.SORT, currentSort);
+      renderTasks();
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchPomoMode(btn.dataset.mode, false));
+    });
+    document.getElementById("pomoStartBtn").addEventListener("click", togglePomoTimer);
+    document.getElementById("pomoResetBtn").addEventListener("click", () => switchPomoMode(pomoMode, false));
+
+    const autoCycleBtn = document.getElementById("autoCycleBtn");
+    function refreshAutoCycleBtn() {
+      autoCycleBtn.textContent = `🔁 Auto-Cycle: ${autoCycle ? "On" : "Off"}`;
+      autoCycleBtn.classList.toggle("active-toggle", autoCycle);
+    }
+    refreshAutoCycleBtn();
+    autoCycleBtn.addEventListener("click", () => {
+      autoCycle = !autoCycle;
+      localStorage.setItem(KEYS.AUTO_CYCLE, autoCycle);
+      refreshAutoCycleBtn();
+    });
+
+    const notifToggleBtn = document.getElementById("notifToggleBtn");
+    function refreshNotifBtn() {
+      notifToggleBtn.textContent = `🔔 Alerts: ${notifEnabled ? "On" : "Off"}`;
+      notifToggleBtn.classList.toggle("active-toggle", notifEnabled);
+    }
+    refreshNotifBtn();
+    notifToggleBtn.addEventListener("click", async () => {
+      if (!notifEnabled && "Notification" in window && Notification.permission !== "granted") {
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") return;
+      }
+      notifEnabled = !notifEnabled;
+      localStorage.setItem(KEYS.NOTIF, notifEnabled);
+      refreshNotifBtn();
+    });
+
+    document.getElementById("resetDailyPomoBtn").addEventListener("click", () => {
+      pomoStats = { date: getTodayISO(), count: 0, focusMinutes: pomoStats.focusMinutes || 0 };
+      localStorage.setItem(KEYS.POMO_STATS, JSON.stringify(pomoStats));
+      updateSummaryStats();
+    });
+
+    const settingsDrawer = document.getElementById("settingsDrawer");
+    document.getElementById("cfgFocus").value = pomoConfig.focus;
+    document.getElementById("cfgShort").value = pomoConfig.short;
+    document.getElementById("cfgLong").value = pomoConfig.long;
+    document.getElementById("cfgGoal").value = pomoConfig.dailyGoal;
+
+    document.getElementById("settingsToggleBtn").addEventListener("click", () => settingsDrawer.classList.toggle("open"));
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      pomoConfig = {
+        focus: Math.min(120, Math.max(1, Number(document.getElementById("cfgFocus").value) || 25)),
+        short: Math.min(60, Math.max(1, Number(document.getElementById("cfgShort").value) || 5)),
+        long: Math.min(60, Math.max(1, Number(document.getElementById("cfgLong").value) || 15)),
+        dailyGoal: Math.min(24, Math.max(1, Number(document.getElementById("cfgGoal").value) || 8))
+      };
+      localStorage.setItem(KEYS.POMO_CFG, JSON.stringify(pomoConfig));
+      switchPomoMode(pomoMode, false);
+      updateSummaryStats();
+      settingsDrawer.classList.remove("open");
+    });
+
+    if (localStorage.getItem(KEYS.THEME) === "light") document.body.classList.add("light-theme");
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light-theme");
+      localStorage.setItem(KEYS.THEME, document.body.classList.contains("light-theme") ? "light" : "dark");
+    });
+
+    // Copy Markdown Production Log
+    document.getElementById("copyLogBtn").addEventListener("click", async () => {
+      const lines = [
+        `### Corona Forge Production Log (${getTodayISO()})`,
+        `- **Active Cuts:** ${tasks.filter(t => !t.completed).length} | **Shipped:** ${tasks.filter(t => t.completed).length}`,
+        ...tasks.map(t => `- [${t.completed ? "x" : " "}] **${t.text}** (${t.category}${t.dueDate ? `, Release: ${t.dueDate}` : ""})`)
+      ];
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        assistantStatus.textContent = "Copied Markdown Production Log to clipboard!";
+      } catch {
+        assistantStatus.textContent = "Unable to access clipboard automatically.";
+      }
+    });
+
+    // CSV & JSON Exports
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["Deliverable", "Stage", "Priority", "Release Date", "Schedule", "Shipped", "Edit Sprints", "Notes"];
+      const rows = tasks.map(t => [
+        `"${(t.text || "").replace(/"/g, '""')}"`,
+        `"${(t.category || "").replace(/"/g, '""')}"`,
+        t.priority || "normal",
+        t.dueDate || "",
+        t.recurrence || "none",
+        t.completed ? "Yes" : "No",
+        t.pomodoros || 0,
+        `"${(t.notes || "").replace(/"/g, '""')}"`
+      ].join(","));
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `corona-forge-log-${getTodayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `corona-forge-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported)) throw new Error("Invalid");
+          const existingIds = new Set(tasks.map(t => t.id));
+          tasks = [
+            ...tasks,
+            ...imported.filter(item => item && typeof item.text === "string" && !existingIds.has(item.id))
+          ];
+          saveTasks();
+          renderTasks();
+          assistantStatus.textContent = `Imported ${imported.length} deliverable(s) into Corona Forge.`;
+        } catch {
+          assistantStatus.textContent = "Import failed: Please select a valid Corona Forge JSON backup.";
+        }
+        importFile.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // Global Keyboard Shortcuts
+    const shortcutsModal = document.getElementById("shortcutsModal");
+    document.getElementById("shortcutsBtn").addEventListener("click", () => shortcutsModal.classList.add("open"));
+    document.getElementById("closeShortcutsBtn").addEventListener("click", () => shortcutsModal.classList.remove("open"));
+
+    document.addEventListener("keydown", e => {
+      const tag = document.activeElement.tagName;
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+      if (e.key === "Escape") {
+        shortcutsModal.classList.remove("open");
+        settingsDrawer.classList.remove("open");
+        if (editingId !== null) { editingId = null; renderTasks(); }
+        if (searchQuery) { searchQuery = ""; searchInput.value = ""; renderTasks(); }
+        return;
+      }
+      if (typing) return;
+
+      if (e.key.toLowerCase() === "n") { e.preventDefault(); todoInput.focus(); }
+      else if (e.key === "/") { e.preventDefault(); searchInput.focus(); }
+      else if (e.key === " ") { e.preventDefault(); togglePomoTimer(); }
+      else if (e.key.toLowerCase() === "r") { switchPomoMode(pomoMode, false); }
+      else if (e.key.toLowerCase() === "t") { document.getElementById("themeToggleBtn").click(); }
+      else if (e.key === "?") { shortcutsModal.classList.toggle("open"); }
+    });
+
+    updatePomoUI();
+    renderTasks();
+  </script>
+</body>
+</html>
