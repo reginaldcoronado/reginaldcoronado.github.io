@@ -1,4 +1,4 @@
-# Master Change Log — CORONA CUT STUDIO (`reginaldcoronado.github.io`)
+﻿# Master Change Log — CORONA CUT STUDIO (`reginaldcoronado.github.io`)
 
 Central release history for the **CORONA CUT STUDIO** portfolio hub and its 5 modular sub-applications.
 
