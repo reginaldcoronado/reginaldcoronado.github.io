@@ -2,7 +2,7 @@
 
 ![Environment](https://img.shields.io/badge/Environment-Production-ef4444?style=flat-square)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-10b981?style=flat-square)
-![Compliance](https://img.shields.io/badge/Compliance-Privacy--First_%7C_WCAG_2.1_AA-3b82f6?style=flat-square)
+![Compliance](https://img.shields.io/badge/Compliance-None--Public--Portfolio_%7C_Privacy--First_%7C_WCAG_2.1_AA-3b82f6?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-Zero--Dependency_HTML5%2FJS-f59e0b?style=flat-square)
 ![Export](https://img.shields.io/badge/Export-Print_%26_PDF_Ready-8b5cf6?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-6b7280?style=flat-square)
@@ -14,7 +14,7 @@ Rather than presenting a static resume, this repository hosts a responsive, prin
 ---
 
 ## Public GitHub Topics
-`portfolio-website` · `github-pages` · `remote-it-support` · `incident-management` · `active-directory` · `rbac` · `video-editing` · `html5-canvas` · `zero-dependency` · `interactive-assistant`
+`environment-production` · `compliance-none-public-portfolio` · `corona-cut` · `interactive-web` · `portfolio` · `video-editing` · `github-pages` · `remote-it-support` · `incident-management` · `active-directory` · `rbac` · `html5-canvas` · `zero-dependency`
 
 ---
 
@@ -30,20 +30,30 @@ Rather than presenting a static resume, this repository hosts a responsive, prin
 
 ---
 
+## IT Governance Metadata
+
+| Governance Attribute | Value | Purpose |
+| :--- | :--- | :--- |
+| **Environment** | `Production` | Live public portfolio deployment (`https://reginaldcoronado.github.io`) |
+| **Compliance Framework** | `None-Public-Portfolio` | Classified strictly for public-safe career & interactive project demos |
+| **Licensing** | `MIT License` | Open-source distribution under `LICENSE` for client-side web modules |
+
+---
+
 ## Compliance & Security Framework
-* **100% Client-Side Privacy Architecture:** All video compositing, Active Directory simulations, and Skill Assistant queries execute locally inside the user's browser (`localStorage` isolation for `coronacut_active_session` and `coronaCutV13Logs`). No cookies, telemetry trackers, or uploaded media files are transmitted to external servers.
-* **Accessibility & Print/PDF Portability:** High-contrast dark studio palette (`#0f1115` background with `#f3f4f6` primary text) aligned with WCAG 2.1 Level AA, semantic HTML5 landmarks, and dedicated `@media print` rules that convert the UI into a crisp, ink-efficient executive PDF brief.
-* **Role-Based Access Control (RBAC) Modeling:** Demonstrates enterprise least-privilege security principles using AGDLP group nesting (`Account -> Global -> Domain Local -> Permission`).
+- **100% Client-Side Privacy Architecture:** All video compositing, Active Directory simulations, and Skill Assistant queries execute locally inside the user's browser (`localStorage` isolation for `coronacut_active_session` and `coronaCutV13Logs`). No cookies, telemetry trackers, or uploaded media files are transmitted to external servers.
+- **Accessibility & Print/PDF Portability:** High-contrast dark studio palette (`#0f1115` background with `#f3f4f6` primary text) aligned with WCAG 2.1 Level AA, semantic HTML5 landmarks, and dedicated `@media print` rules that convert the UI into a crisp, ink-efficient executive PDF brief.
+- **Role-Based Access Control (RBAC) Modeling:** Demonstrates enterprise least-privilege security principles using AGDLP group nesting (`Account -> Global -> Domain Local -> Permission`).
 
 ---
 
 ## Governance, Contributions & Repository Standards
-* **Changelog (`CHANGELOG.md`):** Full version and migration history from initial `reginaldcoronado.github.io` launch to canonical `reginaldcoronado.github.io` Production deployment.
-* **Contributing (`CONTRIBUTING.md`):** Pull requests and enhancement suggestions for procedural B-roll generators, LUT presets, or assistant intents are welcome.
-* **Code of Conduct (`CODE_OF_CONDUCT.md`):** Community standards aligned with the Contributor Covenant.
-* **Security Policy (`SECURITY.md`):** Responsible disclosure guidelines for this 100% static client-side web application.
-* **Citation (`CITATION.cff`):** Standardized academic and project attribution metadata.
-* **License (`LICENSE`):** Distributed under the **MIT License**.
+- **Changelog (`CHANGELOG.md`):** Full version and migration history from initial `reginaldcoronado.github.io` launch to canonical `reginaldcoronado.github.io` Production deployment.
+- **Contributing (`CONTRIBUTING.md`):** Pull requests and enhancement suggestions for procedural B-roll generators, LUT presets, or assistant intents are welcome.
+- **Code of Conduct (`CODE_OF_CONDUCT.md`):** Community standards aligned with the Contributor Covenant.
+- **Security Policy (`SECURITY.md`):** Responsible disclosure guidelines for this 100% static client-side web application.
+- **Citation (`CITATION.cff`):** Standardized academic and project attribution metadata.
+- **License (`LICENSE`):** Distributed under the **MIT License**.
 
 ---
 
@@ -51,24 +61,5 @@ Rather than presenting a static resume, this repository hosts a responsive, prin
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/reginaldcoronado/reginaldcoronado.github.io.git
+git clone [https://github.com/reginaldcoronado/reginaldcoronado.github.io.git](https://github.com/reginaldcoronado/reginaldcoronado.github.io.git)
 cd reginaldcoronado.github.io
-```
-
-### 2. Preview Locally & Test Print/PDF
-Open `index.html` in Chrome, Edge, Firefox, or Safari and click **Print / Save PDF** in the hero banner to verify the executive print stylesheet.
-
-### 3. Deploy to Production (`main` branch)
-```bash
-git add .
-git commit -m "chore(prod): migrate canonical URLs to reginaldcoronado.github.io and update governance docs"
-git push origin main
-```
-
----
-
-## Connect & Contact
-* **Live Portfolio:** [https://reginaldcoronado.github.io](https://reginaldcoronado.github.io)
-* **Email:** reginaldcoronado@gmail.com
-* **LinkedIn:** [in/regcor2726](https://www.linkedin.com/in/regcor2726)
-* **YouTube:** [@UtoysTvmagz](https://www.youtube.com/@UtoysTvmagz)
