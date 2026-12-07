@@ -173,7 +173,14 @@
       footer { border-top: 1px solid #9ca3af !important; color: #374151 !important; padding-top: 10px !important; font-size: 8.5pt !important; }
       footer a { color: #111827 !important; text-decoration: underline !important; }
     }
-  </style>
+ /* Hide Ecosystem Launcher when printing Executive Portfolio Brief */
+@media print {
+  #edge-ecosystem,
+  .no-print {
+    display: none !important;
+  }
+} 
+</style>
 </head>
 <body>
   <div class="container">
@@ -203,7 +210,7 @@
       </div>
     </nav>
 <!-- Reginald Coronado Cloudflare Edge Ecosystem Launcher -->
-<section id="edge-ecosystem" style="max-width: 1020px; margin: 1.5rem auto 2rem auto; padding: 1.5rem; border-radius: 14px; background: #161920; color: #f3f4f6; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; border: 1px solid #2a303c;">
+<section id="edge-ecosystem" class="no-print" style="max-width: 1020px; margin: 1.5rem auto 2rem auto; padding: 1.5rem; border-radius: 14px; background: #161920; color: #f3f4f6; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; border: 1px solid #2a303c;">
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
     <h2 style="margin: 0; font-size: 1.2rem; color: #ffffff;">Live Edge Apps &amp; Portfolios</h2>
     <span style="font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.35);">Powered by Cloudflare Pages</span>
