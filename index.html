@@ -347,10 +347,35 @@
   Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> |
   LinkedIn: <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer">in/regcor2726</a> |
   YouTube: <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer">@UtoysTvmagz</a>
+<div id="ecosystem-version-bar" style="font-size: 0.85rem; opacity: 0.85; margin-top: 10px;">
+    <span>Portfolio Hub: <strong id="ver-hub">loading...</strong></span> |
+    <span>IT Resume: <strong id="ver-it">loading...</strong></span> |
+    <span>UtoysTvmagz: <strong id="ver-utoys">loading...</strong></span>
+  </div>
 </footer>
   </div>
 
   <script>
+(async function syncEcosystemVersions() {
+    const endpoints = [
+      { id: "ver-hub", url: "https://reginaldcoronado.github.io/version.json" },
+      { id: "ver-it", url: "https://reginaldcoronado-it.github.io/version.json" },
+      { id: "ver-utoys", url: "https://utoystvmagz.github.io/version.json" }
+    ];
+
+    for (const item of endpoints) {
+      const el = document.getElementById(item.id);
+      if (!el) continue;
+      try {
+        const res = await fetch(item.url + "?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        el.textContent = `${data.version} (${data.updated})`;
+      } catch (err) {
+        el.textContent = "v1.0.0";
+      }
+    }
+  })();
     (function syncStudioTelemetry() {
       try {
         const sessionRaw = localStorage.getItem('coronacut_active_session');
