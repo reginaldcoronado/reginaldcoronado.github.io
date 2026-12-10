@@ -10,7 +10,7 @@ Central release history for the **CORONA CUT STUDIO** portfolio hub and its 5 mo
 | :--- | :--- | :--- | :--- |
 | **Corona Cut Edit Bay** | `v13.0.0` | [`corona-cut/README.md`](./corona-cut/README.md) | [`corona-cut/CHANGELOG.md`](./corona-cut/CHANGELOG.md) |
 | **Studio Active Directory & RBAC** | `v12.0.0` | [`active-directory/README.md`](./active-directory/README.md) | [`active-directory/CHANGELOG.md`](./active-directory/CHANGELOG.md) |
-| **Simple To-Do Assistant** | `v13.0.0` | [`todo/README.md`](./todo/README.md) | [`todo/CHANGELOG.md`](./todo/CHANGELOG.md) |
+| **SiTa (Spun Out from To-Do v13)** | `v1.0.0` | [`reginaldcoronado/sita` README](https://github.com/reginaldcoronado/sita/blob/main/README.md) | [`reginaldcoronado/sita` CHANGELOG](https://github.com/reginaldcoronado/sita/blob/main/CHANGELOG.md) |
 | **Scene Vault & Cut Tracker** | `v1.1.0` | [`scene-vault/README.md`](./scene-vault/README.md) | [`scene-vault/CHANGELOG.md`](./scene-vault/CHANGELOG.md) |
 | **Interactive Skill Assistant** | `v1.1.0` | [`portfolio-assistant/README.md`](./portfolio-assistant/README.md) | [`portfolio-assistant/CHANGELOG.md`](./portfolio-assistant/CHANGELOG.md) |
 
@@ -20,7 +20,7 @@ Central release history for the **CORONA CUT STUDIO** portfolio hub and its 5 mo
 
 ### [v3.1.0] - 2026-12-03
 #### Added
-- Modular subfolder documentation architecture (`README.md` and `CHANGELOG.md`) across all 5 studio modules (`corona-cut/`, `active-directory/`, `scene-vault/`, `todo/`, and `portfolio-assistant/`).
+- Modular subfolder documentation architecture (`README.md` and `CHANGELOG.md`) across the studio modules (`corona-cut/`, `active-directory/`, `scene-vault/`, legacy `todo` archived to `reginaldcoronado/sita`, and `portfolio-assistant/`).
 - Repository-level IT Governance topics (`environment-production`, `compliance-none-public-portfolio`) and matching **IT Governance Metadata** table in root `README.md`.
 
 ### [v3.0.0] - 2026-12-02
