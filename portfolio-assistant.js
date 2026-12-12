@@ -50,7 +50,7 @@
       reply:
         "<strong>Full-Stack Browser Ecosystem:</strong> Building on 1999 Informatics training (Visual Basic, HTML, CMS, SEO, MS Access/Project), Reginald engineered zero-dependency browser tools including <strong>Corona Cut Studio (v14.2.0)</strong>, <strong>Corona Forge (v1.4.3)</strong>, <strong>SiTa (v1.6.0)</strong>, and <strong>Ofis DeskPal (v1.0.0)</strong>—100% client-side, privacy-first, and WCAG 2.1 AA aligned.",
       pitch:
-        "Web Engineering & Tools Highlight — Grounded in 1999 Informatics programming/web training, Reginald G. Coronado built a zero-dependency client-side web suite including Corona Cut Studio (v14.2.0), Corona Forge (v1.4.3), SiTa (v1.6.0), and Ofis DeskPal (v1.0.0)."
+        "Web Engineering & Tools Highlight — Grounded in 1999 Informatics programming/web training, Reginald G. Coronado built a zero-dependency client-side web suite including Corona Cut Studio (v14.2.0), Corona Forge (v1.4.3), SiTa (v1.7.0), and Ofis DeskPal (v1.2.1)."
     },
     availability: {
       label: "Contact & Availability",
@@ -58,8 +58,7 @@
         "<strong>Connect with Reginald:</strong> Experienced in 24x7x365 global remote operations across US and international time zones. Reach out directly via email at <a href='mailto:reginaldcoronado@gmail.com' style='color:#ff4d4d;font-weight:700;'>reginaldcoronado@gmail.com</a> or LinkedIn at <a href='https://www.linkedin.com/in/regcor2726' target='_blank' rel='noopener noreferrer' style='color:#ff4d4d;font-weight:700;'>linkedin.com/in/regcor2726</a>.",
       pitch:
         "Contact Reginald G. Coronado — 24x7x365 Global/US Remote Ready | Email: reginaldcoronado@gmail.com | LinkedIn: https://www.linkedin.com/in/regcor2726 | IT CV: https://reginaldcoronado-it.github.io/ | Hub: https://reginaldcoronado.github.io/"
-    }
-  };
+    },
 
   function resolveIntent(query) {
     const q = query.toLowerCase().trim();
