@@ -181,6 +181,7 @@
   }
 } 
 </style>
+<script src="./corona-bridge.js"></script>
 </head>
 <body>
   <div class="container">
@@ -196,11 +197,12 @@
     <nav class="studio-nav" no-print">
       <div class="brand">CORONA <span>CUT</span> STUDIO</div>
       <div class="nav-links">
+<button type="button" data-howto-trigger style="background:linear-gradient(135deg,#2563eb,#10b981);color:#fff;border:1px solid #fff;padding:6px 12px;border-radius:8px;font-weight:700;font-size:0.84rem;cursor:pointer;">❓ Quick Tour</button>
         <a href="./index.html" class="active">Portfolio Hub</a>
-        <a href="https://corona-cut.pages.dev/" target="_blank" rel="noopener">Corona Cut (v14.2.0) ↗</a>
+        <a href="https://corona-cut.pages.dev/" target="_blank" rel="noopener">Corona Cut (v15.0.0) ↗</a>
         <a href="./active-directory.html">Studio AD &amp; RBAC</a>
         <a href="./scene-vault.html">Scene Vault</a>
-   <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener">Corona Forge (v1.4.3) ↗</a>
+   <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener">Corona Forge (v2.0.0) ↗</a>
         <a href="https://ofisdesk-pal.pages.dev/" target="_blank" rel="noopener">Ofis DeskPal (v1.2.1) ↗</a>
         <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">SiTa (v1.7.0) ↗</a>
       </div>
@@ -436,5 +438,17 @@
     })();
   </script>
   <script src="./portfolio-assistant.js"></script>
+<script>
+  if (window.CoronaBridge && CoronaBridge.mountHowToGuide) {
+    CoronaBridge.mountHowToGuide({
+      appTitle: "Reginald G. Coronado — Portfolio & App Hub",
+      steps: [
+        { emoji: "1️⃣", title: "Explore Live Creative & Productivity Apps", text: "Launch Corona Cut (Photo & Color Studio), Corona Forge (Movie & Beat Maker), Ofis DeskPal (Task Organizer), or SiTa (Travel Companion) in one click.", targetSelector: ".nav-links" },
+        { emoji: "2️⃣", title: "Review IT Engineering & Governance", text: "Inspect the Technical Foundation & Credentials section or open the IT Systems Admin CV & Portfolio.", targetSelector: "#credentials-dossier" },
+        { emoji: "3️⃣", title: "Ask the Built-In Portfolio Assistant", text: "Use the career & project assistant on this page to filter projects by skill or role.", targetSelector: "nav" }
+      ]
+    });
+  }
+</script>
 </body>
 </html>
