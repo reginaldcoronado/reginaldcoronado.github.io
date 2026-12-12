@@ -4,19 +4,30 @@ Central release history for the **CORONA CUT STUDIO** portfolio hub and its 5 mo
 
 ---
 
-## Module-Specific Change Logs
+### Module-Specific Change Logs
 
 | Module | Current Version | Module Documentation | Independent Change Log |
 | :--- | :--- | :--- | :--- |
-| **Corona Cut Edit Bay** | `v13.0.0` | [`corona-cut/README.md`](./corona-cut/README.md) | [`corona-cut/CHANGELOG.md`](./corona-cut/CHANGELOG.md) |
+| **Corona Cut Edit Bay** | `v14.2.0` | [`reginaldcoronado/corona-cut` README](https://github.com/reginaldcoronado/corona-cut/blob/main/README.md) | [`reginaldcoronado/corona-cut` CHANGELOG](https://github.com/reginaldcoronado/corona-cut/blob/main/CHANGELOG.md) |
+| **Corona Forge Pipeline** | `v1.4.3` | [`reginaldcoronado/corona-forge` README](https://github.com/reginaldcoronado/corona-forge/blob/main/README.md) | [`reginaldcoronado/corona-forge` CHANGELOG](https://github.com/reginaldcoronado/corona-forge/blob/main/CHANGELOG.md) |
+| **Ofis DeskPal PWA** | `v1.2.1` | [`reginaldcoronado/ofisdesk-pal` README](https://github.com/reginaldcoronado/ofisdesk-pal/blob/main/README.md) | [`reginaldcoronado/ofisdesk-pal` CHANGELOG](https://github.com/reginaldcoronado/ofisdesk-pal/blob/main/CHANGELOG.md) |
 | **Studio Active Directory & RBAC** | `v12.0.0` | [`active-directory/README.md`](./active-directory/README.md) | [`active-directory/CHANGELOG.md`](./active-directory/CHANGELOG.md) |
-| **SiTa (QR Sync, Rx Scanner & Grandparent Mode PWA)** | `v1.7.0` | [`reginaldcoronado/sita` README](https://github.com/reginaldcoronado/sita/blob/main/README.md) | [`reginaldcoronado/sita` CHANGELOG](https://github.com/reginaldcoronado/sita/blob/main/CHANGELOG.md) |(https://github.com/reginaldcoronado/sita/blob/main/README.md) | [`reginaldcoronado/sita` CHANGELOG](https://github.com/reginaldcoronado/sita/blob/main/CHANGELOG.md) |
+| **SiTa (QR Sync, Rx Scanner & Grandparent Mode PWA)** | `v1.7.0` | [`reginaldcoronado/sita` README](https://github.com/reginaldcoronado/sita/blob/main/README.md) | [`reginaldcoronado/sita` CHANGELOG](https://github.com/reginaldcoronado/sita/blob/main/CHANGELOG.md) |
 | **Scene Vault & Cut Tracker** | `v1.1.0` | [`scene-vault/README.md`](./scene-vault/README.md) | [`scene-vault/CHANGELOG.md`](./scene-vault/CHANGELOG.md) |
-| **Interactive Skill Assistant** | `v1.1.0` | [`portfolio-assistant/README.md`](./portfolio-assistant/README.md) | [`portfolio-assistant/CHANGELOG.md`](./portfolio-assistant/CHANGELOG.md) |
+| **Interactive Skill Assistant** | `v1.2.0` | [`portfolio-assistant/README.md`](./portfolio-assistant/README.md) | [`portfolio-assistant/CHANGELOG.md`](./portfolio-assistant/CHANGELOG.md) |
 
 ---
 
 ## Site-Wide Release History
+
+### [v3.5.0] – 2026-12-12 (Credentials Dossier, Canonical Edge Links & Privacy Hardening)
+
+#### Added
+* **Technical Foundation & Credentials Dossier (`index.html`):** Added `#credentials-dossier` above the Cloudflare Edge Ecosystem Launcher highlighting **Informatics Computer Institute (1999)** programming/web training (*Program Logic Formulation, Visual Basic, MS Access/Project, HTML/Web Design, CMS, SEO, Photoshop/ImageReady*), 15+ years of **Enterprise IT & Network Engineering (2011–2026)** (*McDonald's Ops Tech via Unisys/Atos/Concentrix, Comcast WiFi/VoIP, Verizon Ethernet/SONET, CCNA Boot Camp 2014, Atos IDM AIMS 2020*), and academic/leadership pedigree (**UP Diliman**, **PSBA**, and 20+ years in **San Jose, CA Facility Management, Operations & Public Governance**), linked directly to `https://reginaldcoronado-it-github-io.pages.dev/` (`v2.3.2`).
+
+#### Updated
+* **Standalone Cloudflare Pages Routing & Version Parity (`index.html`, `active-directory.html`, `corona-cut.html`, `scene-vault.html`):** Replaced all remaining legacy `./corona-forge/index.html` and `./ofis-deskpal/index.html` subfolder links with canonical standalone endpoints (`https://corona-forge.pages.dev/` `v1.4.3` and `https://ofisdesk-pal.pages.dev/` `v1.2.1`) and aligned homepage badges to **Corona Cut (`v14.2.0`)** and **Corona Forge (`v1.4.3`)**.
+* **Privacy & Security Hardening (`portfolio-assistant.js`, `index.html`):** Synchronized `v2.3.2` privacy standards across the main hub—excluding residential addresses, city/province locations, and personal phone numbers from contact headers and assistant replies (`availability` intent), retaining email (`reginaldcoronado@gmail.com`) and verified portfolio/LinkedIn URLs only.
 
 ## [v3.3.0] — 2026-12-11 (SiTa v1.7.0 & Grandparent Mode Hub Sync)
 
