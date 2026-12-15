@@ -1,59 +1,40 @@
-﻿# CORONA CUT STUDIO // Interactive Portfolio & Post-Production Suite
+﻿# CORONA CUT STUDIO // Interactive Portfolio & Post-Production Hub
 
 ![Environment](https://img.shields.io/badge/Environment-Production-ef4444?style=flat-square)
-![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-10b981?style=flat-square)
-![Compliance](https://img.shields.io/badge/Compliance-None--Public--Portfolio_%7C_Privacy--First_%7C_WCAG_2.1_AA-3b82f6?style=flat-square)
+![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages_%7C_Cloudflare_Pages-10b981?style=flat-square)
+![Compliance](https://img.shields.io/badge/Compliance-Privacy--First_%7C_WCAG_2.1_AA-3b82f6?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-Zero--Dependency_HTML5%2FJS-f59e0b?style=flat-square)
 ![Export](https://img.shields.io/badge/Export-Print_%26_PDF_Ready-8b5cf6?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-6b7280?style=flat-square)
 
-Welcome to **CORONA CUT STUDIO** (`https://reginaldcoronado.github.io`), the **Production** portfolio and browser-based studio ecosystem of **Reginald G. Coronado**—combining over a decade of enterprise **Remote IT Support & Complex Incident Management** with **Precision Video Editing & Post-Production Tooling**.
-
-Rather than presenting a static resume, this repository hosts a responsive, print-ready, zero-dependency web application suite where recruiters, hiring managers, and creative collaborators can interact with live studio telemetry, role-based access controls, non-linear video editing workflows, and an embedded career assistant.
+Welcome to **CORONA CUT STUDIO** (`https://reginaldcoronado.github.io` / `https://reginaldcoronado-github-io.pages.dev`), the **Production** hub and ecosystem directory of **Reginald G. Coronado**—combining over a decade of enterprise **Remote IT Support & Complex Incident Management** with **Precision Video Editing & Post-Production Tooling**.
 
 ---
 
 ## Public GitHub Topics
-`environment-production` · `compliance-none-public-portfolio` · `corona-cut` · `interactive-web` · `portfolio` · `video-editing` · `github-pages` · `remote-it-support` · `incident-management` · `active-directory` · `rbac` · `html5-canvas` · `zero-dependency`
+`portfolio-website` · `github-pages` · `remote-it-support` · `incident-management` · `active-directory` · `rbac` · `video-editing` · `html5-canvas` · `zero-dependency` · `interactive-assistant`
 
 ---
 
-## Production Ecosystem Modules
+## Ecosystem Modules & Live Endpoints
 
-| Module | File | Environment & Capabilities |
+| Module / App | Version & Scope | Primary Live Endpoint |
 | :--- | :--- | :--- |
-| **Portfolio Hub** | `index.html` | Responsive command center with Production badge, live Active Directory & Pomodoro telemetry, one-click **Print / Save PDF** executive export (`@media print`), and the **Interactive Skill & Career Assistant**. |
-| **Corona Cut Edit Bay (v13)** | `corona-cut.html` | Browser-based NLE & focus workspace featuring a Pomodoro cut timer, live summary stats bar, RBAC permission enforcement, HTML5 `<canvas>` rendering, and principal-tagged CSV session log exports. |
-| **Studio Active Directory & RBAC (v12)** | `active-directory.html` | Simulated enterprise Identity & Access Management (`DC=coronacut,DC=studio`) across 5 Organizational Units (OUs) and 4 AGDLP security groups, complete with RFC 2849 LDIF object inspection and `localStorage` session handoff. |
-| **Scene Vault & Cut Tracker** | `scene-vault.html` | Post-production asset pipeline for organizing timeline sequences, LUT color grading passes, and audio mixes across active deliverables. |
-| **Interactive Skill Assistant** | `portfolio-assistant.js` | Zero-dependency, studio-themed career concierge that answers recruiter questions on remote IT support, Cisco/Juniper networking, IAM, video editing, and remote availability. |
+| **Portfolio Hub** (`index.html`) | Production Hub (`#credentials-dossier`, telemetry, `@media print`, Skill Assistant, Overview & Tour actions) | `https://reginaldcoronado.github.io` (`https://reginaldcoronado-github-io.pages.dev`) |
+| **Corona Cut** | **v17.1** (`edit-bay.html`, `Free (Live) • Pro Labs (soon)`, 30s–300s synced timeline/playhead, `Playhead / Timeline` & `Track Controls` tabs, clean clip ejection, empty initial stage with `Grab Video Frame to Stage` & `#bay-media-notice`, `.png/.webp/.jpg` + original export via `showSaveFilePicker()` with download fallback, `./corona-bridge.js`, and `./icons/` + `manifest.webmanifest` + `sw.js` `corona-cut-v17-1`; owns on-the-fly capture, cuts, looks, and add-audio-only on Cut Bay timeline) | `https://corona-cut.pages.dev/edit-bay` |
+| **Corona Forge** | **v1.4.3 -> v2.0.0** (sole owner of **Cut Command**, **audio silencing/muting**, **Scene Vault**, and **Studio AD & RBAC**, plus multi-track NLE assembly, BPM beat sync, and mastering) | `https://corona-forge.pages.dev/edit-bay` |
+| **SiTa** | **v1.7.0** (`main` & `senior-care` branches, `window.SiTaPlugins`, plus Grandparent Mode preview) | `https://sita-dxk.pages.dev/` (`https://senior-care.sita-dxk.pages.dev/`) |
+| **Ofis DeskPal** | Workspace & productivity assistant | `https://ofisdesk-pal.pages.dev` |
+| **IT Resume & Systems Admin CV** | Enterprise IT & network engineering credentials (`#credentials-dossier`) | `https://reginaldcoronado-it-github-io.pages.dev` |
+| **Release Changelog** (`changelog.html` & `CHANGELOG.md`) | Master version & migration history with category filtering | `https://reginaldcoronado.github.io/changelog.html` |
 
 ---
 
-## IT Governance Metadata
-
-| Governance Attribute | Value | Purpose |
-| :--- | :--- | :--- |
-| **Environment** | `Production` | Live public portfolio deployment (`https://reginaldcoronado.github.io`) |
-| **Compliance Framework** | `None-Public-Portfolio` | Classified strictly for public-safe career & interactive project demos |
-| **Licensing** | `MIT License` | Open-source distribution under `LICENSE` for client-side web modules |
-
----
-
-## Compliance & Security Framework
-- **100% Client-Side Privacy Architecture:** All video compositing, Active Directory simulations, and Skill Assistant queries execute locally inside the user's browser (`localStorage` isolation for `coronacut_active_session` and `coronaCutV13Logs`). No cookies, telemetry trackers, or uploaded media files are transmitted to external servers.
-- **Accessibility & Print/PDF Portability:** High-contrast dark studio palette (`#0f1115` background with `#f3f4f6` primary text) aligned with WCAG 2.1 Level AA, semantic HTML5 landmarks, and dedicated `@media print` rules that convert the UI into a crisp, ink-efficient executive PDF brief.
-- **Role-Based Access Control (RBAC) Modeling:** Demonstrates enterprise least-privilege security principles using AGDLP group nesting (`Account -> Global -> Domain Local -> Permission`).
-
----
-
-## Governance, Contributions & Repository Standards
-- **Changelog (`CHANGELOG.md`):** Full version and migration history from initial `reginaldcoronado.github.io` launch to canonical `reginaldcoronado.github.io` Production deployment.
-- **Contributing (`CONTRIBUTING.md`):** Pull requests and enhancement suggestions for procedural B-roll generators, LUT presets, or assistant intents are welcome.
-- **Code of Conduct (`CODE_OF_CONDUCT.md`):** Community standards aligned with the Contributor Covenant.
-- **Security Policy (`SECURITY.md`):** Responsible disclosure guidelines for this 100% static client-side web application.
-- **Citation (`CITATION.cff`):** Standardized academic and project attribution metadata.
-- **License (`LICENSE`):** Distributed under the **MIT License**.
+## Compliance, Privacy & Governance
+* **100% Client-Side Privacy Architecture:** Runs locally in the browser with `localStorage` isolation and zero third-party tracking cookies.
+* **Privacy & Link Hygiene:** Maintains zero residential street addresses, city/province locations, or personal phone numbers, with canonical links across the hub, changelog, and module cards (zero legacy `reginaldcoronado22.github.io` or `./todo/index.html` links).
+* **Accessibility & Print Portability:** Built with WCAG 2.1 Level AA high-contrast styling and `@media print` rules for clean PDF/print output.
+* **Governance Files:** `CHANGELOG.md`, `changelog.html`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CITATION.cff`, and `LICENSE` (MIT).
 
 ---
 
@@ -63,3 +44,15 @@ Rather than presenting a static resume, this repository hosts a responsive, prin
 ```bash
 git clone [https://github.com/reginaldcoronado/reginaldcoronado.github.io.git](https://github.com/reginaldcoronado/reginaldcoronado.github.io.git)
 cd reginaldcoronado.github.io
+
+
+Connect & Contact
+Live Portfolio: https://reginaldcoronado.github.io
+
+Email: reginaldcoronado@gmail.com
+
+LinkedIn: in/regcor2726
+
+YouTube: @UtoysTvmagz
+
+---
