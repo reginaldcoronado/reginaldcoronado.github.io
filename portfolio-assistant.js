@@ -41,27 +41,28 @@
     iam: {
       label: "Active Directory & IAM",
       reply:
-        "<strong>Identity, Access &amp; Compliance:</strong> Certified in <strong>Atos IDM AIMS Awareness (June 2020)</strong> with hands-on Windows OS and Active Directory administration. Built the interactive <strong>Studio Active Directory &amp; RBAC</strong> simulator (<code>DC=coronacut,DC=studio</code>) demonstrating 5 Organizational Units, AGDLP group nesting, RFC 2849 LDIF inspection, and least-privilege session enforcement.",
+        "<strong>Identity, Access &amp; Compliance:</strong> Certified in <strong>Atos IDM AIMS Awareness (June 2020)</strong> with hands-on Windows OS and Active Directory administration. <strong>Studio AD &amp; RBAC</strong> and <strong>Scene Vault</strong> are owned by <strong>Corona Forge</strong> (<code>v1.4.3 &rarr; v2.0.0</code>, <code>https://corona-forge.pages.dev/edit-bay</code>), modeling enterprise directory structures, AGDLP group nesting, RFC 2849 LDIF inspection, and least-privilege session controls.",
       pitch:
-        "IAM & Active Directory Highlight — Reginald G. Coronado holds Atos IDM AIMS Awareness certification (June 2020) with Windows OS & Active Directory administration experience, demonstrated in his interactive Studio AD & RBAC simulator modeling 5 OUs, AGDLP group nesting, and RFC 2849 LDIF inspection."
+        "IAM & Active Directory Highlight — Reginald G. Coronado holds Atos IDM AIMS Awareness certification (June 2020) with Windows OS & Active Directory administration experience, with Studio AD & RBAC and Scene Vault owned under Corona Forge (v1.4.3 -> v2.0.0, https://corona-forge.pages.dev/edit-bay)."
     },
     studio: {
       label: "Web Apps & Video Suite",
       reply:
-        "<strong>Full-Stack Browser Ecosystem:</strong> Building on 1999 Informatics training (Visual Basic, HTML, CMS, SEO, MS Access/Project), Reginald engineered zero-dependency browser tools including <strong>Corona Cut Studio (v14.2.0)</strong>, <strong>Corona Forge (v1.4.3)</strong>, <strong>SiTa (v1.6.0)</strong>, and <strong>Ofis DeskPal (v1.0.0)</strong>—100% client-side, privacy-first, and WCAG 2.1 AA aligned.",
+        "<strong>Full-Stack Browser Ecosystem:</strong> Building on 1999 Informatics training (Visual Basic, HTML, CMS, SEO, MS Access/Project), Reginald engineered zero-dependency browser tools: <strong>Corona Cut v17.1</strong> (<code>https://corona-cut.pages.dev/edit-bay</code> — <code>edit-bay.html</code>, <code>Free (Live) &bull; Pro Labs (soon)</code>, 30s–300s synced timeline/playhead, <code>Playhead / Timeline</code> &amp; <code>Track Controls</code> tabs, clean clip ejection, <code>Grab Video Frame to Stage</code> + <code>#bay-media-notice</code>, <code>.png/.webp/.jpg</code> + original export via <code>showSaveFilePicker()</code> with fallback, <code>./corona-bridge.js</code>, and PWA cache <code>corona-cut-v17-1</code>; owns capture, cuts, looks, and add-audio-only on the Cut Bay timeline), <strong>Corona Forge</strong> (<code>v1.4.3 &rarr; v2.0.0</code>, sole owner of <strong>Cut Command</strong>, <strong>audio silencing/muting</strong>, <strong>Scene Vault</strong>, and <strong>Studio AD &amp; RBAC</strong>, plus multi-track NLE assembly, BPM beat sync, and mastering), <strong>SiTa v1.7.0</strong> (<code>https://sita-dxk.pages.dev/</code> &amp; <code>https://senior-care.sita-dxk.pages.dev/</code>), and <strong>Ofis DeskPal</strong> (<code>https://ofisdesk-pal.pages.dev</code>).",
       pitch:
-        "Web Engineering & Tools Highlight — Grounded in 1999 Informatics programming/web training, Reginald G. Coronado built a zero-dependency client-side web suite including Corona Cut Studio (v14.2.0), Corona Forge (v1.4.3), SiTa (v1.7.0), and Ofis DeskPal (v1.2.1)."
+        "Web Engineering & Tools Highlight — Grounded in 1999 Informatics programming/web training, Reginald G. Coronado built a zero-dependency client-side suite including Corona Cut v17.1 (https://corona-cut.pages.dev/edit-bay), Corona Forge v1.4.3 -> v2.0.0 (sole owner of Cut Command, audio silencing/muting, Scene Vault, and Studio AD & RBAC; https://corona-forge.pages.dev/edit-bay), SiTa v1.7.0 (https://sita-dxk.pages.dev/), and Ofis DeskPal (https://ofisdesk-pal.pages.dev)."
     },
     availability: {
       label: "Contact & Availability",
       reply:
-        "<strong>Connect with Reginald:</strong> Experienced in 24x7x365 global remote operations across US and international time zones. Reach out directly via email at <a href='mailto:reginaldcoronado@gmail.com' style='color:#ff4d4d;font-weight:700;'>reginaldcoronado@gmail.com</a> or LinkedIn at <a href='https://www.linkedin.com/in/regcor2726' target='_blank' rel='noopener noreferrer' style='color:#ff4d4d;font-weight:700;'>linkedin.com/in/regcor2726</a>.",
+        "<strong>Connect with Reginald:</strong> Experienced in 24x7x365 global remote operations across US and international time zones. Reach out directly via email at <a href='mailto:reginaldcoronado@gmail.com' style='color:#ff4d4d;font-weight:700;'>reginaldcoronado@gmail.com</a>, LinkedIn at <a href='https://www.linkedin.com/in/regcor2726' target='_blank' rel='noopener noreferrer' style='color:#ff4d4d;font-weight:700;'>linkedin.com/in/regcor2726</a>, or YouTube at <a href='https://www.youtube.com/@UtoysTvmagz' target='_blank' rel='noopener noreferrer' style='color:#ff4d4d;font-weight:700;'>@UtoysTvmagz</a>. <em>Personal street addresses, city/province locations, and phone numbers are intentionally omitted.</em>",
       pitch:
-        "Contact Reginald G. Coronado — 24x7x365 Global/US Remote Ready | Email: reginaldcoronado@gmail.com | LinkedIn: https://www.linkedin.com/in/regcor2726 | IT CV: https://reginaldcoronado-it.github.io/ | Hub: https://reginaldcoronado.github.io/"
-    },
+        "Contact Reginald G. Coronado — 24x7x365 Global/US Remote Ready | Email: reginaldcoronado@gmail.com | LinkedIn: https://www.linkedin.com/in/regcor2726 | YouTube: https://www.youtube.com/@UtoysTvmagz | Hub: https://reginaldcoronado.github.io/"
+    }
+  };
 
   function resolveIntent(query) {
-    const q = query.toLowerCase().trim();
+    const q = (query || "").toLowerCase().trim();
     if (!q) return "overview";
 
     if (
@@ -127,7 +128,8 @@
       q.includes("aims") ||
       q.includes("security") ||
       q.includes("access") ||
-      q.includes("agdlp")
+      q.includes("agdlp") ||
+      q.includes("scene vault")
     ) {
       return "iam";
     }
@@ -136,6 +138,7 @@
       q.includes("video") ||
       q.includes("corona cut") ||
       q.includes("corona forge") ||
+      q.includes("cut command") ||
       q.includes("sita") ||
       q.includes("deskpal") ||
       q.includes("app") ||
@@ -153,6 +156,7 @@
       q.includes("available") ||
       q.includes("remote") ||
       q.includes("linkedin") ||
+      q.includes("youtube") ||
       q.includes("schedule")
     ) {
       return "availability";
