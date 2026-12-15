@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CORONA CUT — Scene Vault &amp; Sequence Database | Reginald G. Coronado</title>
-  <meta name="description" content="Client-side IndexedDB Scene Vault and Sequence Database for Reginald G. Coronado's CORONA CUT interactive video editing portfolio." />
+  <title>Scene Vault &amp; Sequence Database — Corona Forge | Reginald G. Coronado</title>
+  <meta name="description" content="Client-side IndexedDB Scene Vault and Sequence Database under Corona Forge for Reginald G. Coronado's interactive portfolio." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -86,37 +86,49 @@
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-vault-cyan to-vault-violet p-[1.5px] shadow-lg shadow-vault-cyan/15 shrink-0">
           <div class="w-full h-full rounded-[10px] bg-vault-card flex items-center justify-center font-mono font-extrabold text-xs text-white">
-            DB
+            SV
           </div>
         </div>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-xs sm:text-sm font-extrabold tracking-wider text-white">
-              RGC // CORONA CUT SCENE VAULT
+              RGC // SCENE VAULT (CORONA FORGE)
             </h1>
             <span class="hidden md:inline-flex px-2 py-0.5 rounded-full bg-vault-violet/15 border border-vault-violet/40 text-vault-violet font-mono text-[10px] font-bold">
-              v1.0 CLIENT DB
+              FORGE v1.4.3 -> v2.0.0
             </span>
           </div>
           <p class="text-[11px] text-slate-400">
-            Sequence &amp; Shot Preset Repository &bull; Reginald G. Coronado
+            Sequence &amp; Shot Preset Repository &bull; Owned by Corona Forge &bull; Reginald G. Coronado
           </p>
         </div>
       </div>
 
-      <!-- Portfolio Navigation Links + Live Storage Status -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <!-- Portfolio & Ecosystem Navigation Links + Live Storage Status -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         <a href="./index.html" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border text-xs font-semibold text-slate-300 hover:text-white transition-colors">
-          &larr; Portfolio Home
+          &larr; Portfolio Hub
         </a>
-        <a href="./corona-cut.html" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-vault-cyan/50 text-xs font-semibold text-vault-cyan transition-colors">
-          30s Stitcher Studio &rarr;
+        <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-amber-400/50 text-xs font-semibold text-amber-300 transition-colors">
+          Corona Forge &rarr;
         </a>
-        <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-amber-400/50 text-xs font-semibold text-amber-300 transition-colors">
-          Corona Forge
+        <a href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-vault-cyan/50 text-xs font-semibold text-vault-cyan transition-colors">
+          Corona Cut v17.1
         </a>
-        <a href="https://ofisdesk-pal.pages.dev/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-emerald-400/50 text-xs font-semibold text-emerald-300 transition-colors">
+        <a href="./active-directory.html" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border text-xs font-semibold text-slate-300 hover:text-white transition-colors">
+          Studio AD &amp; RBAC
+        </a>
+        <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-emerald-400/50 text-xs font-semibold text-emerald-300 transition-colors">
+          SiTa v1.7.0
+        </a>
+        <a href="https://senior-care.sita-dxk.pages.dev/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-emerald-400/50 text-xs font-semibold text-emerald-300 transition-colors">
+          SiTa Grandparent Mode
+        </a>
+        <a href="https://ofisdesk-pal.pages.dev" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border hover:border-vault-cyan/50 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
           Ofis DeskPal
+        </a>
+        <a href="./changelog.html" class="px-3 py-1.5 rounded-xl bg-vault-card hover:bg-vault-surface border border-vault-border text-xs font-semibold text-slate-300 hover:text-white transition-colors">
+          Changelog
         </a>
 
         <!-- Live DB Storage Status Pill -->
@@ -223,8 +235,8 @@
               </button>
             </div>
 
-            <button id="handoffCoronaCutBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-vault-violet to-indigo-500 hover:from-purple-500 hover:to-indigo-400 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-vault-violet/20 transition-all cursor-pointer">
-              <span>Load in Corona Cut Studio</span>
+            <button id="handoffCoronaForgeBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-vault-violet to-indigo-500 hover:from-purple-500 hover:to-indigo-400 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-vault-violet/20 transition-all cursor-pointer">
+              <span>Open in Corona Forge</span>
               <span>&rarr;</span>
             </button>
           </div>
@@ -372,7 +384,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-vault-border pb-4">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-vault-cyan font-bold">
-            INDEXEDDB PERSISTENT ARCHIVE
+            INDEXEDDB PERSISTENT ARCHIVE &bull; CORONA FORGE
           </span>
           <h2 class="text-xl font-extrabold text-white">
             Saved Scenes &amp; Sequence Vault
@@ -459,10 +471,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="text-center md:text-left space-y-1">
         <p class="text-slate-200 font-semibold">
-          &copy; 2026 Reginald G. Coronado &mdash; Video Editor, Motion Designer &amp; Digital Content Creator
+          &copy; 2026 Reginald G. Coronado &mdash; Remote IT Support Specialist, Systems Engineer &amp; Video Editor
         </p>
         <p class="text-[11px] text-slate-500">
-          Privacy Notice: All scene records, timecodes, and custom presets are stored locally inside your browser via IndexedDB with zero external server tracking.
+          Privacy Notice: All scene records, timecodes, and custom presets are stored locally inside your browser via IndexedDB / localStorage with zero external server tracking.
         </p>
       </div>
 
@@ -473,9 +485,19 @@
         <span class="text-slate-700">&bull;</span>
         <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-rose-400 transition-colors">@UtoysTvmagz</a>
         <span class="text-slate-700">&bull;</span>
-        <a href="./index.html" class="text-slate-300 hover:text-white transition-colors">Home</a>
+        <a href="./index.html" class="text-slate-300 hover:text-white transition-colors">Hub</a>
         <span class="text-slate-700">&bull;</span>
-        <a href="./corona-cut.html" class="text-vault-cyan hover:underline">Corona Cut</a>
+        <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">Corona Forge</a>
+        <span class="text-slate-700">&bull;</span>
+        <a href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener noreferrer" class="text-vault-cyan hover:underline">Corona Cut v17.1</a>
+        <span class="text-slate-700">&bull;</span>
+        <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">SiTa v1.7.0</a>
+        <span class="text-slate-700">&bull;</span>
+        <a href="./changelog.html" class="text-slate-300 hover:text-white transition-colors">Changelog</a>
+        <span class="text-slate-700">&bull;</span>
+        <a href="https://senior-care.sita-dxk.pages.dev/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">SiTa Grandparent Mode</a>
+        <span class="text-slate-700">&bull;</span>
+        <a href="https://ofisdesk-pal.pages.dev" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-vault-cyan transition-colors">Ofis DeskPal</a>
       </div>
     </div>
   </footer>
@@ -510,17 +532,14 @@
   </div>
 
   <script>
-    /**
-     * CORONA CUT — Scene Vault & Sequence Database
-     * Client-Side IndexedDB Engine with automatic localStorage fallback,
-     * 4 curated starter scenes, live 16:9 HTML5 Canvas preview renderer,
-     * and JSON import/export backup.
-     */
+    // Scene Vault & Sequence Database (Corona Forge)
+    // Client-side IndexedDB engine with localStorage fallback, 4 curated starter scenes,
+    // live 16:9 HTML5 Canvas preview renderer, and JSON import/export backup.
 
-    const DB_NAME = 'CoronaCutSceneVaultDB';
+    const DB_NAME = 'CoronaForgeSceneVaultDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'scenes';
-    const FALLBACK_STORAGE_KEY = 'coronaCutSceneVault_fallback_v1';
+    const FALLBACK_STORAGE_KEY = 'coronaForgeSceneVault_fallback_v1';
 
     // 4 Curated Starter Scenes seeded automatically if DB is empty
     const CURATED_STARTER_SCENES = [
@@ -533,9 +552,9 @@
         visualStyle: 'Cyber Grid',
         lutPreset: 'Teal & Orange Cinematic',
         transition: 'Whip Slide',
-        lowerThird: 'REGINALD CORONADO // CORONA CUT',
+        lowerThird: 'REGINALD CORONADO // CORONA FORGE',
         timecodeRange: '00:00:00:00 - 00:00:08:00',
-        notes: 'High-energy kinetic grid opener with fast whip transition into main reel.',
+        notes: 'High-energy kinetic grid opener with fast whip transition into main sequence.',
         updatedAt: Date.now() - 4000
       },
       {
@@ -582,9 +601,7 @@
       }
     ];
 
-    /**
-     * Client-side Database Adapter (IndexedDB primary + localStorage fallback)
-     */
+    // Client-side Database Adapter (IndexedDB primary + localStorage fallback)
     const SceneVaultDB = {
       db: null,
       usingFallback: false,
@@ -1226,7 +1243,8 @@
       document.getElementById('copySceneJsonBtn').addEventListener('click', () => {
         if (!activeRecalledScene) return;
         const payload = JSON.stringify({
-          source: 'CORONA CUT Scene Vault',
+          source: 'Corona Forge Scene Vault',
+          owner: 'Corona Forge',
           creator: 'Reginald G. Coronado',
           scene: activeRecalledScene
         }, null, 2);
@@ -1240,15 +1258,15 @@
         showToast(`Copied ${activeRecalledScene.code} JSON/EDL to clipboard`);
       });
 
-      // Handoff to Corona Cut Studio (corona-cut.html)
-      document.getElementById('handoffCoronaCutBtn').addEventListener('click', () => {
+      // Handoff to Corona Forge (https://corona-forge.pages.dev/edit-bay)
+      document.getElementById('handoffCoronaForgeBtn').addEventListener('click', () => {
         if (!activeRecalledScene) return;
         try {
-          localStorage.setItem('coronaCutRecalledScene', JSON.stringify(activeRecalledScene));
+          localStorage.setItem('coronaForgeRecalledScene', JSON.stringify(activeRecalledScene));
         } catch (e) {
           // Ignore storage quota warnings
         }
-        window.location.href = './corona-cut.html';
+        window.open('https://corona-forge.pages.dev/edit-bay', '_blank', 'noopener,noreferrer');
       });
 
       // Save or Update Scene Form Submit
@@ -1362,8 +1380,9 @@
       // Export DB (.json)
       document.getElementById('exportDbBtn').addEventListener('click', () => {
         const exportPayload = {
-          database: 'CORONA CUT Scene Vault',
-          owner: 'Reginald G. Coronado',
+          database: 'Corona Forge Scene Vault',
+          owner: 'Corona Forge',
+          creator: 'Reginald G. Coronado',
           exportedAt: new Date().toISOString(),
           count: allScenes.length,
           scenes: allScenes
@@ -1372,7 +1391,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `corona-cut-scene-vault-${new Date().toISOString().slice(0, 10)}.json`;
+        link.download = `corona-forge-scene-vault-${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
