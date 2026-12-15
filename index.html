@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reginald G. Coronado | CORONA CUT STUDIO</title>
+  <title>Portfolio Hub | CORONA CUT STUDIO</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -15,16 +15,17 @@
       --accent: #ef4444;
       --accent-hover: #dc2626;
       --green: #10b981;
+      --blue: #3b82f6;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px; }
 
     /* Unified Studio Nav */
     .studio-nav {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 20px; margin-bottom: 24px;
+      padding: 12px 20px; margin-bottom: 20px;
     }
     .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; }
     .brand span { color: var(--accent); }
@@ -46,23 +47,58 @@
       font-weight: 700; letter-spacing: 0.5px;
     }
 
+    /* Credentials Dossier & Live Edge Apps Strip */
+    .dossier-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 24px; margin-bottom: 20px;
+    }
+    .dossier-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .dossier-panel h2 { margin: 0; font-size: 1.15rem; }
+    .dossier-panel p { margin: 0 0 12px 0; color: var(--muted); font-size: 0.92rem; }
+    .dossier-list { margin: 0 0 14px 0; padding-left: 20px; color: var(--text); font-size: 0.92rem; }
+    .dossier-list li { margin-bottom: 6px; }
+
+    .edge-strip {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 20px;
+    }
+    .edge-strip-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .edge-strip-header h2 { margin: 0; font-size: 1.05rem; }
+    .edge-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 14px;
+    }
+    .edge-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .edge-item strong { font-size: 0.95rem; color: var(--text); }
+    .edge-item span { font-size: 0.84rem; color: var(--muted); }
+    .edge-item a { color: var(--accent); font-size: 0.84rem; font-weight: 600; text-decoration: none; width: fit-content; }
+    .edge-item a:hover { text-decoration: underline; }
+
     /* Hero Profile Section */
     .hero {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 32px; margin-bottom: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
+      padding: 28px 32px; margin-bottom: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
     }
     @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .hero, .edge-grid { grid-template-columns: 1fr; padding: 20px; }
       .hero h1 { font-size: 1.65rem; }
       .container { padding: 16px; }
     }
     .hero h1 { margin: 0 0 8px 0; font-size: 2rem; }
-    .hero .subtitle { color: var(--accent); font-weight: 700; font-size: 1rem; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .hero p { color: var(--muted); margin: 0 0 20px 0; font-size: 0.98rem; }
+    .hero .subtitle { color: var(--accent); font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero p { color: var(--muted); margin: 0 0 18px 0; font-size: 0.96rem; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
-      text-decoration: none; font-size: 0.9rem; transition: 0.2s; border: none; cursor: pointer;
+      display: inline-block; padding: 9px 15px; border-radius: 8px; font-weight: 600;
+      text-decoration: none; font-size: 0.88rem; transition: 0.2s; border: none; cursor: pointer;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -83,7 +119,7 @@
     /* Interactive Skill Assistant Panel */
     .assistant-panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 24px; margin-bottom: 28px;
+      padding: 24px; margin-bottom: 24px;
     }
     .assistant-header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -117,21 +153,33 @@
     }
     .assistant-input:focus { border-color: var(--accent); }
 
-    /* Ecosystem Modules Grid */
+    /* Balanced 3-Column Ecosystem Grid */
     .section-title { font-size: 1.15rem; margin: 0 0 14px 0; font-weight: 700; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+    }
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
       display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
     }
     .card:hover { background: var(--panel-hover); border-color: #3b4252; }
     .card-tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
       padding: 3px 8px; border-radius: 6px; background: rgba(239, 68, 68, 0.14); color: var(--accent);
       margin-bottom: 10px; width: fit-content;
     }
-    .card h3 { margin: 0 0 8px 0; font-size: 1.15rem; }
-    .card p { margin: 0 0 18px 0; color: var(--muted); font-size: 0.9rem; }
+    .card h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
+    .card p { margin: 0 0 14px 0; color: var(--muted); font-size: 0.88rem; }
+    .forge-submodules {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 14px; font-size: 0.84rem; color: var(--text);
+    }
+    .forge-submodules strong { color: var(--accent); }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 
     /* Print-Only Executive Summary Banner */
     .print-header { display: none; }
@@ -148,102 +196,101 @@
       @page { margin: 0.6in; size: letter portrait; }
       body { background: #ffffff !important; color: #111827 !important; font-size: 10.5pt; line-height: 1.45; }
       .container { max-width: 100% !important; padding: 0 !important; }
-      .studio-nav, .hero-actions, .assistant-chips, .assistant-input-row, .card .btn, .no-print { display: none !important; }
+      .studio-nav, .hero-actions, .assistant-chips, .assistant-input-row, .card-actions, .dossier-panel .btn, .edge-item a, .no-print { display: none !important; }
       .print-header { display: block !important; border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 16px; }
       .print-header-top { display: flex; justify-content: space-between; align-items: baseline; }
       .print-header h2 { margin: 0; font-size: 14pt; color: #111827; }
       .print-header span { font-size: 9pt; color: #4b5563; font-weight: 600; }
-      .hero, .telemetry-box, .assistant-panel, .card {
+      .hero, .telemetry-box, .assistant-panel, .card, .dossier-panel, .edge-strip, .edge-item, .forge-submodules {
         background: #ffffff !important; color: #111827 !important; border: 1px solid #d1d5db !important;
         box-shadow: none !important; break-inside: avoid; page-break-inside: avoid;
       }
       .hero { grid-template-columns: 1.5fr 1fr !important; padding: 16px !important; margin-bottom: 14px !important; }
       .hero h1 { font-size: 18pt !important; color: #111827 !important; }
       .hero .subtitle { color: #b91c1c !important; font-size: 9.5pt !important; }
-      .hero p, .card p { color: #374151 !important; font-size: 9.5pt !important; }
+      .hero p, .card p, .dossier-panel p, .edge-item span { color: #374151 !important; font-size: 9.5pt !important; }
       .telemetry-box { padding: 12px !important; }
       .telemetry-box h3 { color: #374151 !important; }
       .telemetry-row { border-bottom: 1px solid #e5e7eb !important; font-size: 9pt !important; padding: 5px 0 !important; }
       .telemetry-val { color: #111827 !important; }
       .assistant-panel { padding: 14px !important; margin-bottom: 14px !important; }
       .assistant-output { background: #f9fafb !important; color: #111827 !important; border: 1px solid #e5e7eb !important; min-height: auto !important; padding: 10px !important; margin-bottom: 0 !important; }
-      .grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; margin-bottom: 14px !important; }
+      .grid, .edge-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; margin-bottom: 14px !important; }
       .card { padding: 12px !important; }
       .card-tag { background: #fee2e2 !important; color: #991b1b !important; border: 1px solid #fca5a5 !important; }
       footer { border-top: 1px solid #9ca3af !important; color: #374151 !important; padding-top: 10px !important; font-size: 8.5pt !important; }
       footer a { color: #111827 !important; text-decoration: underline !important; }
     }
- /* Hide Ecosystem Launcher when printing Executive Portfolio Brief */
-@media print {
-  #edge-ecosystem,
-  .no-print {
-    display: none !important;
-  }
-} 
-</style>
-<script src="./corona-bridge.js"></script>
+  </style>
 </head>
 <body>
   <div class="container">
-    <!-- Print-Only Header -->
     <div class="print-header">
       <div class="print-header-top">
-        <h2>CORONA CUT STUDIO — Executive Portfolio Brief</h2>
-        <span>reginaldcoronado.github.io (Production)</span>
+        <h2>Reginald G. Coronado — CORONA CUT STUDIO</h2>
+        <span>Production Portfolio Hub (reginaldcoronado.github.io)</span>
       </div>
     </div>
 
     <!-- Unified Top Navigation -->
-    <nav class="studio-nav" no-print">
+    <nav class="studio-nav">
       <div class="brand">CORONA <span>CUT</span> STUDIO</div>
       <div class="nav-links">
-<button type="button" data-howto-trigger style="background:linear-gradient(135deg,#2563eb,#10b981);color:#fff;border:1px solid #fff;padding:6px 12px;border-radius:8px;font-weight:700;font-size:0.84rem;cursor:pointer;">❓ Quick Tour</button>
         <a href="./index.html" class="active">Portfolio Hub</a>
-        <a href="https://corona-cut.pages.dev/" target="_blank" rel="noopener">Corona Cut (v15.0.0) ↗</a>
-        <a href="./active-directory.html">Studio AD &amp; RBAC</a>
-        <a href="./scene-vault.html">Scene Vault</a>
-   <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener">Corona Forge (v2.0.0) ↗</a>
-        <a href="https://ofisdesk-pal.pages.dev/" target="_blank" rel="noopener">Ofis DeskPal (v1.2.1) ↗</a>
-        <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">SiTa (v1.7.0) ↗</a>
+        <a href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener">Corona Cut v17.1</a>
+        <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener">Corona Forge (v1.4.3 &rarr; v2.0.0)</a>
+        <a href="https://ofisdesk-pal.pages.dev" target="_blank" rel="noopener">Ofis DeskPal</a>
+        <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">SiTa v1.7.0</a>
+        <a href="./changelog.html">Changelog</a>
       </div>
       <div class="nav-right">
         <span class="env-badge">Production</span>
         <div class="session-pill" id="hub-session-pill">Principal: rcoronado (Default)</div>
       </div>
     </nav>
-<!-- Technical Foundation & Credentials (Synced with IT CV v2.3.2) -->
-<section id="credentials-dossier" style="max-width:1020px;margin:1.5rem auto;padding:1.5rem;border-radius:14px;background:#161920;color:#f3f4f6;border:1px solid #2a303c;">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.9rem;">
-    <h2 style="margin:0;font-size:1.15rem;color:#fff;">Technical Foundation &amp; Credentials</h2>
-    <a href="https://reginaldcoronado-it-github-io.pages.dev/" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem;padding:0.3rem 0.75rem;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);text-decoration:none;font-weight:600;">Full IT &amp; Systems Admin CV (v2.3.2) &#8599;</a>
-  </div>
-  <ul style="padding-left:1.25rem;margin:0;display:flex;flex-direction:column;gap:0.6rem;color:#d1d5db;font-size:0.92rem;line-height:1.55;">
-    <li><strong>Software &amp; Web Roots (1999):</strong> Informatics Computer Institute (Quezon City) &mdash; Program Logic Formulation, Visual Basic, MS Access/Project, HTML/Web Design, CMS, SEO &amp; Photoshop/ImageReady.</li>
-    <li><strong>Enterprise IT &amp; Networking (2011&ndash;2026):</strong> 15+ years Tier 1/Tier 2 Service Desk &amp; Network Engineering (Unisys / Atos / Concentrix McDonald&rsquo;s Ops Tech, Comcast WiFi/VoIP, Verizon Ethernet/SONET) &bull; CCNA Boot Camp (2014) &bull; Atos IDM AIMS Certified (2020).</li>
-    <li><strong>Academic &amp; Leadership Pedigree:</strong> University of the Philippines Diliman (1991&ndash;1995) &bull; PSBA (1996&ndash;2002) &bull; 20+ years in Facility Management (San Jose, CA), Sales/Operations Management &amp; Public Governance.</li>
-  </ul>
-</section>
-<!-- Reginald Coronado Cloudflare Edge Ecosystem Launcher -->
-<section id="edge-ecosystem" class="no-print" style="max-width: 1020px; margin: 1.5rem auto 2rem auto; padding: 1.5rem; border-radius: 14px; background: #161920; color: #f3f4f6; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; border: 1px solid #2a303c;">
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-    <h2 style="margin: 0; font-size: 1.2rem; color: #ffffff;">Live Edge Apps &amp; Portfolios</h2>
-    <span style="font-size: 0.78rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(239, 68, 68, 0.14); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.35);">Powered by Cloudflare Pages</span>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
-    <a href="https://ofisdesk-pal.pages.dev/" target="_blank" rel="noopener" style="display: block; padding: 1rem; border-radius: 10px; background: #1e222b; color: inherit; text-decoration: none; border: 1px solid #2a303c;">
-  <strong style="display: block; color: #38bdf8; margin-bottom: 0.3rem;">💼 Ofis DeskPal v1.3.0 <span style="font-size: 0.72rem; padding: 0.12rem 0.45rem; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); margin-left: 0.35rem;">🔒 Pro-Lab Ready</span></strong>
-  <span style="font-size: 0.88rem; color: #9ca3af;">Zero-dependency offline PWA for P1/P2 SOP &amp; RCA runbooks, timed Meeting Prep, Deep Work sprints &amp; modular WebGPU/WASM plugins.</span>
-</a>
-    <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener" style="display: block; padding: 1rem; border-radius: 10px; background: #1e222b; color: inherit; text-decoration: none; border: 1px solid #2a303c;">
-      <strong style="display: block; color: #ef4444; margin-bottom: 0.3rem;">🎬 Corona Forge v1.4.3</strong>
-      <span style="font-size: 0.88rem; color: #9ca3af;">Browser-based 30s reel pipeline &amp; 3-track HTML5 &lt;canvas&gt; NLE studio.</span>
-    </a>
-    <a href="https://reginaldcoronado-it-github-io.pages.dev/" target="_blank" rel="noopener" style="display: block; padding: 1rem; border-radius: 10px; background: #1e222b; color: inherit; text-decoration: none; border: 1px solid #2a303c;">
-      <strong style="display: block; color: #10b981; margin-bottom: 0.3rem;">🛡️ Enterprise IT &amp; NOC Portfolio</strong>
-      <span style="font-size: 0.88rem; color: #9ca3af;">Systems &amp; Network Administrator CV, Azure/M365 ops &amp; infrastructure track record.</span>
-    </a>
-  </div>
-</section>
+
+    <!-- Credentials Dossier -->
+    <section id="credentials-dossier" class="dossier-panel" aria-label="Technical Foundation and Credentials Dossier">
+      <div class="dossier-top">
+        <h2>Technical Foundation &amp; Credentials Dossier</h2>
+        <span class="env-badge">Verified Foundation</span>
+      </div>
+      <p>
+        Career foundation spanning enterprise remote IT support, complex incident resolution, network/systems administration, and post-production workflows.
+      </p>
+      <ul class="dossier-list">
+        <li><strong>1999 Roots:</strong> Informatics Computer Institute programming and web foundations.</li>
+        <li><strong>2011–2026 Operations:</strong> Enterprise IT Support, Complex Incident Management, and Network Engineering.</li>
+        <li><strong>Institutional &amp; Facility Leadership:</strong> UP Diliman, PSBA, and San Jose facility leadership experience, linked via <code>reginaldcoronado-it-github-io.pages.dev</code>.</li>
+      </ul>
+      <a href="https://reginaldcoronado-it-github-io.pages.dev" target="_blank" rel="noopener" class="btn btn-outline">View IT Credentials &amp; CV</a>
+    </section>
+
+    <!-- Live Edge Apps Strip -->
+    <section class="edge-strip" aria-label="Live Edge Apps and Portfolio">
+      <div class="edge-strip-header">
+        <h2>Live Edge Apps &amp; Ecosystem Endpoints</h2>
+        <span class="session-pill">Client-Side &amp; WCAG AA</span>
+      </div>
+      <div class="edge-grid">
+        <div class="edge-item">
+          <strong>Ofis DeskPal (v1.2.1 / v1.3.0 Pro-Lab Ready)</strong>
+          <span>Daily workspace and operations companion on Cloudflare Pages.</span>
+          <a href="https://ofisdesk-pal.pages.dev" target="_blank" rel="noopener">Open ofisdesk-pal.pages.dev &rarr;</a>
+        </div>
+        <div class="edge-item">
+          <strong>Corona Forge (v1.4.3 &rarr; v2.0.0)</strong>
+          <span>Owns Cut Command, audio silencing/muting, Scene Vault &amp; Studio AD/RBAC.</span>
+          <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener">Open corona-forge.pages.dev/edit-bay &rarr;</a>
+        </div>
+        <div class="edge-item">
+          <strong>SiTa v1.7.0 &amp; Grandparent Mode</strong>
+          <span>Task &amp; triage assistant on main and senior-care endpoints.</span>
+          <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">Open sita-dxk.pages.dev &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Profile -->
     <section class="hero">
       <div>
@@ -253,8 +300,9 @@
           Delivering high-availability remote IT support for complex incident management and resolution—paired with precision post-production editing, motion design, and interactive browser-based studio tooling.
         </p>
         <div class="hero-actions">
-          <a href="https://corona-cut.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">Launch Corona Cut v14.2.0 ↗</a>
-   <a href="https://corona-cut.pages.dev/studio-ad" target="_blank" rel="noopener" class="btn btn-secondary">Open Studio Active Directory ↗</a>
+          <a href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener" class="btn btn-primary">Launch Corona Cut v17.1</a>
+          <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener" class="btn btn-secondary">Open Corona Forge (v1.4.3 &rarr; v2.0.0)</a>
+          <a href="./changelog.html" class="btn btn-outline">Overview &amp; Tour</a>
           <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print / Save PDF</button>
         </div>
       </div>
@@ -284,133 +332,108 @@
     <!-- Interactive Portfolio Skill Assistant -->
     <section id="reginald-assistant" aria-label="Portfolio Skill Assistant"></section>
 
-    <!-- Ecosystem Modules -->
-    <h2 class="section-title">Corona Cut Interactive Ecosystem</h2>
+    <!-- Balanced Multi-Card Ecosystem Grid -->
+    <h2 class="section-title">Corona Cut Interactive Ecosystem &amp; Connected Apps</h2>
     <section class="grid">
       <div class="card">
-    <div>
-      <span class="card-tag">v14.0.0 Standalone</span>
-      <h3>Corona Cut Command &amp; Focus Bay</h3>
-      <p>
-        Decoupled post-production command studio with per-scene Pomodoro sprints, Web Audio 00:00 chime, Studio AD/RBAC, and direct Corona Forge NLE handoff.
-      </p>
-    </div>
-    <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.75rem;">
-          <a href="https://corona-cut.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">Launch Corona Cut v14.2.0 &#8599;</a>
-          <a href="https://github.com/reginaldcoronado/corona-cut#readme" target="_blank" rel="noopener" class="btn btn-secondary">Overview &amp; Tour &#8599;</a>
-        </div>
-  </div>
-
-      <div class="card">
         <div>
-          <span class="card-tag">v12 Enterprise IAM</span>
-          <h3>Studio Active Directory &amp; RBAC</h3>
+          <span class="card-tag">Corona Cut v17.1 • Free (Live) • Pro Labs (soon)</span>
+          <h3>Corona Cut Edit Bay</h3>
           <p>
-            Browse <code>DC=coronacut,DC=studio</code> across 5 OUs and 4 AGDLP security groups, inspect RFC 2849 LDIF objects, and hand off active sessions.
+            <code>edit-bay.html</code> primary face with 30s–300s synced playhead/timeline, Playhead / Timeline &amp; Track Controls tabs, clean clip ejection, <code>showSaveFilePicker()</code> with download fallback, <code>./icons/</code> + <code>manifest.webmanifest</code> + <code>sw.js</code> cache <code>corona-cut-v17-1</code>, and <code>./corona-bridge.js</code> handoff.
           </p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.75rem;">
-          <a href="./active-directory.html" class="btn btn-primary">Launch Studio AD &amp; RBAC</a>
-          <a href="https://github.com/reginaldcoronado/reginaldcoronado.github.io/blob/main/active-directory/README.md" target="_blank" rel="noopener" class="btn btn-secondary">Overview &amp; Tour &#8599;</a>
+        <div class="card-actions">
+          <a href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener" class="btn btn-primary">Launch Corona Cut v17.1</a>
+          <a href="./changelog.html" class="btn btn-outline">Overview &amp; Tour</a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <span class="card-tag">Asset Pipeline</span>
-          <h3>Scene Vault &amp; Cut Tracker</h3>
+          <span class="card-tag">Corona Forge • v1.4.3 &rarr; v2.0.0</span>
+          <h3>Corona Forge (AD &amp; Scene Vault)</h3>
           <p>
-            Organize timeline sequences, color grading passes, and audio mixes across active post-production deliverables.
+            Sole owner of <strong>Cut Command</strong>, <strong>audio silencing/muting</strong>, <strong>Scene Vault</strong>, and <strong>Studio AD &amp; RBAC</strong>, plus multi-track NLE assembly, BPM beat sync, and mastering at <code>corona-forge.pages.dev/edit-bay</code>.
           </p>
+          <div class="forge-submodules">
+            <div><strong>Studio AD &amp; RBAC:</strong> Managed under Corona Forge (<code>DC=coronacut,DC=studio</code>, OUs, AGDLP &amp; session handoff).</div>
+            <div><strong>Scene Vault &amp; Cut Command:</strong> Managed under Corona Forge for sequences, cuts, audio silencing &amp; mastering.</div>
+          </div>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.75rem;">
-          <a href="./scene-vault.html" class="btn btn-primary">Launch Scene Vault</a>
-          <a href="https://github.com/reginaldcoronado/reginaldcoronado.github.io/blob/main/scene-vault/README.md" target="_blank" rel="noopener" class="btn btn-secondary">Overview &amp; Tour &#8599;</a>
+        <div class="card-actions">
+          <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener" class="btn btn-primary">Launch Corona Forge</a>
+          <a href="./changelog.html" class="btn btn-outline">Overview &amp; Tour</a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <span class="card-tag">Studio Pipeline v14.0</span>
-          <h3>🎬 Corona Forge (v1.4.3)</h3>
+          <span class="card-tag">Ofis DeskPal • v1.2.1 / v1.3.0 Pro-Lab Ready</span>
+          <h3>Ofis DeskPal</h3>
           <p>
-            Video production pipeline, 1-click @UtoysTvmagz episode &amp; Corona Cut reel templates, Edit Sprint telemetry, and isolated studio storage.
+            Workspace companion hosted at <code>ofisdesk-pal.pages.dev</code> (v1.2.1 / v1.3.0 Pro-Lab Ready) for organized daily operations and workflow support.
           </p>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.75rem;">
-          <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">Launch Corona Forge v1.4.3 ↗</a>
-          <a href="https://github.com/reginaldcoronado/corona-forge#readme" target="_blank" rel="noopener" class="btn btn-secondary">Overview &amp; Tour ↗</a>
+        <div class="card-actions">
+          <a href="https://ofisdesk-pal.pages.dev" target="_blank" rel="noopener" class="btn btn-secondary">Launch Ofis DeskPal</a>
+          <a href="./changelog.html" class="btn btn-outline">Overview &amp; Tour</a>
         </div>
       </div>
 
       <div class="card">
-  <div>
-    <span class="card-tag">Ofis DeskPal v1.2.1 • Offline PWA + 🔒 Pro-Lab Ready</span>
-    <h3>💼 Ofis DeskPal – Executive &amp; IT Operations Command Center</h3>
-    <p>
-      Zero-dependency offline PWA for P1/P2 SOP &amp; RCA runbooks, timed Meeting Prep agendas, Deep Work sprints, and one-click Executive Status Briefs—featuring a responsive multi-device showcase and modular WebGPU/WASM neural plugins.
-    </p>
-  </div>
-  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-   <a href="https://ofisdesk-pal.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">Launch Ofis DeskPal v1.2.1 ↗</a>
-          <a href="https://github.com/reginaldcoronado/ofisdesk-pal#readme" target="_blank" rel="noopener" class="btn btn-secondary">Overview &amp; Tour ↗</a>
-  </div>
-</div>
+        <div>
+          <span class="card-tag">SiTa v1.7.0 • window.SiTaPlugins</span>
+          <h3>SiTa (Smart Task &amp; Triage)</h3>
+          <p>
+            Live on <code>main</code> (<code>sita-dxk.pages.dev</code>) and <code>senior-care</code> (<code>senior-care.sita-dxk.pages.dev</code>), with <code>sita-pro-lab</code> (v1.8.0 private lab) and <code>window.SiTaPlugins</code> hook.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">Launch SiTa v1.7.0</a>
+          <a href="https://senior-care.sita-dxk.pages.dev/" target="_blank" rel="noopener" class="btn btn-secondary">Grandparent Mode</a>
+          <a href="./changelog.html" class="btn btn-outline">Overview &amp; Tour</a>
+        </div>
+      </div>
 
-     <div class="card">
-      <div>
-        <span class="card-tag">SiTa v1.7.0 • QR Sync, Rx Scanner &amp; Grandparent Mode PWA</span>
-        <h3>🌟 SiTa — QR Sync, Rx Scanner &amp; Grandparent Mode Assistant</h3>
-        <p>
-          Eye-friendly Grade-1 PWA with 1-second QR cross-device sync, camera Rx &amp; doctor's order OCR scanner, 1-tap XL Grandparent Mode (Ask SiTa voice co-pilot, Read This For Me magnifier &amp; anti-scam checker), 30%→10% battery watchdog, room/Maps contact navigator, medicine dose log, Pomodoro timer, and offline Lite AI.
-        </p>
+      <div class="card">
+        <div>
+          <span class="card-tag">Credentials &amp; CV</span>
+          <h3>IT &amp; Systems Dossier</h3>
+          <p>
+            1999 Informatics roots, 2011–2026 enterprise IT support &amp; network engineering, and UP Diliman, PSBA &amp; San Jose facility leadership.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://reginaldcoronado-it-github-io.pages.dev" target="_blank" rel="noopener" class="btn btn-secondary">Open IT CV</a>
+          <a href="#credentials-dossier" class="btn btn-outline">Overview &amp; Tour</a>
+        </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.75rem;">
-       <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">Launch SiTa v1.7.0 ↗</a>
-          <a href="https://senior-care.sita-dxk.pages.dev/" target="_blank" rel="noopener" class="btn btn-secondary">👴 Grandparent Mode ↗</a>
-          <a href="https://github.com/reginaldcoronado/sita#readme" target="_blank" rel="noopener" class="btn btn-secondary">Overview &amp; Tour ↗</a>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Release History</span>
+          <h3>Ecosystem Changelog</h3>
+          <p>
+            Track v1.0.0 through v2.0.0 canonical migration and Dec 2026 module alignment across the studio suite.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="./changelog.html" class="btn btn-secondary">Open Changelog</a>
+          <a href="./CHANGELOG.md" class="btn btn-outline">Overview &amp; Tour</a>
+        </div>
       </div>
-    </div>
     </section>
 
     <footer>
-  Hosted on reginaldcoronado [dot] github [dot] io (Production) | Compliance: Privacy-First Client-Side &amp; WCAG AA<br />
-  Ecosystem:
-  <a href="https://utoystvmagz.github.io" target="_blank" rel="noopener noreferrer">UtoysTvmagz Media &amp; Gear Hub</a> &bull;
-  <a href="https://reginaldcoronado-it.github.io" target="_blank" rel="noopener noreferrer">Enterprise IT &amp; CV</a><br />
-  Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> |
-  LinkedIn: <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener noreferrer">in/regcor2726</a> |
-  YouTube: <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener noreferrer">@UtoysTvmagz</a>
-<div id="ecosystem-version-bar" style="font-size: 0.85rem; opacity: 0.85; margin-top: 10px;">
-    <span>Portfolio Hub: <strong id="ver-hub">loading...</strong></span> |
-    <span>IT Resume: <strong id="ver-it">loading...</strong></span> |
-    <span>UtoysTvmagz: <strong id="ver-utoys">loading...</strong></span>
-  </div>
-</footer>
+      Hosted on <a href="https://reginaldcoronado.github.io">reginaldcoronado.github.io</a> (Production) | Compliance: Privacy-First Client-Side &amp; WCAG AA<br />
+      Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> | LinkedIn: <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener">in/regcor2726</a> | YouTube: <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener">@UtoysTvmagz</a>
+    </footer>
   </div>
 
+  <script src="./portfolio-assistant.js"></script>
   <script>
-(async function syncEcosystemVersions() {
-    const endpoints = [
-      { id: "ver-hub", url: "https://reginaldcoronado.github.io/version.json" },
-      { id: "ver-it", url: "https://reginaldcoronado-it.github.io/version.json" },
-      { id: "ver-utoys", url: "https://utoystvmagz.github.io/version.json" }
-    ];
-
-    for (const item of endpoints) {
-      const el = document.getElementById(item.id);
-      if (!el) continue;
-      try {
-        const res = await fetch(item.url + "?t=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        el.textContent = `${data.version} (${data.updated})`;
-      } catch (err) {
-        el.textContent = "v1.0.0";
-      }
-    }
-  })();
-    (function syncStudioTelemetry() {
+    (function syncHubTelemetry() {
       try {
         const sessionRaw = localStorage.getItem('coronacut_active_session');
         if (sessionRaw) {
@@ -423,33 +446,21 @@
             document.getElementById('tel-ou').textContent = session.ou;
           }
         }
+      } catch (e) {}
+
+      try {
         const logsRaw = localStorage.getItem('coronaCutV13Logs');
         if (logsRaw) {
           const logs = JSON.parse(logsRaw);
           if (Array.isArray(logs)) {
-            document.getElementById('tel-cuts').textContent = String(logs.length);
-            const totalMins = logs.reduce((acc, item) => acc + (Number(item.minutes) || 0), 0);
-            document.getElementById('tel-mins').textContent = totalMins + ' min';
+            const cuts = logs.length;
+            const mins = logs.reduce((acc, item) => acc + (Number(item.minutes) || 0), 0);
+            document.getElementById('tel-cuts').textContent = String(cuts);
+            document.getElementById('tel-mins').textContent = mins + ' min';
           }
         }
-      } catch (e) {
-        // Fallback to defaults if localStorage is unavailable
-      }
+      } catch (e) {}
     })();
   </script>
-  <script src="./portfolio-assistant.js"></script>
-<script>
-  if (window.CoronaBridge && CoronaBridge.mountHowToGuide) {
-    CoronaBridge.mountHowToGuide({
-      appTitle: "Reginald G. Coronado — Portfolio & App Hub",
-      enableInstall: false,
-      steps: [
-        { emoji: "1️⃣", title: "Explore Live Creative & Productivity Apps", text: "Launch Corona Cut (Photo & Color Studio), Corona Forge (Movie & Beat Maker), Ofis DeskPal (Task Organizer), or SiTa (Travel Companion) in one click.", targetSelector: ".nav-links" },
-        { emoji: "2️⃣", title: "Review IT Engineering & Governance", text: "Inspect the Technical Foundation & Credentials section or open the IT Systems Admin CV & Portfolio.", targetSelector: "#credentials-dossier" },
-        { emoji: "3️⃣", title: "Ask the Built-In Portfolio Assistant", text: "Use the career & project assistant on this page to filter projects by skill or role.", targetSelector: "nav" }
-      ]
-    });
-  }
-</script>
 </body>
 </html>
