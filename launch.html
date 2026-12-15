@@ -9,24 +9,95 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Corona Cut Studio — Reginald G. Coronado" />
   <meta property="og:title" content="Reginald G. Coronado | Corona Cut Studio &amp; Edge Ecosystem Hub" />
-  <meta property="og:description" content="Interactive video editing portfolio, Corona Cut Studio, Corona Forge browser NLE, and Enterprise IT &amp; NOC engineering hub." />
+  <meta property="og:description" content="Interactive video editing portfolio, Corona Cut v17.1, Corona Forge, SiTa v1.7.0, and Enterprise IT &amp; NOC engineering hub." />
   <meta property="og:url" content="https://reginaldcoronado-github-io.pages.dev/launch.html" />
 
   <style>
-    :root { --bg: #0f1115; --panel: #161920; --card: #1e222b; --border: #2a303c; --text: #f3f4f6; --muted: #9ca3af; --accent: #ef4444; --green: #10b981; --blue: #38bdf8; }
+    :root {
+      --bg: #0f1115;
+      --panel: #161920;
+      --card: #1e222b;
+      --border: #2a303c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --orange: #fb923c;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 3rem 1.25rem; display: flex; justify-content: center; }
-    .wrap { max-width: 920px; width: 100%; }
-    .badge { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(239, 68, 68, 0.14); color: var(--accent); border: 1px solid rgba(239, 68, 68, 0.35); margin-bottom: 1rem; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 3rem 1.25rem;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { max-width: 960px; width: 100%; }
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-bottom: 1rem;
+    }
     h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 0.85rem; }
-    .lead { color: var(--muted); font-size: 1.08rem; max-width: 700px; margin-bottom: 1.75rem; }
-    .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 0.85rem 1.6rem; border-radius: 10px; margin-bottom: 2.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-decoration: none; color: inherit; display: block; transition: border-color 0.2s; }
-    .card:hover { border-color: var(--muted); }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 720px; margin-bottom: 1.75rem; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card:hover { border-color: var(--muted); background: var(--card); }
     .card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
     .card p { font-size: 0.9rem; color: var(--muted); }
-    footer { border-top: 1px solid var(--border); padding-top: 1.25rem; color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
   </style>
 </head>
 <body>
@@ -34,25 +105,33 @@
     <span class="badge">CORONA CUT STUDIO • CLOUDFLARE EDGE HUB</span>
     <h1>Interactive Video Engineering &amp; Cloud Infrastructure Ecosystem.</h1>
     <p class="lead">Welcome to the central command hub for Reginald G. Coronado. Launch the full Corona Cut Studio portfolio below or jump directly to any live edge application.</p>
-    <a class="btn" href="./index.html">Enter Corona Cut Studio Hub →</a>
+
+    <div class="actions">
+      <a class="btn" href="./index.html">Enter Corona Cut Studio Hub →</a>
+      <a class="btn-secondary" href="./changelog.html">View Changelog</a>
+    </div>
 
     <section class="grid">
-      <a class="card" href="https://corona-forge.pages.dev/launch" target="_blank" rel="noopener">
-        <h3 style="color: #fb923c;">🎬 Corona Forge v1.2.0</h3>
-        <p>Zero-dependency 30s reel pipeline &amp; 3-track HTML5 &lt;canvas&gt; NLE studio running 100% locally.</p>
+      <a class="card" href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener">
+        <h3 style="color: var(--accent);">✂️ Corona Cut v17.1</h3>
+        <p>Edit Bay capture, cuts, looks, add-audio-only, 30s–300s synced playhead/timeline, and local export.</p>
       </a>
-      <a class="card" href="https://reginaldcoronado-it-github-io.pages.dev/launch.html" target="_blank" rel="noopener">
-        <h3 style="color: #10b981;">🛡️ Enterprise IT &amp; NOC Portfolio</h3>
-        <p>Systems &amp; Network Administrator CV, Azure/M365 operations &amp; infrastructure track record.</p>
+      <a class="card" href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener">
+        <h3 style="color: var(--orange);">🎬 Corona Forge (v1.4.3 → v2.0.0)</h3>
+        <p>Multi-track NLE, Cut Command, audio silencing/muting, Scene Vault, and Studio AD &amp; RBAC.</p>
       </a>
-      <a class="card" href="https://resume-staging.pages.dev/launch.html" target="_blank" rel="noopener">
-        <h3 style="color: #38bdf8;">🧪 Resume Staging Sandbox</h3>
-        <p>Live edge staging environment for testing next-generation CV layouts &amp; updates.</p>
+      <a class="card" href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">
+        <h3 style="color: var(--blue);">🧭 SiTa v1.7.0</h3>
+        <p>Smart integrated task &amp; triage PWA with senior-care support and plugin hooks.</p>
+      </a>
+      <a class="card" href="https://reginaldcoronado-it-github-io.pages.dev" target="_blank" rel="noopener">
+        <h3 style="color: var(--green);">🛡️ Enterprise IT &amp; NOC Portfolio</h3>
+        <p>Systems &amp; Network Administrator CV, incident management, and infrastructure track record.</p>
       </a>
     </section>
 
     <footer>
-      <span>Reginald G. Coronado • Global Edge Network</span>
+      <span>Reginald G. Coronado • reginaldcoronado.github.io</span>
       <span>Powered by Cloudflare Pages</span>
     </footer>
   </main>
