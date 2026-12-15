@@ -3,408 +3,435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog | CORONA CUT STUDIO</title>
+  <title>Changelog — CORONA CUT STUDIO | Reginald G. Coronado</title>
+  <meta name="description" content="Release history, ecosystem alignment, and domain migration log for CORONA CUT STUDIO (reginaldcoronado.github.io)." />
   <style>
     :root {
       --bg: #0f1115;
       --panel: #161920;
-      --panel-hover: #1e222b;
-      --border: #2a303c;
+      --panel-2: #1c2029;
       --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #ef4444;
-      --accent-hover: #dc2626;
-      --green: #10b981;
-      --blue: #3b82f6;
-      --amber: #f59e0b;
+      --muted: #a1a8b8;
+      --border: #2a2f3d;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --prod: #ef4444;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
 
-    /* Unified Studio Nav */
-    .studio-nav {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 20px; margin-bottom: 24px;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; text-decoration: none; color: var(--text); }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .prod-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.92rem;
+    }
+
     .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600;
-      padding: 6px 12px; border-radius: 8px; transition: 0.2s;
+      color: var(--muted);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
     }
-    .nav-links a:hover, .nav-links a.active { background: #2a303c; color: var(--text); }
-    .nav-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .session-pill {
-      font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35);
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--panel-2);
+      text-decoration: none;
+    }
+
+    .nav-links a.active {
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0.35rem 0;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .chip {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #08121a;
+      border-color: var(--accent);
       font-weight: 600;
     }
-    .env-badge {
-      font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
-      background: rgba(239, 68, 68, 0.14); color: var(--accent); border: 1px solid rgba(239, 68, 68, 0.35);
-      font-weight: 700; letter-spacing: 0.5px;
-    }
 
-    /* Header Banner */
-    .page-header {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 28px 32px; margin-bottom: 24px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 20px;
-    }
-    .page-header .subtitle {
-      color: var(--accent); font-weight: 700; font-size: 0.85rem;
-      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;
-    }
-    .page-header h1 { margin: 0 0 8px 0; font-size: 1.85rem; }
-    .page-header p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 650px; }
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
-      text-decoration: none; font-size: 0.9rem; transition: 0.2s; border: none; cursor: pointer;
-    }
-    .btn-secondary { background: #2a303c; color: var(--text); }
-    .btn-secondary:hover { background: #374151; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: #fff; }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; align-items: center;
-    }
-    .filter-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-right: 4px; }
-    .filter-btn {
-      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: 0.2s;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      border-color: var(--accent); background: rgba(239, 68, 68, 0.14); color: #fff;
-    }
-
-    /* Timeline Release Cards */
-    .timeline { display: flex; flex-direction: column; gap: 18px; margin-bottom: 32px; }
     .release-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 24px 28px; transition: 0.2s;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.15rem;
     }
-    .release-card:hover { border-color: #3b4252; }
-    .release-card.latest { border-left: 4px solid var(--accent); }
 
-    .release-top {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
-    }
-    .release-title-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .version-tag {
-      font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: 0.3px;
-    }
-    .release-badge {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-      padding: 3px 10px; border-radius: 999px;
-    }
-    .badge-prod { background: rgba(239, 68, 68, 0.15); color: var(--accent); border: 1px solid rgba(239, 68, 68, 0.35); }
-    .badge-gov { background: rgba(59, 130, 246, 0.15); color: var(--blue); border: 1px solid rgba(59, 130, 246, 0.35); }
-    .badge-feat { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-init { background: rgba(245, 158, 11, 0.15); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .release-card.hidden { display: none; }
 
-    .release-date { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-
-    .change-group { margin-bottom: 14px; }
-    .change-group:last-child { margin-bottom: 0; }
-    .change-type {
-      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.5px; margin-bottom: 8px; padding: 2px 8px; border-radius: 5px;
+    .release-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.9rem;
     }
-    .type-changed { background: rgba(59, 130, 246, 0.14); color: var(--blue); }
-    .type-added { background: rgba(16, 185, 129, 0.14); color: var(--green); }
 
-    .change-list { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.93rem; }
-    .change-list li { margin-bottom: 6px; }
-    .change-list li:last-child { margin-bottom: 0; }
-    .change-list strong { color: var(--text); }
+    .release-version {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .release-date {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 0.85rem 0 0.35rem;
+      font-size: 0.98rem;
+      color: var(--accent-2);
+    }
+
+    ul {
+      margin: 0.25rem 0 0.65rem;
+      padding-left: 1.25rem;
+    }
+
+    li { margin-bottom: 0.35rem; }
+
     code {
-      background: var(--bg); border: 1px solid var(--border); padding: 1px 6px;
-      border-radius: 5px; font-size: 0.85em; color: #e5e7eb;
+      background: var(--panel-2);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #e2e8f0;
     }
 
-    /* Footer */
     footer {
-      border-top: 1px solid var(--border); padding-top: 20px; text-align: center;
-      font-size: 0.85rem; color: var(--muted);
-    }
-    footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
-    footer a:hover { color: var(--accent); }
-
-    @media (max-width: 760px) {
-      .container { padding: 16px; }
-      .page-header, .release-card { padding: 20px; }
-      .page-header h1 { font-size: 1.55rem; }
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem 2.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     @media print {
-      @page { margin: 0.6in; size: letter portrait; }
-      body { background: #ffffff !important; color: #111827 !important; font-size: 10pt; }
-      .container { max-width: 100% !important; padding: 0 !important; }
-      .studio-nav, .header-actions, .filter-bar { display: none !important; }
-      .page-header, .release-card {
-        background: #ffffff !important; color: #111827 !important;
-        border: 1px solid #d1d5db !important; break-inside: avoid;
-      }
-      .page-header p, .change-list, .release-date { color: #374151 !important; }
-      .change-list strong, .version-tag { color: #111827 !important; }
-      code { background: #f3f4f6 !important; color: #111827 !important; border: 1px solid #d1d5db !important; }
-      footer { border-top: 1px solid #9ca3af !important; color: #374151 !important; }
-      footer a { color: #111827 !important; text-decoration: underline !important; }
+      .topbar, .filters { display: none; }
+      body { background: #ffffff; color: #111827; }
+      .hero, .release-card { background: #ffffff; border-color: #d1d5db; }
+      h3 { color: #065f46; }
+      code { background: #f3f4f6; color: #111827; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Unified Top Navigation -->
-    <nav class="studio-nav">
-      <a href="./index.html" class="brand">CORONA <span>CUT</span> STUDIO</a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="nav-wrap">
+      <div class="brand-group">
+        <a href="./index.html">CORONA CUT STUDIO</a>
+        <span class="prod-pill">Production</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="./index.html">Portfolio Hub</a>
-        <a href="https://corona-cut.pages.dev/" target="_blank" rel="noopener">Corona Cut (v14.2.0) &#8599;</a>
-        <a href="https://corona-forge.pages.dev/" target="_blank" rel="noopener">Corona Forge (v1.4.3) &#8599;</a>
-        <a href="https://ofisdesk-pal.pages.dev/" target="_blank" rel="noopener">Ofis DeskPal (v1.2.1) &#8599;</a>
-        <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">SiTa (v1.7.0) &#8599;</a>
+        <a href="https://corona-cut.pages.dev/edit-bay" target="_blank" rel="noopener">Corona Cut v17.1</a>
+        <a href="https://corona-forge.pages.dev/edit-bay" target="_blank" rel="noopener">Corona Forge</a>
+        <a href="https://ofisdesk-pal.pages.dev" target="_blank" rel="noopener">Ofis DeskPal</a>
+        <a href="https://sita-dxk.pages.dev/" target="_blank" rel="noopener">SiTa v1.7.0</a>
         <a href="./changelog.html" class="active">Changelog</a>
-      </div>
-      <div class="nav-right">
-        <span class="env-badge">Production</span>
-        <div class="session-pill" id="hub-session-pill">Principal: rcoronado (Default)</div>
-      </div>
-    </nav>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Page Header -->
-    <header class="page-header">
-      <div>
-        <div class="subtitle">Release History &amp; Domain Migration Log</div>
-        <h1>Studio Changelog</h1>
-        <p>
-          Complete version history tracking architectural milestones, compliance updates, and the canonical migration from <code>reginaldcoronado22.github.io</code> to <code>reginaldcoronado.github.io</code>.
-        </p>
-      </div>
-      <div class="header-actions">
-        <a href="./CHANGELOG.md" class="btn btn-secondary">Raw Markdown</a>
-        <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
-      </div>
-    </header>
-
-    <!-- Modular Project Change Log Quick-Links -->
-    <section style="background:#161b22; border:1px solid #30363d; border-radius:10px; padding:18px 20px; margin:20px 0;">
-      <h2 style="margin:0 0 8px 0; font-size:1.05rem; color:#f3f4f6;">Module-Specific Change Logs</h2>
-      <p style="margin:0 0 14px 0; font-size:0.9rem; color:#9ca3af;">Each CORONA CUT STUDIO &amp; standalone ecosystem module maintains an independent version log and technical README:</p>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a href="https://github.com/reginaldcoronado/corona-cut/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#60a5fa; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">Corona Cut (v14.2.0 &#8599;)</a>
-        <a href="https://github.com/reginaldcoronado/corona-forge/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#fbbf24; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">Corona Forge (v1.4.3 &#8599;)</a>
-        <a href="https://github.com/reginaldcoronado/ofisdesk-pal/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#34d399; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">Ofis DeskPal (v1.2.1 &#8599;)</a>
-        <a href="https://github.com/reginaldcoronado/sita/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#10b981; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">SiTa (v1.7.0 &#8599;)</a>
-        <a href="https://github.com/reginaldcoronado/reginaldcoronado.github.io/blob/main/active-directory/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#60a5fa; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">Active Directory &amp; RBAC (v12.0)</a>
-        <a href="https://github.com/reginaldcoronado/reginaldcoronado.github.io/blob/main/scene-vault/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#60a5fa; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">Scene Vault (v1.1)</a>
-        <a href="https://github.com/reginaldcoronado/reginaldcoronado.github.io/blob/main/portfolio-assistant/CHANGELOG.md" target="_blank" rel="noopener" style="background:#1f2937; color:#60a5fa; border:1px solid #374151; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.85rem; font-weight:600;">Skill Assistant (v1.2)</a>
+  <main class="container">
+    <section class="hero">
+      <h1>Release &amp; Ecosystem Changelog</h1>
+      <p>Tracks milestones for <strong>CORONA CUT STUDIO</strong> (<code>https://reginaldcoronado.github.io</code> / <code>https://reginaldcoronado-github-io.pages.dev</code>) from the initial <code>reginaldcoronado22.github.io</code> launch through current multi-app ecosystem alignment.</p>
+      <div class="meta-row">
+        <span class="chip">Canonical Hub: reginaldcoronado.github.io</span>
+        <span class="chip">Corona Cut: v17.1</span>
+        <span class="chip">Corona Forge: v1.4.3 &rarr; v2.0.0</span>
+        <span class="chip">SiTa: v1.7.0</span>
       </div>
     </section>
 
-    <!-- Version Filter Bar -->
-    <div class="filter-bar" role="group" aria-label="Filter changelog releases">
-      <span class="filter-label">Filter:</span>
-      <button type="button" class="filter-btn active" data-filter="all">All Releases (7)</button>
-      <button type="button" class="filter-btn" data-filter="migration">Domain Migration</button>
-      <button type="button" class="filter-btn" data-filter="governance">Governance &amp; Compliance</button>
-      <button type="button" class="filter-btn" data-filter="modules">Studio Modules</button>
+    <div class="filters" role="group" aria-label="Filter changelog entries">
+      <button type="button" class="filter-btn active" data-filter="all">All Releases</button>
+      <button type="button" class="filter-btn" data-filter="hub">Hub &amp; Migration</button>
+      <button type="button" class="filter-btn" data-filter="studio">Corona Cut &amp; Forge</button>
+      <button type="button" class="filter-btn" data-filter="ecosystem">SiTa &amp; Ecosystem</button>
+      <button type="button" class="filter-btn" data-filter="governance">Governance &amp; Privacy</button>
     </div>
 
-    <!-- Release Timeline -->
-    <main class="timeline" id="changelog-timeline">
-      <!-- v3.5.0 -->
-      <article class="release-card latest" data-tags="governance modules migration">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v3.5.0</span>
-            <span class="release-badge badge-prod">Production &bull; Credentials &amp; Edge Sync</span>
-          </div>
-          <span class="release-date">December 12, 2026</span>
-        </div>
+    <article class="release-card" data-cats="hub studio ecosystem governance">
+      <div class="release-head">
+        <span class="release-version">[v3.5.0-align] — Ecosystem &amp; Hub Alignment</span>
+        <span class="release-date">December 14, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">index.html</span>
+        <span class="tag">changelog.html</span>
+        <span class="tag">Corona Cut v17.1</span>
+        <span class="tag">Corona Forge v1.4.3 &rarr; v2.0.0</span>
+        <span class="tag">SiTa v1.7.0</span>
+      </div>
+      <h3>Changed &amp; Aligned</h3>
+      <ul>
+        <li><strong>Portfolio Hub (<code>index.html</code>):</strong> Aligned multi-section hub layout with <strong>Corona Cut v17.1</strong>, surfaced <strong>Studio Active Directory &amp; RBAC</strong> and <strong>Scene Vault</strong> under <strong>Corona Forge</strong> (<code>v1.4.3 &rarr; v2.0.0</code>, <code>https://corona-forge.pages.dev/edit-bay</code>), and linked <strong>SiTa v1.7.0</strong> (<code>https://sita-dxk.pages.dev/</code> and <code>https://senior-care.sita-dxk.pages.dev/</code>) alongside <strong>Overview &amp; Tour</strong> actions.</li>
+        <li><strong>Corona Cut v17.1 Scope:</strong> Reflected <code>edit-bay.html</code> primary face (<code>Free (Live) &bull; Pro Labs (soon)</code>), 30s&ndash;300s synced timeline/playhead, <code>Playhead / Timeline</code> and <code>Track Controls</code> tabs, clean clip ejection, empty initial stage with <code>Grab Video Frame to Stage</code> and <code>#bay-media-notice</code>, <code>.png/.webp/.jpg</code> + original export via <code>showSaveFilePicker()</code> with download fallback, <code>./corona-bridge.js</code>, and <code>./icons/</code> + <code>manifest.webmanifest</code> + <code>sw.js</code> (<code>corona-cut-v17-1</code>), owning on-the-fly capture, cuts, looks, and add-audio-only on the Cut Bay timeline.</li>
+        <li><strong>Corona Forge Ownership:</strong> Confirmed <strong>Corona Forge</strong> (<code>v1.4.3 &rarr; v2.0.0</code>) as sole owner of <strong>Cut Command</strong>, <strong>audio silencing/muting</strong>, <strong>Scene Vault</strong>, and <strong>Studio AD &amp; RBAC</strong>, plus multi-track NLE assembly, BPM beat sync, and mastering.</li>
+        <li><strong>Credentials &amp; Privacy Hygiene:</strong> Preserved <code>#credentials-dossier</code> and strict privacy hygiene (no residential street addresses, city/province locations, or phone numbers) with zero legacy <code>reginaldcoronado22.github.io</code> or <code>./todo/index.html</code> links.</li>
+      </ul>
+    </article>
 
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Technical Foundation &amp; Credentials Dossier (<code>index.html</code>):</strong> Added <code>#credentials-dossier</code> above the Cloudflare Edge Ecosystem Launcher highlighting 1999 <strong>Informatics Computer Institute</strong> programming/web training (<em>Visual Basic, HTML, MS Access/Project, CMS, SEO</em>), 15+ years of <strong>Enterprise IT &amp; Network Engineering (2011&ndash;2026)</strong>, and UP Diliman / PSBA / San Jose facility leadership, linked directly to <code>reginaldcoronado-it-github-io.pages.dev</code> (<code>v2.3.2</code>).</li>
-          </ul>
-        </div>
+    <article class="release-card" data-cats="hub ecosystem governance">
+      <div class="release-head">
+        <span class="release-version">[v3.5.0] — Production Release &amp; Link Audit</span>
+        <span class="release-date">December 12, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">#credentials-dossier</span>
+        <span class="tag">Cloudflare Pages Links</span>
+        <span class="tag">Privacy Parity</span>
+      </div>
+      <h3>Added &amp; Verified</h3>
+      <ul>
+        <li><strong>Technical Foundation &amp; Credentials (<code>#credentials-dossier</code>):</strong> Added credentials card highlighting 1999 Informatics programming/web roots, 2011&ndash;2026 enterprise IT &amp; network engineering, and facility leadership linked to <code>reginaldcoronado-it-github-io.pages.dev</code>.</li>
+        <li><strong>Canonical Link &amp; Privacy Audit:</strong> Verified routing to live Cloudflare Pages endpoints across the hub and maintained privacy parity with zero personal street addresses, city/province locations, or phone numbers.</li>
+      </ul>
+    </article>
 
-        <div class="change-group">
-          <span class="change-type type-changed">Changed</span>
-          <ul class="change-list">
-            <li><strong>Standalone Cloudflare Pages Routing &amp; Badge Parity:</strong> Replaced all legacy <code>./corona-forge/index.html</code> and <code>./ofis-deskpal/index.html</code> subfolder links across <code>index.html</code>, <code>active-directory.html</code>, <code>corona-cut.html</code>, and <code>scene-vault.html</code> with canonical endpoints (<code>corona-forge.pages.dev</code> <code>v1.4.3</code> and <code>ofisdesk-pal.pages.dev</code> <code>v1.2.1</code>) and aligned homepage badges to <strong>Corona Cut (<code>v14.2.0</code>)</strong> and <strong>Corona Forge (<code>v1.4.3</code>)</strong>.</li>
-            <li><strong>Privacy &amp; Security Hardening (<code>v2.3.2</code> Parity):</strong> Synchronized privacy standards across <code>index.html</code> and <code>portfolio-assistant.js</code> (<code>availability</code> intent)&mdash;excluding residential addresses, city/province locations, and personal phone numbers while keeping email and verified portfolio/LinkedIn URLs only.</li>
-          </ul>
-        </div>
-      </article>
+    <article class="release-card" data-cats="hub governance">
+      <div class="release-head">
+        <span class="release-version">[v2.0.0] — Canonical Account &amp; Domain Migration</span>
+        <span class="release-date">December 2, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">reginaldcoronado.github.io</span>
+        <span class="tag">CHANGELOG.md</span>
+        <span class="tag">Governance Suite</span>
+      </div>
+      <h3>Changed &amp; Added</h3>
+      <ul>
+        <li><strong>Domain &amp; Repository Migration:</strong> Migrated primary GitHub username and production site from <code>reginaldcoronado22.github.io</code> to <code>reginaldcoronado.github.io</code> and updated local repository remotes and paths.</li>
+        <li><strong>Governance &amp; Changelog Files:</strong> Added <code>CHANGELOG.md</code> and updated <code>README.md</code>, <code>SECURITY.md</code>, <code>CONTRIBUTING.md</code>, <code>CITATION.cff</code>, and <code>changelog.html</code>.</li>
+      </ul>
+    </article>
 
-      <!-- v3.2.0 -->
-      <article class="release-card" data-tags="modules">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v3.2.0</span>
-            <span class="release-badge badge-feat">Corona Forge &amp; Ofis DeskPal Suite</span>
-          </div>
-          <span class="release-date">December 3, 2026</span>
-        </div>
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Corona Forge (<code>/corona-forge/</code> v14.0.0):</strong> Launched the dedicated video production pipeline, 1-click <code>@UtoysTvmagz</code> episode/reel checklist generators, Edit Sprint telemetry, and isolated <code>reginald_coronaforge_*</code> storage.</li>
-            <li><strong>Ofis DeskPal (<code>/ofis-deskpal/</code> v14.0.0):</strong> Launched the corporate/IT document drafting, meeting preparation, presentation deck workflow, and one-click Executive Status Report workspace with isolated <code>reginald_ofisdeskpal_*</code> storage.</li>
-            <li><strong>Unified 1-Click Workspace Switcher:</strong> Linked <strong>Corona Forge</strong>, <strong>Ofis DeskPal</strong>, <strong>Simple To-Do v13</strong>, and <strong>Corona Cut Edit Bay</strong> directly from a shared header navigation bar.</li>
-          </ul>
-        </div>
-      </article>
+    <article class="release-card" data-cats="governance">
+      <div class="release-head">
+        <span class="release-version">[v1.3.0] — Production Environment &amp; Governance Baseline</span>
+        <span class="release-date">December 2, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Production Environment</span>
+        <span class="tag">WCAG 2.1 AA</span>
+        <span class="tag">localStorage</span>
+      </div>
+      <h3>Added</h3>
+      <ul>
+        <li>Configured GitHub <code>Production</code> environment on <code>main</code>, GitHub Pages from <code>main / (root)</code>, 10 discoverability topics, and client-side privacy/accessibility documentation.</li>
+      </ul>
+    </article>
 
-      <!-- v2.0.0 -->
-      <article class="release-card" data-tags="migration governance">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v2.0.0</span>
-            <span class="release-badge badge-gov">Canonical Domain Migration</span>
-          </div>
-          <span class="release-date">December 2, 2026</span>
-        </div>
+    <article class="release-card" data-cats="hub studio">
+      <div class="release-head">
+        <span class="release-version">[v1.2.0] — Executive Print/PDF &amp; Career Assistant</span>
+        <span class="release-date">November 30, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">@media print</span>
+        <span class="tag">portfolio-assistant.js</span>
+      </div>
+      <h3>Added</h3>
+      <ul>
+        <li>Added <code>@media print</code> executive PDF stylesheet, <strong>Print / Save PDF</strong> action, <code>portfolio-assistant.js</code> career assistant, and the <code>PRODUCTION</code> badge.</li>
+      </ul>
+    </article>
 
-        <div class="change-group">
-          <span class="change-type type-changed">Changed</span>
-          <ul class="change-list">
-            <li><strong>Canonical Account &amp; Domain Migration:</strong> Migrated GitHub username and primary GitHub Pages production domain from <code>reginaldcoronado22.github.io</code> to <code>reginaldcoronado.github.io</code>.</li>
-            <li><strong>Governance &amp; Attribution Sync:</strong> Updated canonical repository links, live URLs, and security scope across <code>README.md</code>, <code>SECURITY.md</code>, <code>CONTRIBUTING.md</code>, <code>CITATION.cff</code>, and <code>index.html</code>.</li>
-            <li><strong>Multi-Machine Development Sync:</strong> Standardized local repository paths across Windows 10 (<code>C:\Users\user\Documents\reginaldcoronado.github.io</code>) and Windows 11 (<code>C:\Users\Elaine\Documents\reginaldcoronado.github.io</code>) with updated Git <code>origin</code> remotes.</li>
-          </ul>
-        </div>
+    <article class="release-card" data-cats="studio">
+      <div class="release-head">
+        <span class="release-version">[v1.1.0] — Studio Modules (Edit Bay v13, AD/RBAC v12, Scene Vault)</span>
+        <span class="release-date">November 29, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Edit Bay</span>
+        <span class="tag">Active Directory &amp; RBAC</span>
+        <span class="tag">Scene Vault</span>
+      </div>
+      <h3>Added</h3>
+      <ul>
+        <li>Built early browser-based Edit Bay (v13), simulated Active Directory &amp; RBAC (v12, <code>DC=coronacut,DC=studio</code>), and Scene Vault sequence/LUT/mix tracking modules.</li>
+      </ul>
+    </article>
 
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Structured Changelog Suite (<code>CHANGELOG.md</code> &amp; <code>changelog.html</code>):</strong> Added machine-readable Keep a Changelog history and this interactive dark-themed release timeline.</li>
-          </ul>
-        </div>
-      </article>
+    <article class="release-card" data-cats="hub">
+      <div class="release-head">
+        <span class="release-version">[v1.0.0] — Initial Launch (reginaldcoronado22.github.io)</span>
+        <span class="release-date">November 28, 2026</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Initial Launch</span>
+        <span class="tag">Zero-Dependency</span>
+      </div>
+      <h3>Added</h3>
+      <ul>
+        <li>Launched initial zero-dependency static HTML5/CSS3/ES6+ portfolio hub on <code>reginaldcoronado22.github.io</code>.</li>
+      </ul>
+    </article>
+  </main>
 
-      <!-- v1.3.0 -->
-      <article class="release-card" data-tags="governance">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v1.3.0</span>
-            <span class="release-badge badge-gov">Governance &amp; Compliance</span>
-          </div>
-          <span class="release-date">December 2, 2026</span>
-        </div>
-
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Production Environment &amp; Branch Governance:</strong> Configured GitHub <code>Production</code> deployment environment locked to <code>main</code>, verified GitHub Pages deployment from <code>main / (root)</code>, and published 10 discoverability topics.</li>
-            <li><strong>Open-Source Governance Suite:</strong> Published <code>README.md</code> (with Shields.io status badges), <code>LICENSE</code> (MIT), <code>SECURITY.md</code>, <code>CONTRIBUTING.md</code>, <code>CODE_OF_CONDUCT.md</code>, and <code>CITATION.cff</code>.</li>
-            <li><strong>Compliance &amp; Accessibility Framework:</strong> Documented 100% client-side privacy architecture (<code>localStorage</code> isolation) and WCAG 2.1 Level AA high-contrast compliance.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- v1.2.0 -->
-      <article class="release-card" data-tags="governance modules">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v1.2.0</span>
-            <span class="release-badge badge-feat">Print Export &amp; Assistant</span>
-          </div>
-          <span class="release-date">November 30, 2026</span>
-        </div>
-
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Executive Print / Save PDF Stylesheet (<code>@media print</code>):</strong> Added dedicated print media rules and a <strong>Print / Save PDF</strong> hero action button converting the dark studio UI into a clean, ink-efficient executive brief.</li>
-            <li><strong>Interactive Skill &amp; Career Assistant (<code>portfolio-assistant.js</code>):</strong> Integrated a zero-dependency career concierge into <code>index.html</code> with topic chips and custom query matching for Remote IT Support, networking, IAM, video editing, and availability.</li>
-            <li><strong>Production Environment Badge:</strong> Added top-right <code>PRODUCTION</code> status badge alongside the live Active Directory principal pill.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- v1.1.0 -->
-      <article class="release-card" data-tags="modules">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v1.1.0</span>
-            <span class="release-badge badge-feat">Interactive Studio Ecosystem</span>
-          </div>
-          <span class="release-date">November 29, 2026</span>
-        </div>
-
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Corona Cut Edit Bay (<code>corona-cut.html</code> v13):</strong> Built browser-based NLE &amp; Pomodoro focus workspace with live summary stats, HTML5 <code>&lt;canvas&gt;</code> rendering, RBAC permission checks, and principal-tagged CSV session log exports.</li>
-            <li><strong>Studio Active Directory &amp; RBAC Simulator (<code>active-directory.html</code> v12):</strong> Added simulated enterprise IAM (<code>DC=coronacut,DC=studio</code>) featuring 5 Organizational Units (OUs), 4 AGDLP security groups, RFC 2849 LDIF object inspection, and <code>localStorage</code> session handoff.</li>
-            <li><strong>Scene Vault &amp; Cut Tracker (<code>scene-vault.html</code>):</strong> Added post-production timeline sequence, LUT color grading pass, and audio mix tracking module.</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- v1.0.0 -->
-      <article class="release-card" data-tags="init migration">
-        <div class="release-top">
-          <div class="release-title-group">
-            <span class="version-tag">v1.0.0</span>
-            <span class="release-badge badge-init">Initial Launch</span>
-          </div>
-          <span class="release-date">November 28, 2026</span>
-        </div>
-
-        <div class="change-group">
-          <span class="change-type type-added">Added</span>
-          <ul class="change-list">
-            <li><strong>Initial Launch (<code>reginaldcoronado.github.io</code>):</strong> Deployed initial zero-dependency static HTML5/CSS3/ES6+ portfolio hub (<code>index.html</code>) with unified studio navigation (<strong>CORONA CUT STUDIO</strong>) and live studio telemetry panel.</li>
-          </ul>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      Hosted on <a href="https://reginaldcoronado.github.io">reginaldcoronado.github.io</a> (Production) | <a href="./index.html">Portfolio Hub</a> | <a href="./CHANGELOG.md">CHANGELOG.md</a><br />
-      Contact: <a href="mailto:reginaldcoronado@gmail.com">reginaldcoronado@gmail.com</a> | LinkedIn: <a href="https://www.linkedin.com/in/regcor2726" target="_blank" rel="noopener">in/regcor2726</a> | YouTube: <a href="https://www.youtube.com/@UtoysTvmagz" target="_blank" rel="noopener">@UtoysTvmagz</a>
-    </footer>
-  </div>
+  <footer>
+    CORONA CUT STUDIO &bull; <a href="https://reginaldcoronado.github.io">https://reginaldcoronado.github.io</a> &bull; <a href="./CHANGELOG.md">CHANGELOG.md</a>
+  </footer>
 
   <script>
-    // Sync Active Directory Principal pill from localStorage
-    (function syncSessionPill() {
-      try {
-        const sessionRaw = localStorage.getItem('coronacut_active_session');
-        if (sessionRaw) {
-          const session = JSON.parse(sessionRaw);
-          if (session.samAccountName) {
-            document.getElementById('hub-session-pill').textContent = 'Principal: ' + session.samAccountName;
-          }
-        }
-      } catch (e) {}
-    })();
+    (function () {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".release-card");
 
-    // Filter release cards by category
-    document.querySelectorAll('.filter-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.release-card').forEach(function (card) {
-          const tags = card.getAttribute('data-tags') || '';
-          card.style.display = (filter === 'all' || tags.indexOf(filter) !== -1) ? 'block' : 'none';
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          cards.forEach((card) => {
+            const cats = (card.getAttribute("data-cats") || "").split(/\s+/);
+            const match = filter === "all" || cats.includes(filter);
+            card.classList.toggle("hidden", !match);
+          });
         });
       });
-    });
+    })();
   </script>
 </body>
 </html>
